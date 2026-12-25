@@ -1,0 +1,68 @@
+{
+  "renderer": "ANGLE (Intel, Intel(R) HD Graphics 620 (0x00005916) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    390,
+    844
+  ],
+  "buffer": [
+    604,
+    604
+  ],
+  "calls": "39",
+  "medianFrameMs": 16.899999976158142,
+  "p95FrameMs": 30.399999976158142,
+  "bytes": [
+    [
+      "poster.webp",
+      40688
+    ],
+    [
+      "studio.hdr",
+      1608057
+    ],
+    [
+      "cup.glb",
+      10813
+    ],
+    [
+      "split.glb",
+      78419
+    ],
+    [
+      "bean.glb",
+      8204
+    ],
+    [
+      "latte.glb",
+      13745
+    ],
+    [
+      "cookie-color.webp",
+      73736
+    ],
+    [
+      "cookie-normal.webp",
+      310732
+    ],
+    [
+      "cookie-rough.webp",
+      30306
+    ],
+    [
+      "bean-color.webp",
+      3200
+    ],
+    [
+      "bean-normal.webp",
+      15062
+    ],
+    [
+      "bean-rough.webp",
+      13234
+    ],
+    [
+      "mark.png",
+      48288
+    ]
+  ]
+}

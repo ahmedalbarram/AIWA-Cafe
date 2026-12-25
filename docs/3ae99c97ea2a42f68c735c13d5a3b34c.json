@@ -1,0 +1,14 @@
+{
+  "name": "Chocolate chip cookie",
+  "faceCount": 32710,
+  "viewerUrl": "https://sketchfab.com/3d-models/chocolate-chip-cookie-3ae99c97ea2a42f68c735c13d5a3b34c",
+  "license": {
+    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+    "label": "CC Attribution",
+    "fullName": "Creative Commons Attribution",
+    "requirements": "Author must be credited. Commercial use is allowed.",
+    "url": "http://creativecommons.org/licenses/by/4.0/",
+    "slug": "by"
+  },
+  "artist": "vnouk"
+}

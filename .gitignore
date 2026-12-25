@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.pnpm-store/
+.next/
+.tools/
+playwright-report/
+test-results/
+*.tsbuildinfo
+downloaded-3d/
+assets/source/
+inputs/
+*.zip

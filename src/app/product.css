@@ -1,0 +1,430 @@
+body {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+}
+[lang="ar"] {
+  font-family: "Alexandria Variable", sans-serif;
+}
+.product {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse 37% 68% at 71% 47%,
+      #664120 0%,
+      #291e14 48%,
+      transparent 88%
+    ),
+    #111;
+  color: var(--cream);
+  padding: 0 5% 38px;
+  min-height: calc(100svh - 135px);
+  isolation: isolate;
+}
+[dir="rtl"] .product {
+  background-position: center;
+  background:
+    radial-gradient(
+      ellipse 37% 68% at 29% 47%,
+      #664120,
+      #291e14 48%,
+      transparent 88%
+    ),
+    #111;
+}
+.origin,
+.product small,
+.controls {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.origin {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+}
+.origin:before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: var(--yellow);
+}
+.product h1 {
+  font:
+    800 clamp(70px, 10vw, 176px)/0.84 "Bricolage Grotesque Variable",
+    sans-serif;
+  letter-spacing: -0.038em;
+  margin: 32px 0;
+}
+.product em {
+  font-style: normal;
+  color: var(--yellow);
+}
+[dir="rtl"] .product h1 {
+  font-family: inherit;
+  letter-spacing: 0;
+  line-height: 1.16;
+  margin: 12px 0;
+}
+.product p {
+  margin: 0 0 32px;
+  color: #d8cfc4;
+  font-size: clamp(14px, 1.2vw, 20px);
+}
+.product .pill {
+  gap: 24px;
+  font-size: 15px;
+  padding: 18px 28px;
+}
+.product small {
+  position: absolute;
+  bottom: 24px;
+  inset-inline-start: 5%;
+  color: #c5b8aa;
+}
+.product small a {
+  text-decoration: underline;
+}
+.display {
+  position: relative;
+  min-width: 0;
+}
+.stage {
+  position: relative;
+  width: min(100%, 72svh);
+  aspect-ratio: 1;
+  margin: auto;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.stage:active {
+  cursor: grabbing;
+}
+.stage img,
+.stage > div {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stage[data-live="true"] img,
+.stage[data-live="false"] > div {
+  opacity: 0;
+}
+.stage:after {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  left: 18%;
+  width: 65%;
+  height: 8%;
+  background: radial-gradient(ellipse, #000b, transparent 68%);
+  z-index: -1;
+}
+.controls,
+.controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.controls {
+  height: 48px;
+}
+.controls button {
+  height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border: 1px solid #ffffff40;
+  border-radius: 44px;
+  color: var(--cream);
+}
+.controls button:nth-child(2) {
+  padding: 0 18px;
+}
+.controls button:hover,
+.product .pill:hover {
+  background: var(--cream);
+  color: #111;
+}
+#credits {
+  margin-top: 24px;
+  font-size: 13px;
+  color: #ccc;
+}
+#credits a {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .product,
+  [dir="rtl"] .product {
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(ellipse 63% 36% at 50% 64%, #684222, transparent), #111;
+    text-align: center;
+    padding: 26px 4% 20px;
+    min-height: 0;
+  }
+  .origin {
+    justify-content: center;
+    font-size: 10px;
+  }
+  .product h1,
+  [dir="rtl"] .product h1 {
+    font-size: 12.8vw;
+    margin: 15px 0;
+    line-height: 1;
+  }
+  .product br {
+    display: none;
+  }
+  .product em:before {
+    content: " ";
+  }
+  .product p {
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+  .product .pill {
+    padding: 12px 22px;
+    font-size: 13px;
+  }
+  .display {
+    width: min(100%, 450px);
+  }
+  .stage {
+    width: 100%;
+  }
+  .product small {
+    position: static;
+    margin-top: 14px;
+  }
+}
+
+.film[data-scene] {
+  height: 510svh;
+}
+.film[data-scene] .product {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-block: 56px;
+  overflow: clip;
+}
+.sun {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 70% 50%,
+    #ffe397,
+    #ffc400 54%,
+    #f7ab07
+  );
+  opacity: var(--gold, 0);
+}
+.film:is([data-scene="2"], [data-scene="3"], [data-scene="5"]) .product {
+  color: #16110b;
+}
+.product :is(p, small),
+.film .controls button {
+  color: inherit;
+}
+.film:is([data-scene="2"], [data-scene="3"], [data-scene="5"])
+  :is(em, .origin:before) {
+  color: #412511;
+}
+.film:is([data-scene="2"], [data-scene="3"], [data-scene="5"])
+  :is(.pill, .origin:before) {
+  background: #111;
+  color: #fff5e4;
+  border-color: #111;
+}
+.film .controls button {
+  border-color: currentColor;
+}
+.film .controls button:hover {
+  background: #fff;
+  color: #111;
+}
+.chapters {
+  position: absolute;
+  top: 14px;
+  inset-inline: 5%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  z-index: 3;
+}
+.chapters button {
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.68;
+}
+.film[data-scene="1"] .chapters button:nth-child(1),
+.film[data-scene="2"] .chapters button:nth-child(2),
+.film[data-scene="3"] .chapters button:nth-child(3),
+.film[data-scene="4"] .chapters button:nth-child(4),
+.film[data-scene="5"] .chapters button:nth-child(5) {
+  opacity: 1;
+  border-bottom: 2px solid;
+}
+.meter {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  background: currentColor;
+  height: 3px;
+  width: calc(100% * var(--progress, 0));
+}
+.skip {
+  margin-inline-start: 20px;
+  font-size: 14px;
+  text-decoration: underline;
+  display: inline-block;
+  padding-block: 13px;
+}
+.film:not([data-scene]) :is(.skip, .chapters) {
+  display: none;
+}
+.film[data-scene="5"] h1 {
+  font-size: min(5.7vw, 10svh);
+  line-height: 1;
+}
+.film[data-scene="4"] h1 {
+  font-size: 9vw;
+}
+.film[data-scene] .stage {
+  width: min(100%, 74svh);
+}
+.film[data-scene] h1 {
+  max-width: 100%;
+}
+.marquee > div {
+  width: max-content;
+  white-space: nowrap;
+  animation: slide 28s linear infinite;
+}
+[dir="rtl"] .marquee > div {
+  animation-name: slideAr;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes slideAr {
+  to {
+    transform: translateX(50%);
+  }
+}
+@media (max-width: 760px) {
+  .film[data-scene] {
+    height: 390svh;
+  }
+  .film[data-scene] .product {
+    justify-content: center;
+    padding: 52px 3% 8px;
+  }
+  .chapters {
+    top: 2px;
+  }
+  .film[data-scene] .stage {
+    width: min(100%, 52svh);
+  }
+  .film[data-scene] h1,
+  .film[data-scene="4"] h1 {
+    font-size: min(12vw, 7.5svh);
+    margin: 10px 0;
+  }
+  .film[data-scene="5"] h1 {
+    font-size: min(7vw, 4.5svh);
+  }
+  .film .product small {
+    margin: 5px 0;
+  }
+  .film .product p {
+    margin-bottom: 6px;
+  }
+  .skip {
+    margin-inline-start: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-height: 740px) {
+  .film[data-scene] .copy p {
+    display: none;
+  }
+  .film[data-scene] .stage {
+    width: min(100%, 48svh);
+  }
+  .film[data-scene] .origin {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  .film[data-scene] .product {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    padding-block: 40px;
+  }
+  .film[data-scene] .stage {
+    width: min(100%, 58svh);
+  }
+  .film[data-scene] h1,
+  .film[data-scene="4"] h1 {
+    font-size: min(8vw, 13vh);
+    margin: 5px 0;
+  }
+  .film[data-scene="5"] h1 {
+    font-size: min(4vw, 8vh);
+  }
+  .film[data-scene] small {
+    display: none;
+  }
+  .film .product br {
+    display: block;
+  }
+  .film .product em:before {
+    content: none;
+  }
+  .film .pill {
+    padding: 10px;
+  }
+  .chapters {
+    top: 0;
+  }
+}
+
+.film[data-scene] .stage {
+  cursor: ew-resize;
+}
+.film[data-scene] .product {
+  transition: color 0.24s;
+}
+.film[data-scene] .product em {
+  transition: color 0.24s;
+}
+.film[data-scene] .product .pill {
+  transition:
+    background 0.24s,
+    color 0.24s;
+}
+@media (max-width: 760px) {
+  .film .display {
+    margin-top: 1svh;
+  }
+  .film[data-scene="5"] h1 {
+    line-height: 1.22;
+  }
+}

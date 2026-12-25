@@ -1,0 +1,124 @@
+[
+  {
+    "name": "cookie-vnouk",
+    "file": "assets/source/chocolate-chip-cookie/source/raw (1).glb",
+    "triangles": 32710,
+    "objects": [
+      {
+        "name": "Mesh_0",
+        "dimensions": [
+          0.23714792728424072,
+          0.5073044300079346,
+          0.5454971194267273
+        ],
+        "vertices": 18616,
+        "uv_layers": 1,
+        "materials": [
+          "Material_0"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Image_0",
+        "size": [
+          2048,
+          2048
+        ],
+        "filepath": "",
+        "packed": true
+      },
+      {
+        "name": "Image_1",
+        "size": [
+          2048,
+          2048
+        ],
+        "filepath": "",
+        "packed": true
+      },
+      {
+        "name": "Image_2",
+        "size": [
+          2048,
+          2048
+        ],
+        "filepath": "",
+        "packed": true
+      }
+    ]
+  },
+  {
+    "name": "cookie-texturecan",
+    "file": "assets/source/cookie-with-chocolate-chips/unpacked/model/Cookie_0001_LOD0.fbx",
+    "triangles": 14048,
+    "objects": [
+      {
+        "name": "Cylinder",
+        "dimensions": [
+          0.05174440145492554,
+          0.05030794441699982,
+          0.006907511968165636
+        ],
+        "vertices": 7026,
+        "uv_layers": 1,
+        "materials": [
+          "Cheese_0001"
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "bean",
+    "file": "assets/source/coffee-bean-pbr/source/coffee_bean_sketchfab.fbx",
+    "triangles": 1200,
+    "objects": [
+      {
+        "name": "Default",
+        "dimensions": [
+          4.293331623077393,
+          2.0543336868286133,
+          3.1028337478637695
+        ],
+        "vertices": 602,
+        "uv_layers": 1,
+        "materials": [
+          "Default"
+        ]
+      }
+    ],
+    "images": []
+  },
+  {
+    "name": "ice",
+    "file": "assets/source/ice-cube/unpacked/Ice.fbx",
+    "triangles": 36360,
+    "objects": [
+      {
+        "name": "Cube",
+        "dimensions": [
+          2.0961809158325195,
+          2.13897705078125,
+          2.1095497608184814
+        ],
+        "vertices": 18182,
+        "uv_layers": 1,
+        "materials": [
+          "Ice Cube"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "tex_structure_rust_1.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "filepath": "C:/AIWA-Project/assets/source/ice-cube/unpacked\\tex_structure_rust_1.jpg",
+        "packed": false
+      }
+    ]
+  }
+]

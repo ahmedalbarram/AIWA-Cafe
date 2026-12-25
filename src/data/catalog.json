@@ -1,0 +1,1065 @@
+[
+  {
+    "id": "aiwa-001",
+    "name": {
+      "en": "Espresso",
+      "ar": "إسبريسو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 4800,
+    "variants": [
+      {
+        "id": "single",
+        "en": "Single",
+        "ar": "سنجل",
+        "price": 4800
+      },
+      {
+        "id": "double",
+        "en": "Double",
+        "ar": "دبل",
+        "price": 6800
+      }
+    ],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-002",
+    "name": {
+      "en": "Espresso Macchiato",
+      "ar": "إسبريسو ماكياتو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 5500,
+    "variants": [
+      {
+        "id": "single",
+        "en": "Single",
+        "ar": "سنجل",
+        "price": 5500
+      },
+      {
+        "id": "double",
+        "en": "Double",
+        "ar": "دبل",
+        "price": 7800
+      }
+    ],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-003",
+    "name": {
+      "en": "Cortado",
+      "ar": "كورتادو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-004",
+    "name": {
+      "en": "Nutella Coffee",
+      "ar": "قهوة نوتيلا"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 7000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-005",
+    "name": {
+      "en": "Americano",
+      "ar": "أمريكانو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-006",
+    "name": {
+      "en": "Cappuccino",
+      "ar": "كابتشينو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 7800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-007",
+    "name": {
+      "en": "Latte",
+      "ar": "لاتيه"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 7800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-008",
+    "name": {
+      "en": "Flat White",
+      "ar": "فلات وايت"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-009",
+    "name": {
+      "en": "Mocha",
+      "ar": "موكا"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-010",
+    "name": {
+      "en": "Hot Chocolate",
+      "ar": "شوكولاتة ساخنة"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-011",
+    "name": {
+      "en": "Caramel Macchiato",
+      "ar": "كراميل ماكياتو"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 11000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-012",
+    "name": {
+      "en": "Spanish Latte",
+      "ar": "سبانيش لاتيه"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 11000,
+    "variants": [
+      {
+        "id": "hot",
+        "en": "Hot",
+        "ar": "ساخن",
+        "price": 11000
+      },
+      {
+        "id": "cold",
+        "en": "Cold",
+        "ar": "بارد",
+        "price": 11000
+      }
+    ],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-013",
+    "name": {
+      "en": "Turkish Coffee",
+      "ar": "قهوة تركي"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 4800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-014",
+    "name": {
+      "en": "Turkish Coffee (Double)",
+      "ar": "قهوة تركي دبل"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-015",
+    "name": {
+      "en": "French Coffee",
+      "ar": "قهوة فرنساوي"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-016",
+    "name": {
+      "en": "Hazelnut Coffee",
+      "ar": "قهوة بالبندق"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 6500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-017",
+    "name": {
+      "en": "Tea / Green Tea",
+      "ar": "شاي / شاي أخضر"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 3500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-018",
+    "name": {
+      "en": "Milk Tea",
+      "ar": "شاي بالحليب"
+    },
+    "category": {
+      "en": "Hot Coffee",
+      "ar": "قهوة ساخنة"
+    },
+    "price": 4000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-019",
+    "name": {
+      "en": "Anise / Mint / Cinnamon / Honey",
+      "ar": "ينسون / نعناع / قرفة / عسل"
+    },
+    "category": {
+      "en": "Herbs",
+      "ar": "أعشاب"
+    },
+    "price": 3500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-020",
+    "name": {
+      "en": "Mix Herbs",
+      "ar": "أعشاب مشكلة"
+    },
+    "category": {
+      "en": "Herbs",
+      "ar": "أعشاب"
+    },
+    "price": 6300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-021",
+    "name": {
+      "en": "Hot Sidar (source spelling)",
+      "ar": "سيدر ساخن (تهجئة المصدر)"
+    },
+    "category": {
+      "en": "Herbs",
+      "ar": "أعشاب"
+    },
+    "price": 6000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-022",
+    "name": {
+      "en": "Mango",
+      "ar": "مانجو"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 7000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-023",
+    "name": {
+      "en": "Orange",
+      "ar": "برتقال"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 6500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-024",
+    "name": {
+      "en": "Guava",
+      "ar": "جوافة"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 6000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-025",
+    "name": {
+      "en": "Strawberry",
+      "ar": "فراولة"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 6000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-026",
+    "name": {
+      "en": "Pina Colada",
+      "ar": "بينا كولادا"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 7000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-027",
+    "name": {
+      "en": "Strawberry Lemonade",
+      "ar": "ليمونادة فراولة"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 7000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-028",
+    "name": {
+      "en": "Lemon",
+      "ar": "ليمون"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 5800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-029",
+    "name": {
+      "en": "Lemon Mint",
+      "ar": "ليمون نعناع"
+    },
+    "category": {
+      "en": "AIWA Fresh",
+      "ar": "أيوة فريش"
+    },
+    "price": 6500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-030",
+    "name": {
+      "en": "Classic",
+      "ar": "كلاسيك"
+    },
+    "category": {
+      "en": "Mojito",
+      "ar": "موهيتو"
+    },
+    "price": 6500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-031",
+    "name": {
+      "en": "Pomegranate",
+      "ar": "رمان"
+    },
+    "category": {
+      "en": "Mojito",
+      "ar": "موهيتو"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-032",
+    "name": {
+      "en": "Passion Fruit",
+      "ar": "باشن فروت"
+    },
+    "category": {
+      "en": "Mojito",
+      "ar": "موهيتو"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-033",
+    "name": {
+      "en": "Cherry",
+      "ar": "كرز"
+    },
+    "category": {
+      "en": "Mojito",
+      "ar": "موهيتو"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-034",
+    "name": {
+      "en": "Smoothie",
+      "ar": "سموذي"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 7300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-035",
+    "name": {
+      "en": "Milkshake",
+      "ar": "ميلك شيك"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 7800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-036",
+    "name": {
+      "en": "Frappe Classic",
+      "ar": "فرابيه كلاسيك"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 7500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-037",
+    "name": {
+      "en": "Frappe Flavors",
+      "ar": "فرابيه نكهات"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 8500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-038",
+    "name": {
+      "en": "Water",
+      "ar": "مياه"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 1500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-039",
+    "name": {
+      "en": "V7 Soda",
+      "ar": "صودا V7"
+    },
+    "category": {
+      "en": "Other Cold Drinks",
+      "ar": "مشروبات باردة أخرى"
+    },
+    "price": 4800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-040",
+    "name": {
+      "en": "Double Chocolate",
+      "ar": "دبل شوكولاتة"
+    },
+    "category": {
+      "en": "Cookies & Desserts",
+      "ar": "كوكيز وحلويات"
+    },
+    "price": 6300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-041",
+    "name": {
+      "en": "Red Velvet",
+      "ar": "ريد فيلفت"
+    },
+    "category": {
+      "en": "Cookies & Desserts",
+      "ar": "كوكيز وحلويات"
+    },
+    "price": 6300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-042",
+    "name": {
+      "en": "Nutella",
+      "ar": "نوتيلا"
+    },
+    "category": {
+      "en": "Cookies & Desserts",
+      "ar": "كوكيز وحلويات"
+    },
+    "price": 8600,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-043",
+    "name": {
+      "en": "Lotus",
+      "ar": "لوتس"
+    },
+    "category": {
+      "en": "Cookies & Desserts",
+      "ar": "كوكيز وحلويات"
+    },
+    "price": 7300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-044",
+    "name": {
+      "en": "Oatmeal & Walnuts",
+      "ar": "شوفان وجوز"
+    },
+    "category": {
+      "en": "Cookies & Desserts",
+      "ar": "كوكيز وحلويات"
+    },
+    "price": 7300,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-045",
+    "name": {
+      "en": "Caramel",
+      "ar": "كراميل"
+    },
+    "category": {
+      "en": "Waffle",
+      "ar": "وافل"
+    },
+    "price": 7000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-046",
+    "name": {
+      "en": "Chocolate",
+      "ar": "شوكولاتة"
+    },
+    "category": {
+      "en": "Waffle",
+      "ar": "وافل"
+    },
+    "price": 7500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-047",
+    "name": {
+      "en": "Nutella",
+      "ar": "نوتيلا"
+    },
+    "category": {
+      "en": "Waffle",
+      "ar": "وافل"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-048",
+    "name": {
+      "en": "Four Seasons",
+      "ar": "فور سيزونز"
+    },
+    "category": {
+      "en": "Waffle",
+      "ar": "وافل"
+    },
+    "price": 11000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-049",
+    "name": {
+      "en": "Molten Cake",
+      "ar": "مولتن كيك"
+    },
+    "category": {
+      "en": "Extras",
+      "ar": "إضافات"
+    },
+    "price": 12000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-050",
+    "name": {
+      "en": "Cheesecake",
+      "ar": "تشيز كيك"
+    },
+    "category": {
+      "en": "Extras",
+      "ar": "إضافات"
+    },
+    "price": 7500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-051",
+    "name": {
+      "en": "Ice Cream (scoop)",
+      "ar": "آيس كريم (بولة)"
+    },
+    "category": {
+      "en": "Extras",
+      "ar": "إضافات"
+    },
+    "price": 3500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-052",
+    "name": {
+      "en": "Butter Croissant",
+      "ar": "كرواسون زبدة"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 5800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-053",
+    "name": {
+      "en": "Cheese Croissant",
+      "ar": "كرواسون جبنة"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 7800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-054",
+    "name": {
+      "en": "Turkey & Cheese Croissant",
+      "ar": "كرواسون ديك رومي وجبنة"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 8800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-055",
+    "name": {
+      "en": "Grilled Chicken",
+      "ar": "دجاج مشوي"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 10000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-056",
+    "name": {
+      "en": "Cheese Sandwich",
+      "ar": "ساندويتش جبنة"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 2800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-057",
+    "name": {
+      "en": "Turkey & Cheese Sandwich",
+      "ar": "ساندويتش ديك رومي وجبنة"
+    },
+    "category": {
+      "en": "Light Bites",
+      "ar": "وجبات خفيفة"
+    },
+    "price": 4800,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-058",
+    "name": {
+      "en": "Crafel Classic",
+      "ar": "كرافل كلاسيك"
+    },
+    "category": {
+      "en": "Croafel",
+      "ar": "كرافل"
+    },
+    "price": 7500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-059",
+    "name": {
+      "en": "Crafel Flavors",
+      "ar": "كرافل نكهات"
+    },
+    "category": {
+      "en": "Croafel",
+      "ar": "كرافل"
+    },
+    "price": 7500,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-060",
+    "name": {
+      "en": "Flat White + Chocolate Cookie",
+      "ar": "فلات وايت + كوكيز شوكولاتة"
+    },
+    "category": {
+      "en": "AIWA Bundles",
+      "ar": "باقات أيوة"
+    },
+    "price": 12900,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-061",
+    "name": {
+      "en": "Cappuccino + Nutella Cookie",
+      "ar": "كابتشينو + كوكيز نوتيلا"
+    },
+    "category": {
+      "en": "AIWA Bundles",
+      "ar": "باقات أيوة"
+    },
+    "price": 12000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-062",
+    "name": {
+      "en": "Latte + Red Velvet Cookie",
+      "ar": "لاتيه + كوكيز ريد فيلفت"
+    },
+    "category": {
+      "en": "AIWA Bundles",
+      "ar": "باقات أيوة"
+    },
+    "price": 12000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-063",
+    "name": {
+      "en": "Mocha + Lotus Cookie",
+      "ar": "موكا + كوكيز لوتس"
+    },
+    "category": {
+      "en": "AIWA Bundles",
+      "ar": "باقات أيوة"
+    },
+    "price": 15000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  },
+  {
+    "id": "aiwa-064",
+    "name": {
+      "en": "Americano + Oatmeal Cookie",
+      "ar": "أمريكانو + كوكيز شوفان"
+    },
+    "category": {
+      "en": "AIWA Bundles",
+      "ar": "باقات أيوة"
+    },
+    "price": 11000,
+    "variants": [],
+    "source": "https://aklmsr.com/restaurants/sidi-gabir/aiwa-cafe",
+    "sourceDate": "2026-10-17",
+    "image": null
+  }
+]
