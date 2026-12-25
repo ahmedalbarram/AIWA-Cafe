@@ -1,0 +1,514 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import * as Dialog from "@radix-ui/react-dialog";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  CalendarClock,
+  CheckCircle2,
+  Coffee,
+  Laptop,
+  RotateCcw,
+  ShieldAlert,
+  Sparkles,
+  X,
+} from "lucide-react";
+import type { Locale } from "@/data/catalog";
+import { pagesCopy } from "@/data/pages-copy";
+import { generateDemoReference } from "@/stores/demo-order";
+
+interface BookingFormValues {
+  experienceType: "workshop" | "focus";
+  seats: number;
+  slot: "morning" | "afternoon" | "evening";
+  guestName: string;
+  guestPhone: string;
+  notes: string;
+}
+
+interface BookingPreviewReceipt extends BookingFormValues {
+  reference: string;
+}
+
+export function ExperiencePage({ locale }: { locale: Locale }) {
+  const ar = locale === "ar";
+  const copy = pagesCopy[locale].experience;
+
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  // Strictly local React state — NEVER persisted to localStorage or sessionStorage
+  const [receipt, setReceipt] = useState<BookingPreviewReceipt | null>(null);
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        experienceType: z.enum(["workshop", "focus"]),
+        seats: z
+          .number()
+          .int()
+          .min(1, copy.booking.errors.seatsInvalid)
+          .max(4, copy.booking.errors.seatsInvalid),
+        slot: z.enum(["morning", "afternoon", "evening"]),
+        guestName: z
+          .string()
+          .trim()
+          .min(2, copy.booking.errors.nameRequired)
+          .max(60),
+        guestPhone: z
+          .string()
+          .trim()
+          .regex(/^01[0125]\d{8}$/, copy.booking.errors.phoneInvalid),
+        notes: z.string().max(200, copy.booking.errors.notesTooLong),
+      }),
+    [copy.booking.errors],
+  );
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    reset,
+    control,
+    formState: { errors },
+  } = useForm<BookingFormValues>({
+    resolver: zodResolver(schema),
+    defaultValues: {
+      experienceType: "workshop",
+      seats: 2,
+      slot: "afternoon",
+      guestName: "",
+      guestPhone: "",
+      notes: "",
+    },
+    mode: "onTouched",
+  });
+
+  const watched = useWatch({ control });
+
+  function fillSample() {
+    setValue("guestName", ar ? "ضيف تجريبي" : "Demo Guest", {
+      shouldValidate: true,
+    });
+    setValue("guestPhone", "01000000000", { shouldValidate: true });
+    setValue(
+      "notes",
+      ar ? "تجربة واجهة الحجز الوهمي" : "Testing simulated booking preview",
+      { shouldValidate: true },
+    );
+  }
+
+  function onSubmit(values: BookingFormValues) {
+    if (submitting) return;
+    setSubmitting(true);
+    setReceipt({
+      ...values,
+      reference: generateDemoReference("DEMO-EXP"),
+    });
+    setSubmitting(false);
+  }
+
+  function handleResetPreview() {
+    setReceipt(null);
+    reset();
+  }
+
+  const experienceLabel = (id: "workshop" | "focus") =>
+    copy.booking.types.find((t) => t.id === id)?.label ?? id;
+  const slotLabel = (id: "morning" | "afternoon" | "evening") =>
+    copy.booking.slots.find((s) => s.id === id)?.label ?? id;
+
+  return (
+    <div className="pg-shell">
+      {/* Dark Lifestyle Hero */}
+      <section className="pg-hero pg-hero--dark" aria-labelledby="exp-h1">
+        <div className="section-inner pg-hero__grid">
+          <div className="pg-hero__copy">
+            <span className="pg-eyebrow pg-eyebrow--yellow">{copy.eyebrow}</span>
+            <h1 id="exp-h1" className="pg-title">
+              {copy.title}
+              <br />
+              <em>{copy.titleEm}</em>
+            </h1>
+            <p className="pg-subtitle">{copy.subtitle}</p>
+            <div className="pg-cta-band__actions">
+              <a className="pill yellow" href="#demo-booking">
+                <span>{copy.heroCta}</span>
+                <ArrowDown size={17} aria-hidden />
+              </a>
+              <Link className="pill pg-btn-outline-light" href={`/${locale}/menu`}>
+                <span>{copy.heroSecondary}</span>
+                <ArrowUpRight size={17} aria-hidden />
+              </Link>
+            </div>
+          </div>
+
+          <figure className="pg-hero-photo">
+            <img src="/reference/lifestyle-vibes.jpg" alt={copy.heroImageAlt} />
+            <figcaption>{copy.heroBadge}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Focus Zone & Coffee on the Go (Cream) */}
+      <section className="pg-section pg-section--cream" aria-label="Spaces and pickup">
+        <div className="section-inner pg-highlights-grid">
+          {copy.highlights.map((item) => (
+            <article key={item.id} className="pg-highlight-card">
+              <figure className="pg-highlight-media">
+                <img
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  className={item.id === "pickup" ? "is-contain" : undefined}
+                  loading="lazy"
+                />
+                <figcaption>{item.imageBadge}</figcaption>
+              </figure>
+              <div className="pg-highlight-body">
+                <span className="pg-eyebrow">
+                  {item.id === "focus" ? (
+                    <Laptop size={14} aria-hidden />
+                  ) : (
+                    <Coffee size={14} aria-hidden />
+                  )}{" "}
+                  {item.eyebrow}
+                </span>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+                <span className="pg-highlight-meta">{item.meta}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Events & Workshops Archive (Dark) */}
+      <section className="pg-section pg-section--dark" aria-labelledby="exp-events-h2">
+        <div className="section-inner">
+          <div className="pg-head">
+            <span className="pg-eyebrow pg-eyebrow--yellow">
+              {copy.events.eyebrow}
+            </span>
+            <h2 id="exp-events-h2" className="pg-h2">
+              {copy.events.title}
+            </h2>
+            <p className="pg-body">{copy.events.subtitle}</p>
+          </div>
+
+          <div className="pg-events-grid">
+            {/* Calm Upcoming Status Card */}
+            <article className="pg-dark-card pg-upcoming-card">
+              <span className="pg-status-icon">
+                <CalendarClock size={24} aria-hidden />
+              </span>
+              <h3>{copy.events.upcomingTitle}</h3>
+              <p>{copy.events.upcomingBody}</p>
+              <a className="pill pg-btn-outline-light" href="#demo-booking">
+                <span>{copy.events.upcomingCta}</span>
+                <ArrowDown size={16} aria-hidden />
+              </a>
+            </article>
+
+            {/* Archived Past Event Card */}
+            <article className="pg-dark-card pg-archive-card">
+              <div className="pg-archive-card__top">
+                <span className="pg-past-badge">{copy.events.archiveBadge}</span>
+                <span className="pg-archive-date">{copy.events.archiveMeta}</span>
+              </div>
+              <h3>{copy.events.archiveTitle}</h3>
+              <p>{copy.events.archiveSummary}</p>
+              <Dialog.Root open={archiveOpen} onOpenChange={setArchiveOpen}>
+                <Dialog.Trigger asChild>
+                  <button type="button" className="pill yellow">
+                    <span>{copy.events.archiveCta}</span>
+                    <ArrowUpRight size={16} aria-hidden />
+                  </button>
+                </Dialog.Trigger>
+                <Dialog.Portal>
+                  <Dialog.Overlay className="pg-dialog-overlay" />
+                  <Dialog.Content className="pg-dialog-content">
+                    <div className="pg-dialog-head">
+                      <span className="pg-eyebrow">
+                        {copy.events.dialogEyebrow}
+                      </span>
+                      <Dialog.Close asChild>
+                        <button
+                          type="button"
+                          className="pg-dialog-close"
+                          aria-label={copy.events.dialogClose}
+                        >
+                          <X size={20} aria-hidden />
+                        </button>
+                      </Dialog.Close>
+                    </div>
+                    <Dialog.Title className="pg-dialog-title">
+                      {copy.events.archiveTitle}
+                    </Dialog.Title>
+                    <Dialog.Description className="pg-dialog-desc">
+                      {copy.events.dialogDisclaimer}
+                    </Dialog.Description>
+                    <dl className="pg-dialog-dl">
+                      {copy.events.dialogDetails.map((row) => (
+                        <div key={row.label}>
+                          <dt>{row.label}</dt>
+                          <dd>{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              </Dialog.Root>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Simulated Booking Preview (Cream) */}
+      <section
+        id="demo-booking"
+        className="pg-section pg-section--cream"
+        aria-labelledby="exp-booking-h2"
+      >
+        <div className="section-inner pg-booking-wrap">
+          <div className="pg-booking-head">
+            <span className="pg-eyebrow">{copy.booking.eyebrow}</span>
+            <h2 id="exp-booking-h2" className="pg-h2">
+              {copy.booking.title}
+            </h2>
+            <p className="pg-demo-pill">
+              <ShieldAlert size={16} aria-hidden />
+              <span>{copy.booking.badge}</span>
+            </p>
+            <p className="pg-body">{copy.booking.subtitle}</p>
+          </div>
+
+          {receipt ? (
+            <div className="pg-booking-result" role="status" aria-live="polite">
+              <div className="pg-result-badge">
+                <CheckCircle2 size={18} aria-hidden />
+                <span>{copy.booking.result.badge}</span>
+              </div>
+              <h3>{copy.booking.result.title}</h3>
+              <p>{copy.booking.result.subtitle}</p>
+
+              <div className="pg-result-ref">
+                <span>{copy.booking.result.refLabel}</span>
+                <strong>{receipt.reference}</strong>
+              </div>
+
+              <dl className="pg-result-dl">
+                <div>
+                  <dt>{copy.booking.result.typeLabel}</dt>
+                  <dd>{experienceLabel(receipt.experienceType)}</dd>
+                </div>
+                <div>
+                  <dt>{copy.booking.result.seatsLabel}</dt>
+                  <dd>{receipt.seats}</dd>
+                </div>
+                <div>
+                  <dt>{copy.booking.result.slotLabel}</dt>
+                  <dd>{slotLabel(receipt.slot)}</dd>
+                </div>
+                <div>
+                  <dt>{copy.booking.result.guestLabel}</dt>
+                  <dd>
+                    {receipt.guestName} ·{" "}
+                    <bdi dir="ltr">{receipt.guestPhone}</bdi>
+                  </dd>
+                </div>
+                {receipt.notes && (
+                  <div>
+                    <dt>{copy.booking.result.notesLabel}</dt>
+                    <dd>{receipt.notes}</dd>
+                  </div>
+                )}
+              </dl>
+
+              <button
+                type="button"
+                className="pill pg-btn-dark"
+                onClick={handleResetPreview}
+              >
+                <RotateCcw size={16} aria-hidden />
+                <span>{copy.booking.result.resetBtn}</span>
+              </button>
+            </div>
+          ) : (
+            <form
+              className="pg-booking-form"
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+            >
+              <div className="pg-form-top">
+                <button
+                  type="button"
+                  className="pill pg-btn-outline-dark pg-sample-btn"
+                  onClick={fillSample}
+                >
+                  <Sparkles size={15} aria-hidden />
+                  <span>{copy.booking.fillSample}</span>
+                </button>
+              </div>
+
+              <fieldset className="pg-fieldset">
+                <legend>{copy.booking.typeLabel}</legend>
+                <div className="pg-radio-grid">
+                  {copy.booking.types.map((t) => {
+                    const selected = watched.experienceType === t.id;
+                    return (
+                      <label
+                        key={t.id}
+                        className={`pg-radio-card${selected ? " is-selected" : ""}`}
+                      >
+                        <input
+                          type="radio"
+                          value={t.id}
+                          {...register("experienceType")}
+                        />
+                        <span>
+                          <strong>{t.label}</strong>
+                          <small>{t.desc}</small>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <div className="pg-form-row">
+                <fieldset className="pg-fieldset">
+                  <legend>{copy.booking.seatsLabel}</legend>
+                  <div className="pg-seats-row">
+                    {[1, 2, 3, 4].map((num) => {
+                      const active = watched.seats === num;
+                      return (
+                        <button
+                          key={num}
+                          type="button"
+                          className={`pg-seat-btn${active ? " is-active" : ""}`}
+                          aria-pressed={active}
+                          onClick={() =>
+                            setValue("seats", num, { shouldValidate: true })
+                          }
+                        >
+                          {num}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {errors.seats && (
+                    <span className="pg-field-error" role="alert">
+                      {errors.seats.message}
+                    </span>
+                  )}
+                </fieldset>
+
+                <div className="pg-field">
+                  <label htmlFor="exp-slot">{copy.booking.slotLabel}</label>
+                  <select id="exp-slot" {...register("slot")}>
+                    {copy.booking.slots.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="pg-form-row">
+                <div className="pg-field">
+                  <label htmlFor="exp-name">{copy.booking.nameLabel}</label>
+                  <input
+                    id="exp-name"
+                    type="text"
+                    placeholder={copy.booking.namePlaceholder}
+                    autoComplete="off"
+                    {...register("guestName")}
+                  />
+                  {errors.guestName && (
+                    <span className="pg-field-error" role="alert">
+                      {errors.guestName.message}
+                    </span>
+                  )}
+                </div>
+
+                <div className="pg-field">
+                  <label htmlFor="exp-phone">{copy.booking.phoneLabel}</label>
+                  <input
+                    id="exp-phone"
+                    type="tel"
+                    dir="ltr"
+                    placeholder={copy.booking.phonePlaceholder}
+                    autoComplete="off"
+                    {...register("guestPhone")}
+                  />
+                  <small className="pg-field-hint">
+                    {copy.booking.phoneHint}
+                  </small>
+                  {errors.guestPhone && (
+                    <span className="pg-field-error" role="alert">
+                      {errors.guestPhone.message}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="pg-field">
+                <label htmlFor="exp-notes">{copy.booking.notesLabel}</label>
+                <textarea
+                  id="exp-notes"
+                  rows={2}
+                  placeholder={copy.booking.notesPlaceholder}
+                  {...register("notes")}
+                />
+                {errors.notes && (
+                  <span className="pg-field-error" role="alert">
+                    {errors.notes.message}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                className="pill pg-btn-dark pg-submit-btn"
+                disabled={submitting}
+              >
+                {submitting
+                  ? copy.booking.submittingBtn
+                  : copy.booking.submitBtn}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      {/* Historic Reference Moments */}
+      <section className="pg-section pg-section--soft" aria-labelledby="exp-moments-h2">
+        <div className="section-inner">
+          <div className="pg-head">
+            <span className="pg-eyebrow">{copy.moments.eyebrow}</span>
+            <h2 id="exp-moments-h2" className="pg-h2">
+              {copy.moments.title}
+            </h2>
+            <p className="pg-body">{copy.moments.subtitle}</p>
+          </div>
+          <div className="pg-gallery pg-gallery--3">
+            {copy.moments.items.map((item) => (
+              <figure key={item.id} className="pg-gallery__card">
+                <div className="pg-gallery__img">
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                  <span className="pg-gallery__tag">{item.tag}</span>
+                </div>
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

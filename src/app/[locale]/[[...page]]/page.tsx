@@ -1,8 +1,11 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { AboutPage } from "@/components/about-page";
+import { BranchesPage } from "@/components/branches-page";
 import { CartPage } from "@/components/cart-page";
 import { CheckoutPage } from "@/components/checkout-page";
 import { ConfirmationPage } from "@/components/confirmation-page";
+import { ExperiencePage } from "@/components/experience-page";
 import { HomeShowcase } from "@/components/home-showcase";
 import { HomeStorySections } from "@/components/home-story-sections";
 import { Menu } from "@/components/menu";
@@ -58,6 +61,12 @@ export default async function Page({
           <Suspense>
             <Menu locale={locale} />
           </Suspense>
+        ) : route === "about" ? (
+          <AboutPage locale={locale} />
+        ) : route === "branches" ? (
+          <BranchesPage locale={locale} />
+        ) : route === "experience" ? (
+          <ExperiencePage locale={locale} />
         ) : (
           <section className="content">
             <span className="eyebrow">AIWA / {route.toUpperCase()}</span>
@@ -69,39 +78,7 @@ export default async function Page({
                   : copy.routeLabels[route]}
               <span className="dot">.</span>
             </h1>
-            {route === "branches" ? (
-              <div className="products">
-                {copy.branches.list.map((branch) => (
-                  <article key={branch.id}>
-                    <h2>{branch.name}</h2>
-                    <p>{branch.address}</p>
-                    <p>
-                      {branch.hoursLabel} ·{" "}
-                      <bdi dir="ltr">{branch.hoursRange}</bdi> ·{" "}
-                      {branch.hoursNote}
-                    </p>
-                    <a href={branch.mapsUrl} target="_blank" rel="noreferrer">
-                      {branch.directionsLabel} ↗
-                    </a>
-                  </article>
-                ))}
-              </div>
-            ) : route === "about" ? (
-              <>
-                <h2>{copy.story.title}</h2>
-                <p>{copy.story.lead}</p>
-              </>
-            ) : route === "experience" ? (
-              <>
-                <h2>{copy.more.title}</h2>
-                <p>Stanley Focus Zone · Coffee on the Go</p>
-                <article>
-                  <h3>{copy.more.items[2].title}</h3>
-                  <p>{copy.more.items[2].meta}</p>
-                  <p>{copy.more.items[2].note}</p>
-                </article>
-              </>
-            ) : route === "cart" ? (
+            {route === "cart" ? (
               <CartPage locale={locale} />
             ) : route === "checkout" ? (
               <CheckoutPage locale={locale} />

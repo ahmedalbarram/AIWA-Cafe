@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import type { CartLine } from "@/components/home-bag";
 
+export type BranchId = "stanley" | "sidi-gaber";
 export type PickupSlot = "asap" | "30min" | "60min";
 export type PaymentMethod = "counter" | "card-on-pickup";
 
@@ -12,7 +13,7 @@ export interface DemoReceiptLine extends CartLine {
 export interface DemoReceipt {
   reference: string;
   createdAt: string;
-  branchId: "stanley" | "sidi-gaber";
+  branchId: BranchId;
   pickupSlot: PickupSlot;
   paymentMethod: PaymentMethod;
   customerName: string;
@@ -23,20 +24,24 @@ export interface DemoReceipt {
 }
 
 interface DemoOrderState {
+  preferredBranch: BranchId;
+  setPreferredBranch: (branchId: BranchId) => void;
   lastOrder: DemoReceipt | null;
   setLastOrder: (order: DemoReceipt) => void;
   clearLastOrder: () => void;
 }
 
 // Intentionally IN-MEMORY only — NO persist middleware.
-// Fictitious checkout inputs and receipts are never written to localStorage or sessionStorage.
+// Fictitious checkout inputs, receipts, and session branch selection are never written to localStorage or sessionStorage.
 export const useDemoOrder = create<DemoOrderState>((set) => ({
+  preferredBranch: "stanley",
+  setPreferredBranch: (preferredBranch) => set({ preferredBranch }),
   lastOrder: null,
   setLastOrder: (order) => set({ lastOrder: order }),
   clearLastOrder: () => set({ lastOrder: null }),
 }));
 
-export function generateDemoReference(): string {
+export function generateDemoReference(prefix = "DEMO-AIWA"): string {
   const digits = Math.floor(1000 + Math.random() * 9000);
-  return `DEMO-AIWA-${digits}`;
+  return `${prefix}-${digits}`;
 }

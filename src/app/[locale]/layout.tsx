@@ -8,6 +8,7 @@ import "../product.css";
 import "../showcase.css";
 import "../home-complete.css";
 import "../commerce.css";
+import "../pages.css";
 import { ToastProvider } from "@/components/toast-provider";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";

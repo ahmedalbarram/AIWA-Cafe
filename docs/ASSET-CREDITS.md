@@ -34,3 +34,7 @@ All 8 photoscanned 3D models downloaded from [Poly Haven](https://polyhaven.com/
 - [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board) — used in `Turkey & Cheese Croissant` and all 3 sandwich renders
 
 The 64 unique per-product Blender 5.3.1 Cycles renders live in `public/menu-3d/aiwa-001.webp` through `aiwa-064.webp` (493 KB total, rebuilt via `scripts/menu-64-unique.py`). All are concept illustrations, not photographs of actual AIWA branch inventory.
+
+## Milestone 5 Public Reference Copies (`public/reference/`)
+
+Ten untouched reference JPEGs (`espresso-open.jpg`, `espresso-morning.jpg`, `cookies-stack.jpg`, `cookie-crunch.jpg`, `lifestyle-vibes.jpg`, `lifestyle-morning.jpg`, `stanley-map-cup.jpg`, `drinks-mood.jpg`, `mojito-cherry.jpg`, `lemon-mint.jpg`) were copied directly from `inputs/research/AIWA-Research/assets/` (public Aklmsr directory copies, original watermarks preserved) solely for the local private demo pages (`/about`, `/branches`, `/experience`). Official brand permission and clean high-resolution originals are required before any public or commercial release.

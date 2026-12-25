@@ -2,6 +2,22 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-26 — Milestone 5 Complete About, Branches, and Experience Pages (EN & AR RTL)
+
+Built and verified all three remaining content & interactive routes strictly grounded in `Brand-Research.md` and `AIWA-Complete-Master-Prompt.md` (zero fabricated founders, storefronts, promos, or upcoming events; zero PII persisted or transmitted):
+
+- **10 untouched public reference images (`public/reference/`):** Copied unchanged (watermarks preserved) from `inputs/research/AIWA-Research/assets/`: `espresso-open.jpg`, `espresso-morning.jpg`, `cookies-stack.jpg`, `cookie-crunch.jpg`, `lifestyle-vibes.jpg`, `lifestyle-morning.jpg`, `stanley-map-cup.jpg`, `drinks-mood.jpg`, `mojito-cherry.jpg`, `lemon-mint.jpg`. Documented in [ASSET-MANIFEST.md](ASSET-MANIFEST.md) and [ASSET-CREDITS.md](ASSET-CREDITS.md).
+- **Non-PII in-memory branch preference (`src/stores/demo-order.ts`, `src/components/checkout-page.tsx`):** Added `preferredBranch` (`"stanley" | "sidi-gaber"`) and `setPreferredBranch` inside the transient `useDemoOrder` store (no `persist`) plus parameterized `generateDemoReference(prefix)`. Selecting a branch on `/branches` pre-selects it in simulated `/checkout`.
+- **Centralized EN/AR Milestone 5 copy (`src/data/pages-copy.ts`):** Honest disclaimers across all three pages (`Since 2020`, `17 Oct 2026` Sidi Gaber menu snapshot, Stanley availability unconfirmed, disputed hours & 3 reference phone candidates, historical promo overlays, archived `22 October 2026` workshop, `"No confirmed upcoming events"`, and simulated booking labels).
+- **New pages & styling (`src/app/pages.css`, imported in `src/app/[locale]/layout.tsx`, wired in `src/app/[locale]/[[...page]]/page.tsx`):**
+  - **About (`src/components/about-page.tsx`):** Dark cinematic hero (`Since 2020` + 4 stats + Blender 3D concept renders), alternating Coffee/Cookie/Alexandria Lifestyle splits, 6-item public reference gallery, and yellow Menu CTA.
+  - **Branches (`src/components/branches-page.tsx`):** Yellow hero showing active pickup branch, Stanley card (public map graphic badged as non-storefront) & Sidi Gaber card (**honest neutral architectural placeholder** with verified coordinates `31.2192797, 29.943078` & `6W9V+P68`), Google Maps links, simulated pickup selection with toast, and dark discrepancy panel (`01112290266`, `01122290266`, `01100333285` + hours variance, `<bdi dir="ltr">` safe).
+  - **Experience (`src/components/experience-page.tsx`):** Dark lifestyle hero, Stanley Focus Zone & Coffee on the Go cards, dark Workshop Archive with calm `"No confirmed upcoming events"` card + **Mosaic Art Workshop with Artiva** (`22 October 2026 · 5–9 pm`) strictly badged **Past Event** with accessible **Radix Dialog** archive details, local-state-only **Simulated Booking Preview** (`react-hook-form` + `zod`, `DEMO-EXP-XXXX`, sample fill, duplicate-submit guard, zero storage writes), and 3-card historic moments strip.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 errors, 0 warnings after removing unused `Locale` import), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `scripts/milestone5.mjs` PASS (`aboutImages: 13`, `branchHandoff: sidi-gaber -> checkout verified`, `expRef: DEMO-EXP-XXXX`, `piiLeak: false`, `[320,390,768,1024,1440]` EN & AR), `scripts/commerce.mjs` PASS, `scripts/smoke.mjs` PASS. Visually inspected EN desktop (`1440×900`) and AR mobile (`390×844`) screenshots; polished `.pg-gallery__img` (`1:1`), `.pg-media-frame` (`5:4`), and `#demo-booking` scroll margin.
+- **Uncommitted** on top of `1251d93`. Next step: **Milestone 6** (cross-browser QA across Chromium/Firefox/WebKit, performance & bundle profiling, keyboard/a11y polish).
+
+---
+
 ## 2026-12-25 — Menu 3D Hero 4-Chapter Scroll Choreography (Homepage Style)
 
 Rebuilt the `/en/menu` and `/ar/menu` 3D Hero to match the Homepage's sticky scroll-driven narrative film so the top of the Menu page opens clean and uncluttered on a single hero product, then morphs smoothly across the AIWA website palette as you scroll:

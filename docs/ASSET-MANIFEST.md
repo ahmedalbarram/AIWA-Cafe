@@ -60,6 +60,25 @@ Generated via `scripts/menu-64-unique.py` (`400×400`, `14 samples` + OIDN, adap
 - **3D Floating Menu Cards (`src/components/menu-card-3d.tsx`):** Pointer-driven `perspective` / `preserve-3d` tilt, `translateZ` floating product pop-out, dynamic radial sheen, reactive grounded shadow, subtle ambient float, and GSAP staggered card reveal.
 - **`ProductDrawer` 6-mode 3D (`src/components/drawer-3d-preview.tsx`):** Supports `hot`, `iced`, `cookie`, `bundle`, `pastry` (`croissant.glb`), and `cake` (`cake.glb`); auto-enables live 3D on WebGL2 non-reduced-motion devices with instant unique `/menu-3d/<id>.webp` backdrop.
 
+## Public Reference Images (`public/reference/`, Milestone 5)
+
+Copied untouched (watermarks preserved) from `inputs/research/AIWA-Research/assets/` strictly for private demo review on `/about`, `/branches`, and `/experience`:
+
+| Runtime file | Source file in research pack | Size (bytes) | Usage |
+|---|---|---:|---|
+| `espresso-open.jpg` | `gallery-61dff467.jpg` | 50,624 | About reference gallery (historical opening-hours promo) |
+| `espresso-morning.jpg` | `gallery-cc55fc06.jpg` | 50,059 | About Coffee Story |
+| `cookies-stack.jpg` | `gallery-352a0675.jpg` | 51,423 | About Cookie Story |
+| `cookie-crunch.jpg` | `gallery-c79b09a9.jpg` | 90,233 | About reference gallery |
+| `lifestyle-vibes.jpg` | `gallery-b99304e6.jpg` | 154,336 | About Lifestyle & Experience hero |
+| `lifestyle-morning.jpg` | `gallery-911dc895.jpg` | 51,629 | About Lifestyle & Experience Focus Zone (historical Oct promo) |
+| `stanley-map-cup.jpg` | `gallery-b6284803.jpg` | 159,929 | Branches Stanley card (public graphic, not storefront photo) |
+| `drinks-mood.jpg` | `gallery-bc701df3.jpg` | 77,226 | About & Experience reference gallery |
+| `mojito-cherry.jpg` | `gallery-524b46ad.jpg` | 38,512 | About & Experience reference gallery |
+| `lemon-mint.jpg` | `gallery-f7a340bf.jpg` | 41,320 | About & Experience reference gallery |
+
+No storefront photo was supplied for Sidi Gaber Railway Station — `/branches` renders an honest neutral architectural placeholder with verified coordinates (`31.2192797, 29.943078`, `6W9V+P68`).
+
 See [credits](ASSET-CREDITS.md). Meshopt decoding uses the local Three loader via Drei.
 
 ## Rebuild from the project root

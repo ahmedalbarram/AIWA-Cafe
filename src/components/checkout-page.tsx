@@ -52,6 +52,7 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
     () => false,
   );
   const { lines, clear } = useBag();
+  const preferredBranch = useDemoOrder((s) => s.preferredBranch);
   const setLastOrder = useDemoOrder((s) => s.setLastOrder);
 
   const [step, setStep] = useState(0);
@@ -85,11 +86,11 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
     trigger,
     control,
     setValue,
-    formState: { errors },
+    formState: { errors, dirtyFields },
   } = useForm<CheckoutValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      branchId: "stanley",
+      branchId: preferredBranch,
       pickupSlot: "asap",
       customerName: "",
       customerPhone: "",
@@ -98,6 +99,12 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
     },
     mode: "onTouched",
   });
+
+  useEffect(() => {
+    if (!dirtyFields.branchId) {
+      setValue("branchId", preferredBranch);
+    }
+  }, [preferredBranch, dirtyFields.branchId, setValue]);
 
   const values = useWatch({ control });
   const units = lines.reduce((sum, l) => sum + l.qty, 0);
