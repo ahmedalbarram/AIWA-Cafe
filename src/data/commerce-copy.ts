@@ -7,70 +7,14 @@ export interface ProductVisual {
   kind: "concept";
 }
 
-export function getProductVisual(product: ProductRecord): ProductVisual | null {
-  switch (product.id) {
-    case "aiwa-012":
-      return { src: "/showcase/latte.webp", kind: "concept" };
-    case "aiwa-017":
-    case "aiwa-018":
-      return { src: "/showcase/tea-herbs.webp", kind: "concept" };
-    case "aiwa-040":
-    case "aiwa-060":
-      return { src: "/showcase/cocoa.webp", kind: "concept" };
-    case "aiwa-041":
-    case "aiwa-062":
-      return { src: "/showcase/velvet.webp", kind: "concept" };
-    case "aiwa-042":
-    case "aiwa-043":
-    case "aiwa-044":
-    case "aiwa-061":
-    case "aiwa-063":
-    case "aiwa-064":
-      return { src: "/showcase/cookie.webp", kind: "concept" };
-    case "aiwa-052":
-    case "aiwa-053":
-    case "aiwa-054":
-      return { src: "/showcase/pastry.webp", kind: "concept" };
-    case "aiwa-055":
-    case "aiwa-056":
-    case "aiwa-057":
-      return { src: "/showcase/sandwich.webp", kind: "concept" };
-    default:
-      break;
-  }
-
-  switch (product.category.en) {
-    case "Hot Coffee":
-      return { src: "/showcase/flat.webp", kind: "concept" };
-    case "Herbs":
-      return { src: "/showcase/tea-herbs.webp", kind: "concept" };
-    case "AIWA Fresh":
-      return { src: "/showcase/fresh.webp", kind: "concept" };
-    case "Mojito":
-      return { src: "/showcase/mojito.webp", kind: "concept" };
-    case "Other Cold Drinks":
-      if (
-        product.name.en === "Water" ||
-        product.name.en === "V7 Soda"
-      ) {
-        return { src: "/showcase/soda-water.webp", kind: "concept" };
-      }
-      return { src: "/showcase/frappe-shake.webp", kind: "concept" };
-    case "Waffle":
-      return { src: "/showcase/waffle.webp", kind: "concept" };
-    case "Extras":
-      return { src: "/showcase/dessert-cake.webp", kind: "concept" };
-    case "Croafel":
-      return { src: "/showcase/croafel.webp", kind: "concept" };
-    default:
-      return null;
-  }
+export function getProductVisual(product: ProductRecord): ProductVisual {
+  return { src: `/menu-3d/${product.id}.webp`, kind: "concept" };
 }
 
 export function getProduct3DMode(
   product: ProductRecord,
   selectedOption = "",
-): "hot" | "iced" | "cookie" | "bundle" | null {
+): "hot" | "iced" | "cookie" | "bundle" | "pastry" | "cake" | null {
   if (product.category.en === "AIWA Bundles") return "bundle";
   if (product.category.en === "Cookies & Desserts") return "cookie";
   if (product.id === "aiwa-012") {
@@ -91,6 +35,20 @@ export function getProduct3DMode(
       product.name.en !== "V7 Soda")
   ) {
     return "iced";
+  }
+  if (
+    product.category.en === "Croafel" ||
+    product.id === "aiwa-052" ||
+    product.id === "aiwa-053" ||
+    product.id === "aiwa-054"
+  ) {
+    return "pastry";
+  }
+  if (
+    product.category.en === "Extras" ||
+    product.category.en === "Waffle"
+  ) {
+    return "cake";
   }
   return null;
 }
@@ -127,6 +85,21 @@ export const commerceCopy = {
       bagBarCount: (n: number) => `${n} ${n === 1 ? "item" : "items"} in bag`,
       addedToast: (name: string) => `Added ${name} to your bag`,
       cappedToast: "Maximum limit of 99 per selection reached",
+      heroScrollCue: "Scroll to explore 64 unique 3D items",
+      heroDragHint: "Drag to rotate 3D stage",
+      heroLoading: "Loading 3D showcase…",
+      heroStill: "3D concept preview",
+      heroReset: "Reset",
+      heroRotateLeft: "Rotate stage left",
+      heroRotateRight: "Rotate stage right",
+      heroSpotAll: "All 64 items · Orbiting 3D stage",
+      skipToMenu: "Skip to 64 items",
+      heroChapters: [
+        ["Signature", "Coffee."],
+        ["Iced &", "Fresh."],
+        ["Baked &", "Sweet."],
+        ["Explore the", "Menu."],
+      ],
     },
     drawer: {
       close: "Close",
@@ -317,6 +290,21 @@ export const commerceCopy = {
       bagBarCount: (n: number) => `${n} منتج في الحقيبة`,
       addedToast: (name: string) => `تمت إضافة ${name} للحقيبة`,
       cappedToast: "الحد الأقصى ٩٩ قطعة لكل اختيار",
+      heroScrollCue: "انزل لتكتشف ٦٤ منتج ثلاثي الأبعاد مختلف",
+      heroDragHint: "اسحب لتدوير المنصة 3D",
+      heroLoading: "جاري تحميل منصة 3D…",
+      heroStill: "معاينة 3D ثابتة",
+      heroReset: "إعادة",
+      heroRotateLeft: "تدوير لليسار",
+      heroRotateRight: "تدوير لليمين",
+      heroSpotAll: "٦٤ منتج مختلف · منصة 3D تفاعلية",
+      skipToMenu: "تخطّي للـ ٦٤ منتج",
+      heroChapters: [
+        ["قهوتك", "المظبوطة."],
+        ["بارد", "وفريش."],
+        ["مخبوزات", "وكوكيز."],
+        ["اكتشف", "القائمة."],
+      ],
     },
     drawer: {
       close: "إغلاق",

@@ -41,9 +41,24 @@ All 8 remaining menu categories rendered with Blender 5.3.1 Cycles CPU (**24 sam
 
 Combined with the 7 showcase renders above, **all 64 menu items** now display a category-appropriate Blender 5.3.1 3D concept render clearly badged `3D Concept` / `مجسم 3D توضيحي` (zero generic placeholders).
 
-## Interactive 3D inside `ProductDrawer` (`src/components/drawer-3d-preview.tsx`)
+## Real-time GLBs for Menu 3D Stage & ProductDrawer (`public/product/`)
 
-Dynamically imported, demand-rendered R3F `<Canvas frameloop="demand" dpr={[1, 1.5]}>` toggled on demand via `"Interactive 3D"` / `"عرض 3D تفاعلي"` (disabled under `prefers-reduced-motion`). Reuses cached Blender GLBs (`cup.glb`, `latte.glb`, `cookie.glb`, `split.glb`, `bean.glb`, `studio.hdr`) with zero extra asset downloads; supports 4 modes (`hot`, `iced`, `cookie`, `bundle`) and dynamically switches Spanish Latte between `hot` and `iced` when choosing temperature.
+Added 2 real photoscanned [Poly Haven CC0](https://polyhaven.com/license) GLBs exported via `scripts/menu-glbs.py` and compressed with `gltf-transform optimize --compress meshopt --texture-compress webp --texture-size 512`:
+
+| Runtime GLB | Source | Raw → Optimized KB | Triangles |
+|---|---|---:|---:|
+| `croissant.glb` | Poly Haven `croissant` (CC0) | 2,215.0 → 107.1 KB | 1,990 |
+| `cake.glb` | Poly Haven `strawberry_chocolate_cake` (CC0) | 2,962.8 → 273.9 KB | 13,998 |
+
+## 64 Unique Per-Product Blender Cycles Renders (`public/menu-3d/`)
+
+Generated via `scripts/menu-64-unique.py` (`400×400`, `14 samples` + OIDN, adaptive sampling `0.03`, `AgX`, CC0 `studio_small_09_4k.exr` HDRI). Every single catalog item (`aiwa-001.webp` .. `aiwa-064.webp`) has its own unique render recipe combining Poly Haven CC0 scans (`croissant`, `strawberry_chocolate_cake`, `carrot_cake`, `food_lime_01`, `lemon`, `food_pomegranate_01`, `wooden_cutting_board`), `cookie.glb`, `cup.glb`, `bean.glb`, and custom sculpted vessels/garnishes. Total size: **493 KB** (~7.7 KB average).
+
+## Interactive 3D inside Menu Hero & `ProductDrawer`
+
+- **Menu 3D Hero Stage (`src/components/menu-3d-hero.tsx`, `src/components/menu-3d-stage.tsx`):** Single demand-rendered R3F `<Canvas>` combining `cup.glb`, `latte.glb`, `cookie.glb`, `bean.glb`, `croissant.glb`, and `cake.glb`. Driven by **GSAP ScrollTrigger** + drag rotation + pointer parallax + smooth **category spotlight tweening** (`Hot Coffee` → cup, `Light Bites` → real croissant, `Extras`/`Waffle` → real cake, `Cookies` → cookie, `Cold`/`Fresh`/`Mojito` → iced tumbler, `Bundles` → cup + cookie).
+- **3D Floating Menu Cards (`src/components/menu-card-3d.tsx`):** Pointer-driven `perspective` / `preserve-3d` tilt, `translateZ` floating product pop-out, dynamic radial sheen, reactive grounded shadow, subtle ambient float, and GSAP staggered card reveal.
+- **`ProductDrawer` 6-mode 3D (`src/components/drawer-3d-preview.tsx`):** Supports `hot`, `iced`, `cookie`, `bundle`, `pastry` (`croissant.glb`), and `cake` (`cake.glb`); auto-enables live 3D on WebGL2 non-reduced-motion devices with instant unique `/menu-3d/<id>.webp` backdrop.
 
 See [credits](ASSET-CREDITS.md). Meshopt decoding uses the local Three loader via Drei.
 

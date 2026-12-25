@@ -55,23 +55,9 @@ export default async function Page({
             <HomeStorySections locale={locale} />
           </>
         ) : route === "menu" ? (
-          <>
-            <section className="cm-menu-hero">
-              <div className="section-inner">
-                <span className="cm-menu-hero__eyebrow">{cm.menu.eyebrow}</span>
-                <h1 className="cm-menu-hero__title">{cm.menu.title}</h1>
-                <p className="cm-menu-hero__subtitle">{cm.menu.subtitle}</p>
-                <span className="cm-menu-hero__note">{cm.menu.demoNote}</span>
-              </div>
-            </section>
-            <section className="cm-menu-section">
-              <div className="section-inner">
-                <Suspense>
-                  <Menu locale={locale} />
-                </Suspense>
-              </div>
-            </section>
-          </>
+          <Suspense>
+            <Menu locale={locale} />
+          </Suspense>
         ) : (
           <section className="content">
             <span className="eyebrow">AIWA / {route.toUpperCase()}</span>

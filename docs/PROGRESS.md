@@ -2,6 +2,40 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-25 — Menu 3D Hero 4-Chapter Scroll Choreography (Homepage Style)
+
+Rebuilt the `/en/menu` and `/ar/menu` 3D Hero to match the Homepage's sticky scroll-driven narrative film so the top of the Menu page opens clean and uncluttered on a single hero product, then morphs smoothly across the AIWA website palette as you scroll:
+
+- **New `src/components/menu-choreography.ts`** (mirrors `choreography.ts`): single normalized scroll progress `p ∈ [0,1]` via GSAP Timeline + `ScrollTrigger` on `.m3d-film` (`scrub: 0.28`, `invalidateOnRefresh: true`), driving `--progress`, `--bg-yellow`, `--bg-brown`, `--bg-cream`, `data-scene` (`"1"|"2"|"3"|"4"`), opening dolly-in, dynamic `rim` light intensity, bounded mouse pointer parallax, `disposed` guard, and clean `ctx.revert()` teardown.
+  - **Chapter 01 (`0.00–0.25`, Dark `#111`):** Solo `cup` centered in warm spotlight + subtle orbiting `beans`; headline `Signature Coffee.` / `قهوتك المظبوطة.`.
+  - **Chapter 02 (`0.25–0.50`, Yellow `#FFC400`):** `cup` glides left, `latte` rises from below beside it; headline `Iced & Fresh.` / `بارد وفريش.`.
+  - **Chapter 03 (`0.50–0.75`, Coffee Brown `#3B2114`):** cups glide out; bakery trio (`croissant`, `cookie`, `cake`) rises together with clean spacing; headline `Baked & Sweet.` / `مخبوزات وكوكيز.`.
+  - **Chapter 04 (`0.75–1.00`, Warm Cream `#FFF5E4`):** all 5 products reunite seamlessly above `#menu-catalog`; headline `Explore the Menu.` / `اكتشف القائمة.`.
+- **Updated `src/data/commerce-copy.ts`, `src/components/menu-3d-stage.tsx`, `src/components/menu-3d-hero.tsx`, `src/app/commerce.css`:**
+  - Memoized `croissant`/`cake` GLB clones, semantic node names (`cup`, `latte`, `cookie`, `croissant`, `cake`, `beans`, `rim`), isolated manual drag/button rotation on `spinRef`.
+  - Added `.m3d-chapters` (`01`–`04`), `.m3d-meter`, `.m3d-bg--*` palette layers, `Skip to 64 items` / `تخطّي للـ ٦٤ منتج`, scene-aware WCAG contrast, `@media (max-height: 780px)` `1366×768` laptop rules, reduced-motion/no-WebGL static yellow fallback, and mobile `290svh` layout.
+  - Polished bean orbit bounds and Chapter 3 bakery spacing after screenshot review (eliminated minor top-edge bean graze in Ch 2 and cookie overlap in Ch 3).
+- **Updated `scripts/commerce.mjs` step 9** to test all 4 chapters (`"1" → "2" → "3" → "4" → "1"`), zero horizontal overflow at `1366×768`, `.m3d-skip` anchor jump to `#menu-catalog`, drawer 3D preview, and Arabic RTL Chapter 2.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `commerce.mjs` PASS (`173 / 327 / 352 EGP`, `uniqueImages: 64`, `hero3dLive: true`, `drawer3dVerified: true`, `piiLeak: false`), `smoke.mjs` PASS, `check-product.mjs` PASS, `shelf.mjs` PASS. Visually verified `m4-ch1.png`–`m4-ch4.png` (polished v2) and `m4-ar-ch2.png`.
+- **Uncommitted** on top of `ed5a59f` (waiting for user instruction before committing).
+
+---
+
+## 2026-12-25 — Menu Pro 3D Overhaul (Poly Haven CC0 + 64 Unique Renders + Scroll-Driven 3D Stage)
+
+Major upgrade specifically focused on making `/[locale]/menu` agency-grade with real downloaded CC0 3D models, zero duplicate images, scroll-driven interactive 3D, and 3D motion cards:
+
+- **Downloaded 8 real CC0 Poly Haven 3D models (`scripts/fetch-polyhaven.mjs` → `downloaded-3d/polyhaven/`):** `croissant`, `strawberry_chocolate_cake`, `carrot_cake`, `tea_set_01`, `food_lime_01`, `lemon`, `food_pomegranate_01`, `wooden_cutting_board` (~15.34 MB, `manifest.json` saved).
+- **2 new optimized real-time GLBs (`scripts/menu-glbs.py` → `public/product/`):** `croissant.glb` (**107.1 KB**, 1,990 tris) and `cake.glb` (**273.9 KB**, 13,998 tris) with embedded 512px WebP PBR textures + Meshopt compression.
+- **64 completely unique Blender 5.3.1 Cycles renders (`scripts/menu-64-unique.py` → `public/menu-3d/aiwa-001.webp..aiwa-064.webp`):** **493 KB total** (~7.7 KB/item). Zero duplicate images across all 64 menu items! Visual 8×8 contact sheet review caught submerged coffee liquid tops + edge-on cookies; fixed both plus Turkish cezve handle framing and re-rendered those 23 IDs. Verified v2 contact sheet.
+- **Interactive scroll-driven 3D Menu Hero Stage (`menu-3d-hero.tsx`, `menu-3d-stage.tsx`):** Demand-rendered R3F scene loading `cup`, `latte`, `cookie`, `bean`, `croissant`, and `cake` GLBs with **GSAP ScrollTrigger**, drag rotation, mouse parallax, accessible Rotate/Reset controls, and **live category spotlight tweening** (e.g. clicking `Light Bites` flies the real Poly Haven croissant into center spotlight).
+- **3D floating tilt product cards (`menu-card-3d.tsx`):** Every card visibly pops out in `preserve-3d` with smooth pointer-driven `rotateX`/`rotateY` tilt, dynamic radial specular sheen, grounded reactive shadow, subtle ambient float, and GSAP staggered entrance animation — no click required to see 3D motion.
+- **Expanded `ProductDrawer` 3D viewer (`drawer-3d-preview.tsx`, `product-drawer.tsx`):** Added `pastry` (`croissant.glb`) and `cake` (`cake.glb`) modes (6 modes total) and auto-enabled live 3D on WebGL2 non-reduced-motion devices.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (16 SSG routes), `scripts/commerce.mjs` PASS (`uniqueImages: 64`, `hero3dLive: true`, `drawer3dVerified: true`, `173 / 327 / 352 EGP`, zero PII leak, all 5 widths), `smoke.mjs` PASS, `check-product.mjs` PASS, `shelf.mjs` PASS. Visually inspected `m4-en-menu-3d-hero.png`, `m4-en-menu-3d-croissant.png`, `m4-ar-menu-3d-hero.png`, `m4-en-menu-cookies.png`, and `menu-64-sheet-v2.webp`.
+- Updated [ASSET-CREDITS.md](ASSET-CREDITS.md) and [ASSET-MANIFEST.md](ASSET-MANIFEST.md).
+
+---
+
 ## 2026-12-25 — Milestone 4 Blender 3D Upgrade (All 64 Visuals + Interactive Drawer 3D)
 
 Committed Milestone 4 baseline (`128854e`, 17 files) first, then added full Blender 5.3.1 3D coverage across Milestone 4:

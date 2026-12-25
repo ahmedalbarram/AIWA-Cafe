@@ -19,21 +19,27 @@ try {
     if (m.type() === "error") errors.push(`console.error: ${m.text()}`);
   });
 
-  // 1. Menu: bilingual search, category filter, sort, reset
+  // 1. Menu: bilingual search, category filter, sort, reset, 64 UNIQUE 3D visuals
   await page.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".products article").count(), 64);
-  assert.equal(
-    await page.locator(".cm-media-placeholder").count(),
-    0,
-    "Expected all 64 menu items to have Blender 3D visuals",
-  );
+  const imgAudit = await page.evaluate(() => {
+    const imgs = [...document.querySelectorAll(".products article img")];
+    return {
+      count: imgs.length,
+      uniqueSrcs: new Set(imgs.map((i) => i.getAttribute("src"))).size,
+      allLoaded: imgs.every((i) => i.getAttribute("src")?.startsWith("/menu-3d/")),
+    };
+  });
+  assert.equal(imgAudit.count, 64, "Expected 64 menu images");
+  assert.equal(imgAudit.uniqueSrcs, 64, `Expected 64 UNIQUE srcs, got ${imgAudit.uniqueSrcs}`);
+  assert.equal(imgAudit.allLoaded, true, "All menu images should come from /menu-3d/");
 
   if (shotDir) {
     await page.screenshot({ path: `${shotDir}/m4-en-menu.png`, fullPage: false });
-    await page.locator(".products article").nth(50).scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
-    await page.screenshot({ path: `${shotDir}/m4-en-menu-lower.png`, fullPage: false });
+    await page.locator(".products article").nth(40).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: `${shotDir}/m4-en-menu-cookies.png`, fullPage: false });
     await page.evaluate(() => window.scrollTo(0, 0));
   }
 
@@ -215,30 +221,98 @@ try {
     }
   }
 
-  // 9. Interactive 3D preview inside ProductDrawer (under normal motion)
+  // 9. Interactive 4-Chapter Scroll-Driven Menu 3D Hero Stage + ProductDrawer 3D
   const page3d = await browser.newPage({
-    viewport: { width: 1280, height: 850 },
+    viewport: { width: 1366, height: 768 },
     reducedMotion: "no-preference",
   });
   page3d.on("pageerror", (e) => errors.push(`3d: ${e.message}`));
   await page3d.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
+  await page3d.waitForSelector('.m3d-stage[data-live="true"]', { timeout: 30000 });
+  await page3d.waitForSelector('.m3d-film[data-scene]', { timeout: 15000 });
+  await page3d.waitForTimeout(1300);
+
+  const scrollToFraction = async (fraction) => {
+    await page3d.evaluate((f) => {
+      const film = document.querySelector(".m3d-film");
+      const top = film.getBoundingClientRect().top + window.scrollY;
+      const max = Math.max(1, film.clientHeight - window.innerHeight);
+      window.scrollTo({ top: top + max * f, behavior: "instant" });
+    }, fraction);
+    await page3d.waitForTimeout(700);
+    return page3d.evaluate(() => ({
+      scene: document.querySelector(".m3d-film")?.getAttribute("data-scene"),
+      scrollW: document.documentElement.scrollWidth,
+      innerW: window.innerWidth,
+    }));
+  };
+
+  for (const [f, expected, shot] of [
+    [0.05, "1", "m4-ch1.png"],
+    [0.35, "2", "m4-ch2.png"],
+    [0.63, "3", "m4-ch3.png"],
+    [0.94, "4", "m4-ch4.png"],
+    [0.05, "1", null],
+  ]) {
+    const res = await scrollToFraction(f);
+    assert.equal(res.scene, expected, `Expected scene ${expected} at fraction ${f}, got ${res.scene}`);
+    assert.equal(res.scrollW, res.innerW, `Horizontal overflow at fraction ${f}: ${res.scrollW}`);
+    if (shot && shotDir) {
+      await page3d.screenshot({ path: `${shotDir}/${shot}` });
+    }
+  }
+
+  // Test Skip link jumps cleanly to #menu-catalog
+  await page3d.locator(".m3d-hero__cue").click();
+  await page3d.waitForTimeout(700);
+  const catalogTop = await page3d.evaluate(
+    () => document.querySelector("#menu-catalog").getBoundingClientRect().top,
+  );
+  assert.ok(catalogTop < 260, `Expected #menu-catalog near top after skip, got ${catalogTop}`);
+
+  // Test interactive 3D preview inside ProductDrawer
   await page3d.getByRole("button", { name: "Options Spanish Latte" }).click();
   await page3d.waitForSelector(".cm-drawer", { state: "visible" });
   await page3d.waitForSelector(".cm-3d-toggle", { state: "visible", timeout: 10000 });
   await page3d.locator('.cm-drawer input[value="cold"]').check();
-  await page3d.locator(".cm-3d-toggle").click();
   await page3d.waitForSelector(".cm-drawer canvas", { timeout: 20000 });
-  await page3d.waitForTimeout(1600);
+  await page3d.waitForTimeout(1200);
   if (shotDir) {
     await page3d.screenshot({ path: `${shotDir}/m4-drawer-3d.png` });
   }
   await page3d.keyboard.press("Escape");
   await page3d.close();
 
+  // Arabic live 3D Menu hero Chapter 2 screenshot (Yellow + Dual Cups RTL)
+  const pageAr = await browser.newPage({
+    viewport: { width: 1366, height: 768 },
+    reducedMotion: "no-preference",
+  });
+  pageAr.on("pageerror", (e) => errors.push(`ar3d: ${e.message}`));
+  await pageAr.goto(`${base}/ar/menu`, { waitUntil: "networkidle" });
+  await pageAr.waitForSelector('.m3d-stage[data-live="true"]', { timeout: 30000 });
+  await pageAr.waitForSelector('.m3d-film[data-scene]', { timeout: 15000 });
+  await pageAr.evaluate(() => {
+    const film = document.querySelector(".m3d-film");
+    const top = film.getBoundingClientRect().top + window.scrollY;
+    const max = Math.max(1, film.clientHeight - window.innerHeight);
+    window.scrollTo({ top: top + max * 0.35, behavior: "instant" });
+  });
+  await pageAr.waitForTimeout(900);
+  const arScene = await pageAr.evaluate(() =>
+    document.querySelector(".m3d-film")?.getAttribute("data-scene"),
+  );
+  assert.equal(arScene, "2", `Expected AR scene 2, got ${arScene}`);
+  if (shotDir) {
+    await pageAr.screenshot({ path: `${shotDir}/m4-ar-ch2.png` });
+  }
+  await pageAr.close();
+
   assert.deepEqual(errors, [], `Browser errors: ${errors.join(" | ")}`);
   console.log("COMMERCE_E2E_OK", {
     totalChecked: "173 / 327 / 352 EGP",
-    all64Visuals: true,
+    uniqueImages: 64,
+    hero3dLive: true,
     drawer3dVerified: true,
     ref,
     piiLeak: false,

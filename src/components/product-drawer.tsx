@@ -91,12 +91,13 @@ function ProductDrawerInner({
           document.createElement("canvas").getContext("webgl2"),
         );
         setCan3D(ok);
+        if (ok && mode3D) setShow3D(true);
       }
     };
     check();
     motion.addEventListener("change", check);
     return () => motion.removeEventListener("change", check);
-  }, []);
+  }, [mode3D]);
 
   const ready = useCallback(() => setLive3D(true), []);
   const fail = useCallback(() => {
@@ -143,10 +144,26 @@ function ProductDrawerInner({
 
   return (
     <div className="cm-drawer-body">
-      <div className={`cm-drawer-media${show3D ? " is-3d" : ""}`}>
-        {show3D && mode3D ? (
+      <div className={`cm-drawer-media${show3D && mode3D ? " is-3d" : ""}`}>
+        {visual && (
+          <img
+            src={visual.src}
+            alt={displayName}
+            width={400}
+            height={400}
+            loading="eager"
+            style={{ opacity: show3D && live3D ? 0 : 1 }}
+          />
+        )}
+        {!visual && (
+          <div className="cm-media-placeholder">
+            <Coffee size={40} aria-hidden />
+            <span>{menuCopy.noPhotoLabel}</span>
+          </div>
+        )}
+        {show3D && mode3D && (
           <>
-            <div className="cm-drawer-canvas">
+            <div className="cm-drawer-canvas" style={{ opacity: live3D ? 1 : 0 }}>
               <Guard fail={fail}>
                 <Drawer3DPreview
                   mode={mode3D}
@@ -162,22 +179,9 @@ function ProductDrawerInner({
               {live3D ? copy.dragHint : copy.loading3d}
             </span>
           </>
-        ) : visual ? (
-          <>
-            <img
-              src={visual.src}
-              alt={displayName}
-              width={320}
-              height={320}
-              loading="eager"
-            />
-            <span className="cm-visual-badge">{menuCopy.conceptLabel}</span>
-          </>
-        ) : (
-          <div className="cm-media-placeholder">
-            <Coffee size={40} aria-hidden />
-            <span>{menuCopy.noPhotoLabel}</span>
-          </div>
+        )}
+        {!(show3D && mode3D) && visual && (
+          <span className="cm-visual-badge">{menuCopy.conceptLabel}</span>
         )}
 
         {can3D && mode3D && (

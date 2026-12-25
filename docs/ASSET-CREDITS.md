@@ -18,4 +18,19 @@ Sketchfab API metadata saved as docs/<model-id>.json. All four listings explicit
 
 Blender 5.3.1 Cycles renders in public/showcase are private concept illustrations. The mug, foam, cold drinks and pastry are procedural models from scripts/showcase.py. The cookie variants use the texturecan model credited above, with new tints and modeled chunks. The interactive bundle view uses the original concept cup, texturecan cookie, fervinas beans and Poly Haven environment with the same credits linked in the footer.
 
-Rebuild with Blender in background mode using scripts/showcase.py after producing the source cookie GLB and maps. This regenerates the WebP images and assets/source/showcase.blend. The seven 480px WebP files total 127,420 bytes. The WebGL pair is loaded on approach, shares cached assets and uses on-demand rendering. Reduced motion uses the still illustrations.
+Rebuild with Blender in background mode using scripts/showcase.py after producing the source cookie GLB and maps. This regenerates the WebP images and assets/source/showcase.blend.
+
+## Poly Haven CC0 3D models (Menu 3D Stage & 64 unique renders)
+
+All 8 photoscanned 3D models downloaded from [Poly Haven](https://polyhaven.com/) via `scripts/fetch-polyhaven.mjs` into `downloaded-3d/polyhaven/` (manifest saved alongside) under [CC0 (Public Domain)](https://polyhaven.com/license):
+
+- [Croissant](https://polyhaven.com/a/croissant) — optimized into runtime `public/product/croissant.glb` (107.1 KB Meshopt + 512px WebP PBR) and used in `Light Bites` / `Croafel` renders
+- [Strawberry Chocolate Cake](https://polyhaven.com/a/strawberry_chocolate_cake) — optimized into runtime `public/product/cake.glb` (273.9 KB Meshopt + 512px WebP PBR) and used in `Molten Cake` render
+- [Carrot Cake](https://polyhaven.com/a/carrot_cake) — used in `Cheesecake` render
+- [Tea Set 01](https://polyhaven.com/a/tea_set_01) — archived locally in `downloaded-3d/polyhaven/`
+- [Food Lime 01](https://polyhaven.com/a/food_lime_01) — used in `Lemon Mint` and `Mojito Classic` renders
+- [Lemon](https://polyhaven.com/a/lemon) — used in `Mix Herbs`, `Strawberry Lemonade`, and `Lemon` renders
+- [Food Pomegranate 01](https://polyhaven.com/a/food_pomegranate_01) — used in `Mojito Pomegranate` render
+- [Wooden Cutting Board](https://polyhaven.com/a/wooden_cutting_board) — used in `Turkey & Cheese Croissant` and all 3 sandwich renders
+
+The 64 unique per-product Blender 5.3.1 Cycles renders live in `public/menu-3d/aiwa-001.webp` through `aiwa-064.webp` (493 KB total, rebuilt via `scripts/menu-64-unique.py`). All are concept illustrations, not photographs of actual AIWA branch inventory.

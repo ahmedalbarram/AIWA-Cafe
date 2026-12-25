@@ -10,7 +10,7 @@ import {
 import { Suspense, useEffect, useMemo } from "react";
 import { DoubleSide, Mesh, NeutralToneMapping, SRGBColorSpace } from "three";
 
-export type Drawer3DMode = "hot" | "iced" | "cookie" | "bundle";
+export type Drawer3DMode = "hot" | "iced" | "cookie" | "bundle" | "pastry" | "cake";
 
 export interface Drawer3DProps {
   mode: Drawer3DMode;
@@ -394,6 +394,32 @@ function BundleScene({
   );
 }
 
+function ScannedGlbScene({
+  path,
+  rotation,
+  scale,
+  ready,
+}: {
+  path: string;
+  rotation: [number, number, number];
+  scale: number;
+  ready: () => void;
+}) {
+  const gltf = useGLTF(path, false, true);
+  const cloned = useMemo(() => gltf.scene.clone(), [gltf.scene]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(ready);
+    return () => cancelAnimationFrame(id);
+  }, [ready]);
+
+  return (
+    <group rotation={rotation} scale={scale}>
+      <primitive object={cloned} />
+    </group>
+  );
+}
+
 export default function Drawer3DPreview({
   mode,
   productId,
@@ -431,6 +457,22 @@ export default function Drawer3DPreview({
         )}
         {mode === "bundle" && (
           <BundleScene productId={productId} ready={ready} />
+        )}
+        {mode === "pastry" && (
+          <ScannedGlbScene
+            path="/product/croissant.glb"
+            rotation={[0.38, 0.35, 0.08]}
+            scale={1.38}
+            ready={ready}
+          />
+        )}
+        {mode === "cake" && (
+          <ScannedGlbScene
+            path="/product/cake.glb"
+            rotation={[0.36, -0.4, 0.0]}
+            scale={1.32}
+            ready={ready}
+          />
         )}
         <OrbitControls
           enableZoom={false}
