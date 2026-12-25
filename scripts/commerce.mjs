@@ -23,9 +23,18 @@ try {
   await page.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".products article").count(), 64);
+  assert.equal(
+    await page.locator(".cm-media-placeholder").count(),
+    0,
+    "Expected all 64 menu items to have Blender 3D visuals",
+  );
 
   if (shotDir) {
-    await page.screenshot({ path: `${shotDir}/m4-en-menu.png` });
+    await page.screenshot({ path: `${shotDir}/m4-en-menu.png`, fullPage: false });
+    await page.locator(".products article").nth(50).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: `${shotDir}/m4-en-menu-lower.png`, fullPage: false });
+    await page.evaluate(() => window.scrollTo(0, 0));
   }
 
   // Arabic search while on EN route
@@ -206,9 +215,31 @@ try {
     }
   }
 
+  // 9. Interactive 3D preview inside ProductDrawer (under normal motion)
+  const page3d = await browser.newPage({
+    viewport: { width: 1280, height: 850 },
+    reducedMotion: "no-preference",
+  });
+  page3d.on("pageerror", (e) => errors.push(`3d: ${e.message}`));
+  await page3d.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
+  await page3d.getByRole("button", { name: "Options Spanish Latte" }).click();
+  await page3d.waitForSelector(".cm-drawer", { state: "visible" });
+  await page3d.waitForSelector(".cm-3d-toggle", { state: "visible", timeout: 10000 });
+  await page3d.locator('.cm-drawer input[value="cold"]').check();
+  await page3d.locator(".cm-3d-toggle").click();
+  await page3d.waitForSelector(".cm-drawer canvas", { timeout: 20000 });
+  await page3d.waitForTimeout(1600);
+  if (shotDir) {
+    await page3d.screenshot({ path: `${shotDir}/m4-drawer-3d.png` });
+  }
+  await page3d.keyboard.press("Escape");
+  await page3d.close();
+
   assert.deepEqual(errors, [], `Browser errors: ${errors.join(" | ")}`);
   console.log("COMMERCE_E2E_OK", {
     totalChecked: "173 / 327 / 352 EGP",
+    all64Visuals: true,
+    drawer3dVerified: true,
     ref,
     piiLeak: false,
     widthsChecked: [320, 390, 768, 1024, 1440],

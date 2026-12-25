@@ -2,6 +2,18 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-25 — Milestone 4 Blender 3D Upgrade (All 64 Visuals + Interactive Drawer 3D)
+
+Committed Milestone 4 baseline (`128854e`, 17 files) first, then added full Blender 5.3.1 3D coverage across Milestone 4:
+
+- **8 new Blender 5.3.1 Cycles renders (`scripts/menu-3d.py`, `assets/source/menu-3d.blend`):** `tea-herbs.webp`, `mojito.webp`, `frappe-shake.webp`, `soda-water.webp`, `waffle.webp`, `dessert-cake.webp`, `sandwich.webp`, `croafel.webp` (`512×512`, `24 samples` + OIDN, AgX, CC0 HDRI). Fixed bottle pivot tilt (`soda-water`), deeper waffle pockets + continuous drizzle (`waffle`), cream scoop offset (`dessert-cake`), and flush caramel pool (`croafel`) after visual inspection.
+- **All 64 menu items now show Blender 3D concept visuals** (zero `.cm-media-placeholder` elements remain), honestly badged `3D Concept` / `مجسم 3D توضيحي`.
+- **Interactive 3D Viewer inside `ProductDrawer` (`src/components/drawer-3d-preview.tsx`):** Demand-rendered R3F `<Canvas>` dynamically loaded on click (`"Interactive 3D"` / `"عرض 3D تفاعلي"`), reusing cached Blender GLBs (`cup.glb`, `latte.glb`, `cookie.glb`, `split.glb`, `bean.glb`, `studio.hdr`) across 4 modes (`hot`, `iced`, `cookie`, `bundle`). Spanish Latte switches dynamically between hot sleeve cup and iced tumbler. Disabled gracefully under `prefers-reduced-motion` / context loss.
+- **Order Confirmation 3D enhancement:** Added floating top-corner Blender 3D renders (`story-espresso.webp` & `story-cookie-break.webp`) in the celebration hero (repositioned cleanly to top corners after spotting overlap in screenshot review; hidden on small mobile, static under reduced motion).
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (16 SSG routes), `scripts/commerce.mjs` PASS (`all64Visuals: true`, `drawer3dVerified: true`, `173 / 327 / 352 EGP`, zero PII leak, all 5 widths), `smoke.mjs` PASS, `shelf.mjs` PASS. Visually verified `m4-en-menu-lower.png`, `m4-drawer-3d.png`, and `m4-en-confirm.png`.
+
+---
+
 ## 2026-12-25 — Milestone 4 Complete Commerce Flow (Menu, Cart, Checkout, Confirmation)
 
 Committed Stage 3.5 + Blender 5.3.1 3D upgrade checkpoint (`cf07b88`, 56 files) first, then built and verified Milestone 4 across English and Arabic.

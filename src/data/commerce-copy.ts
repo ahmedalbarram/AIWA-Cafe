@@ -11,6 +11,9 @@ export function getProductVisual(product: ProductRecord): ProductVisual | null {
   switch (product.id) {
     case "aiwa-012":
       return { src: "/showcase/latte.webp", kind: "concept" };
+    case "aiwa-017":
+    case "aiwa-018":
+      return { src: "/showcase/tea-herbs.webp", kind: "concept" };
     case "aiwa-040":
     case "aiwa-060":
       return { src: "/showcase/cocoa.webp", kind: "concept" };
@@ -28,22 +31,67 @@ export function getProductVisual(product: ProductRecord): ProductVisual | null {
     case "aiwa-053":
     case "aiwa-054":
       return { src: "/showcase/pastry.webp", kind: "concept" };
+    case "aiwa-055":
+    case "aiwa-056":
+    case "aiwa-057":
+      return { src: "/showcase/sandwich.webp", kind: "concept" };
     default:
       break;
   }
 
+  switch (product.category.en) {
+    case "Hot Coffee":
+      return { src: "/showcase/flat.webp", kind: "concept" };
+    case "Herbs":
+      return { src: "/showcase/tea-herbs.webp", kind: "concept" };
+    case "AIWA Fresh":
+      return { src: "/showcase/fresh.webp", kind: "concept" };
+    case "Mojito":
+      return { src: "/showcase/mojito.webp", kind: "concept" };
+    case "Other Cold Drinks":
+      if (
+        product.name.en === "Water" ||
+        product.name.en === "V7 Soda"
+      ) {
+        return { src: "/showcase/soda-water.webp", kind: "concept" };
+      }
+      return { src: "/showcase/frappe-shake.webp", kind: "concept" };
+    case "Waffle":
+      return { src: "/showcase/waffle.webp", kind: "concept" };
+    case "Extras":
+      return { src: "/showcase/dessert-cake.webp", kind: "concept" };
+    case "Croafel":
+      return { src: "/showcase/croafel.webp", kind: "concept" };
+    default:
+      return null;
+  }
+}
+
+export function getProduct3DMode(
+  product: ProductRecord,
+  selectedOption = "",
+): "hot" | "iced" | "cookie" | "bundle" | null {
+  if (product.category.en === "AIWA Bundles") return "bundle";
+  if (product.category.en === "Cookies & Desserts") return "cookie";
+  if (product.id === "aiwa-012") {
+    return selectedOption === "cold" ? "iced" : "hot";
+  }
   if (
     product.category.en === "Hot Coffee" &&
     product.id !== "aiwa-017" &&
     product.id !== "aiwa-018"
   ) {
-    return { src: "/showcase/flat.webp", kind: "concept" };
+    return "hot";
   }
-
-  if (product.category.en === "AIWA Fresh") {
-    return { src: "/showcase/fresh.webp", kind: "concept" };
+  if (
+    product.category.en === "AIWA Fresh" ||
+    product.category.en === "Mojito" ||
+    (product.category.en === "Other Cold Drinks" &&
+      product.name.en !== "Water" &&
+      product.name.en !== "V7 Soda")
+  ) {
+    return "iced";
   }
-
   return null;
 }
 
@@ -67,7 +115,7 @@ export const commerceCopy = {
       },
       resultsCount: (n: number) => `${n} ${n === 1 ? "item" : "items"}`,
       fromPrefix: "From ",
-      conceptLabel: "Concept visual",
+      conceptLabel: "3D Concept",
       noPhotoLabel: "Photo not supplied",
       quickAdd: "Add",
       customize: "Options",
@@ -109,6 +157,10 @@ export const commerceCopy = {
       bagDesc: "Stored locally in your browser. Reference prices only.",
       bundleBadge: "Bundle",
       variantBadge: "Options",
+      view3d: "Interactive 3D",
+      viewStill: "Studio render",
+      dragHint: "Drag to spin 360°",
+      loading3d: "Loading 3D model…",
     },
     cart: {
       eyebrow: "AIWA / YOUR BAG",
@@ -253,7 +305,7 @@ export const commerceCopy = {
       },
       resultsCount: (n: number) => `${n} منتج`,
       fromPrefix: "من ",
-      conceptLabel: "رسم توضيحي",
+      conceptLabel: "مجسم 3D توضيحي",
       noPhotoLabel: "صورة المنتج غير متاحة",
       quickAdd: "أضف",
       customize: "خيارات",
@@ -295,6 +347,10 @@ export const commerceCopy = {
       bagDesc: "محفوظة محلياً في المتصفح. أسعار مرجعية فقط.",
       bundleBadge: "باقة",
       variantBadge: "خيارات",
+      view3d: "عرض 3D تفاعلي",
+      viewStill: "صورة استوديو",
+      dragHint: "اسحب للتدوير 360°",
+      loading3d: "جاري تحميل المجسم…",
     },
     cart: {
       eyebrow: "أيوة / حقيبتك",

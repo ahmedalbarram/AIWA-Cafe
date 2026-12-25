@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Coffee, Minus, Plus, X } from "lucide-react";
+import { Coffee, Minus, Plus, Rotate3D, X } from "lucide-react";
 import { money, type Locale } from "@/data/catalog";
 import {
   commerceCopy,
+  getProduct3DMode,
   getProductVisual,
   type ProductRecord,
 } from "@/data/commerce-copy";
@@ -14,6 +16,11 @@ import {
   isBundleItem,
   type CartLineInput,
 } from "./home-bag";
+import { Guard } from "./product-view";
+
+const Drawer3DPreview = dynamic(() => import("./drawer-3d-preview"), {
+  ssr: false,
+});
 
 interface ProductDrawerProps {
   locale: Locale;
@@ -66,6 +73,38 @@ function ProductDrawerInner({
   const [flavorId, setFlavorId] = useState<string>(initialFlavor);
   const [qty, setQty] = useState<number>(initialLine?.qty ?? 1);
 
+  const [can3D, setCan3D] = useState(false);
+  const [show3D, setShow3D] = useState(false);
+  const [live3D, setLive3D] = useState(false);
+
+  const mode3D = getProduct3DMode(product, option);
+
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const check = () => {
+      if (motion.matches) {
+        setCan3D(false);
+        setShow3D(false);
+        setLive3D(false);
+      } else {
+        const ok = Boolean(
+          document.createElement("canvas").getContext("webgl2"),
+        );
+        setCan3D(ok);
+      }
+    };
+    check();
+    motion.addEventListener("change", check);
+    return () => motion.removeEventListener("change", check);
+  }, []);
+
+  const ready = useCallback(() => setLive3D(true), []);
+  const fail = useCallback(() => {
+    setShow3D(false);
+    setLive3D(false);
+    setCan3D(false);
+  }, []);
+
   const needsVariant = product.variants.length > 0;
   const canSubmit = !needsVariant || Boolean(option);
 
@@ -104,8 +143,26 @@ function ProductDrawerInner({
 
   return (
     <div className="cm-drawer-body">
-      <div className="cm-drawer-media">
-        {visual ? (
+      <div className={`cm-drawer-media${show3D ? " is-3d" : ""}`}>
+        {show3D && mode3D ? (
+          <>
+            <div className="cm-drawer-canvas">
+              <Guard fail={fail}>
+                <Drawer3DPreview
+                  mode={mode3D}
+                  productId={product.id}
+                  categoryEn={product.category.en}
+                  ready={ready}
+                  fail={fail}
+                />
+              </Guard>
+            </div>
+            <span className="cm-drag-hint">
+              <Rotate3D size={14} aria-hidden />
+              {live3D ? copy.dragHint : copy.loading3d}
+            </span>
+          </>
+        ) : visual ? (
           <>
             <img
               src={visual.src}
@@ -121,6 +178,22 @@ function ProductDrawerInner({
             <Coffee size={40} aria-hidden />
             <span>{menuCopy.noPhotoLabel}</span>
           </div>
+        )}
+
+        {can3D && mode3D && (
+          <button
+            type="button"
+            className="cm-3d-toggle"
+            aria-pressed={show3D}
+            onClick={() => {
+              const next = !show3D;
+              if (!next) setLive3D(false);
+              setShow3D(next);
+            }}
+          >
+            <Rotate3D size={14} aria-hidden />
+            <span>{show3D ? copy.viewStill : copy.view3d}</span>
+          </button>
         )}
       </div>
 
@@ -190,7 +263,11 @@ function ProductDrawerInner({
           </label>
 
           {hasFlavor && (
-            <div className="cm-sub-flavors" role="radiogroup" aria-label={copy.flavorLegend}>
+            <div
+              className="cm-sub-flavors"
+              role="radiogroup"
+              aria-label={copy.flavorLegend}
+            >
               {FLAVOR_ADDONS.map((fl) => {
                 const selected = flavorId === fl.id;
                 return (

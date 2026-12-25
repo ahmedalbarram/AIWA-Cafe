@@ -49,6 +49,22 @@ export function ConfirmationPage({ locale }: { locale: Locale }) {
     <div className="cm-page-shell">
       <div className="cm-confirm-card">
         <div className="cm-confirm-hero">
+          <img
+            className="cm-confirm-3d cm-confirm-3d--left"
+            src="/showcase/story-espresso.webp"
+            alt=""
+            width={180}
+            height={180}
+            aria-hidden
+          />
+          <img
+            className="cm-confirm-3d cm-confirm-3d--right"
+            src="/showcase/story-cookie-break.webp"
+            alt=""
+            width={180}
+            height={180}
+            aria-hidden
+          />
           <div className="cm-celebrate" aria-hidden>
             <span className="cm-burst-dot cm-burst-1" />
             <span className="cm-burst-dot cm-burst-2" />

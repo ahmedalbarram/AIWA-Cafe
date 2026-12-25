@@ -24,7 +24,26 @@ All 9 concept visuals rendered with Blender 5.3.1 Cycles CPU (**32 samples**, **
 - `pastry.webp` (20.0 KB): curved laminated croissant with deeper baked color ramp & procedural flaky crust bump
 - `latte.webp` (16.4 KB) & `fresh.webp` (16.9 KB): thin-wall clear tumbler (`IOR 1.04`), layered liquids, melted ice, condensation droplets, mint leaves on `fresh`
 - `story-espresso.webp` (24.3 KB): bespoke macro shot of upgraded `cup.glb` (corrugated sleeve + `mark.png`) + orbiting PBR roasted beans (Section 6 Story)
-- `story-cookie-break.webp` (18.7 KB): bespoke macro shot of upgraded `split.glb` broken cookie halves + floating crumbs (Section 6 Story)
+- `story-cookie-break.webp` (25.1 KB): bespoke macro shot of upgraded `split.glb` broken cookie halves + floating crumbs (Section 6 Story & Order Confirmation)
+
+## Milestone 4 Menu Blender Cycles renders (`public/showcase/` via `scripts/menu-3d.py`)
+
+All 8 remaining menu categories rendered with Blender 5.3.1 Cycles CPU (**24 samples**, **OpenImageDenoise**, `512×512` transparent WebP quality 90, AgX, CC0 `studio_small_09_4k.exr` HDRI, saved in `assets/source/menu-3d.blend`):
+
+- `tea-herbs.webp` (11.6 KB): thin-wall glass mug, saucer, amber tea infusion, cinnamon stick & mint (`Tea`, `Milk Tea`, `Herbs`)
+- `mojito.webp` (11.0 KB): tall iced glass, lime-mint emerald layers, ice, lime wedge, mint, straw & condensation (`Mojito`)
+- `frappe-shake.webp` (8.6 KB): dome-lid iced cup, mocha-caramel blend, whipped cream swirl & straw (`Smoothie`, `Milkshake`, `Frappe`)
+- `soda-water.webp` (8.5 KB): chilled sparkling bottle with pivoted metallic cap, minimal yellow label & condensation (`Water`, `V7 Soda`)
+- `waffle.webp` (11.7 KB): bmesh pocketed Belgian waffle, continuous chocolate/caramel drizzle ribbons & cream scoop (`Waffle`)
+- `dessert-cake.webp` (12.4 KB): dark molten lava chocolate cake on plate with drips & cream scoop (`Molten Cake`, `Cheesecake`, `Ice Cream`)
+- `sandwich.webp` (10.6 KB): toasted panini with grill marks, cheese, greens & chicken on wood board (`Grilled Chicken`, `Sandwiches`)
+- `croafel.webp` (12.0 KB): flattened pressed caramelized croafel with waffle dimples & cream dollop (`Croafel`)
+
+Combined with the 7 showcase renders above, **all 64 menu items** now display a category-appropriate Blender 5.3.1 3D concept render clearly badged `3D Concept` / `مجسم 3D توضيحي` (zero generic placeholders).
+
+## Interactive 3D inside `ProductDrawer` (`src/components/drawer-3d-preview.tsx`)
+
+Dynamically imported, demand-rendered R3F `<Canvas frameloop="demand" dpr={[1, 1.5]}>` toggled on demand via `"Interactive 3D"` / `"عرض 3D تفاعلي"` (disabled under `prefers-reduced-motion`). Reuses cached Blender GLBs (`cup.glb`, `latte.glb`, `cookie.glb`, `split.glb`, `bean.glb`, `studio.hdr`) with zero extra asset downloads; supports 4 modes (`hot`, `iced`, `cookie`, `bundle`) and dynamically switches Spanish Latte between `hot` and `iced` when choosing temperature.
 
 See [credits](ASSET-CREDITS.md). Meshopt decoding uses the local Three loader via Drei.
 
