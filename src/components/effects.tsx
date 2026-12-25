@@ -1,92 +1,55 @@
-import { useMemo, useLayoutEffect, useRef } from "react";
-import {
-  InstancedMesh,
-  Object3D,
-  DoubleSide,
-  TorusGeometry,
-  Texture,
-  Mesh,
-} from "three";
+import { useLayoutEffect, useRef } from "react";
+import { InstancedMesh, Object3D, DoubleSide, Texture, Mesh } from "three";
+
 export function Specks({ drops = false }: { drops?: boolean }) {
   const ref = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
-    const m = ref.current!,
-      o = new Object3D();
+    const m = ref.current!;
+    const o = new Object3D();
     for (let i = 0; i < m.count; i++) {
-      const a = i * 2.4,
-        y = Math.sin(i * 39) * 1.17,
-        r = 0.795 + 0.092 * y;
-      if (drops) o.position.set(Math.sin(a) * r, y, Math.cos(a) * r);
-      else
-        o.position.set(
-          0.36 * Math.sin(a) * Math.cos(i * 18),
-          -0.21 + 0.3 * Math.cos(a),
-          Math.sin(i * 71) * 1.04,
+      const a = i * 2.3999632; // golden angle
+      if (drops) {
+        const y = Math.sin(i * 39) * 1.15;
+        const r = 0.795 + 0.092 * y;
+        o.position.set(Math.sin(a) * r, y, Math.cos(a) * r);
+        const s = 0.006 + 0.018 * Math.sin(i * 6.8) ** 4;
+        o.scale.set(s, s * 1.25, s);
+      } else {
+        // Organic 3D cloud clustered around the central fracture plane (x ≈ 0)
+        const spread = (i % 7) / 6;
+        const x =
+          Math.sin(i * 4.7 + 0.3) * (0.08 + 0.28 * spread) +
+          Math.cos(i * 11.3) * 0.09;
+        const y = Math.cos(a * 1.7) * 0.34 + Math.sin(i * 2.9) * 0.14 - 0.04;
+        const z = Math.sin(i * 5.3 + a) * 0.92;
+        o.position.set(x, y, z);
+        const base = 0.014 + 0.036 * Math.abs(Math.sin(i * 3.17)) ** 2.2;
+        o.scale.set(
+          base * (0.75 + 0.65 * ((i * 3) % 5) / 4),
+          base * (0.55 + 0.5 * ((i * 7) % 5) / 4),
+          base * (0.7 + 0.6 * ((i * 11) % 5) / 4),
         );
-      o.scale.setScalar(
-        (drops ? 0.006 : 0.012) +
-          (drops ? 0.019 : 0.043) * Math.sin(i * 6.8) ** 4,
-      );
-      o.rotation.set(i, a, y);
+      }
+      o.rotation.set(i * 0.9, a, i * 1.3);
       o.updateMatrix();
       m.setMatrixAt(i, o.matrix);
     }
     m.instanceMatrix.needsUpdate = true;
   }, [drops]);
+
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, drops ? 112 : 56]}>
+    <instancedMesh ref={ref} args={[undefined, undefined, drops ? 112 : 68]}>
       <icosahedronGeometry args={[1, drops ? 1 : 0]} />
       <meshStandardMaterial
-        color={drops ? "#fff8dd" : "#b3733c"}
+        color={drops ? "#fff9e6" : "#a86933"}
         transparent={drops}
-        opacity={drops ? 0.46 : 1}
-        roughness={drops ? 0.06 : 0.84}
+        opacity={drops ? 0.5 : 1}
+        roughness={drops ? 0.05 : 0.86}
       />
     </instancedMesh>
   );
 }
-function Swirl({ milk = false }: { milk?: boolean }) {
-  const shape = useMemo(() => {
-    const g = new TorusGeometry(1, 0.092, 12, 128, 5.47);
-    const attr = g.attributes.position;
-    for (let i = 0; i < attr.count; i++) {
-      const x = attr.getX(i),
-        y = attr.getY(i),
-        a = Math.atan2(y, x);
-      const r = 1 + 0.12 * Math.cos(3 * a) + 0.07 * Math.sin(a * 5);
-      const tip = Math.sin((Math.PI * (i % 129)) / 128) ** 0.52;
-      const radius =
-        r + (0.5 + 0.54 * Math.sin(5 * a)) * (Math.hypot(x, y) - 1) * tip;
-      const height =
-        0.39 * Math.sin(a * 1.9) + 0.1 * Math.sin(5 * a) + 0.23 * Math.cos(a);
-      attr.setXYZ(
-        i,
-        Math.cos(a) * radius,
-        Math.sin(a) * radius,
-        height +
-          attr.getZ(i) *
-            tip *
-            (1.2 + 0.75 * Math.sin(4 * a) + 0.39 * Math.cos(9 * a)),
-      );
-    }
-    g.computeVertexNormals();
-    return g;
-  }, []);
-  return (
-    <mesh
-      geometry={shape}
-      rotation={[1.3, 0.37, milk ? 1.7 : -0.2]}
-      position={[0, milk ? -0.42 : 0.73, 0]}
-      scale={milk ? 1.21 : 1.36}
-    >
-      <meshStandardMaterial
-        side={DoubleSide}
-        color={milk ? "#fff4d9" : "#96401d"}
-        roughness={0.21}
-      />
-    </mesh>
-  );
-}
+
 export function Latte({
   nodes,
   logo,
@@ -95,6 +58,9 @@ export function Latte({
   logo: Texture;
 }) {
   const ice = nodes.Ice as Mesh;
+  const coffeeSplash = nodes.CoffeeSplash as Mesh;
+  const milkSplash = nodes.MilkSplash as Mesh;
+
   return (
     <group name="cold">
       {["Milk", "Brew", "Cover", "Glass"].map((name, i) => {
@@ -108,11 +74,12 @@ export function Latte({
               renderOrder={i + 1}
             >
               <meshPhysicalMaterial
-                color={["#ffe6ba", "#87411f", "#ded6c8", "#fffaff"][i]}
-                roughness={i < 2 ? 0.32 : 0.095}
-                clearcoat={0.7}
+                color={["#ffe8c0", "#733214", "#e4dcd0", "#fffaff"][i]}
+                roughness={i < 2 ? 0.24 : 0.08}
+                clearcoat={i < 2 ? 0.65 : 0.9}
+                clearcoatRoughness={0.08}
                 transparent={i > 1}
-                opacity={[1, 1, 0.47, 0.21][i]}
+                opacity={[1, 1, 0.45, 0.22][i]}
                 depthWrite={i < 2}
                 side={DoubleSide}
               />
@@ -146,17 +113,43 @@ export function Latte({
           >
             <meshPhysicalMaterial
               transparent
-              opacity={0.6}
+              opacity={0.66}
               clearcoat={1}
-              color="#e1ebf5"
-              roughness={0.14}
+              clearcoatRoughness={0.06}
+              ior={1.31}
+              color="#e6f0fa"
+              roughness={0.08}
             />
           </mesh>
         ))}
       </group>
       <group name="splash">
-        <Swirl />
-        <Swirl milk />
+        <mesh
+          geometry={coffeeSplash.geometry}
+          position={coffeeSplash.position}
+          rotation={coffeeSplash.rotation}
+          scale={coffeeSplash.scale}
+        >
+          <meshPhysicalMaterial
+            color="#5e260e"
+            roughness={0.14}
+            clearcoat={0.9}
+            clearcoatRoughness={0.12}
+          />
+        </mesh>
+        <mesh
+          geometry={milkSplash.geometry}
+          position={milkSplash.position}
+          rotation={milkSplash.rotation}
+          scale={milkSplash.scale}
+        >
+          <meshPhysicalMaterial
+            color="#fff1d6"
+            roughness={0.16}
+            clearcoat={0.85}
+            clearcoatRoughness={0.15}
+          />
+        </mesh>
       </group>
     </group>
   );

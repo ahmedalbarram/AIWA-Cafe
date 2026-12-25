@@ -102,8 +102,10 @@ function Products({ angle, ready, fail }: Props) {
         >
           <Steam />{" "}
           <group>
-            {["Paper", "Lip", "Lid"].map((name) => {
+            {["Paper", "Lip", "Lid", "Sleeve"].map((name) => {
               const m = cup.nodes[name] as Mesh;
+              const isLid = name === "Lid";
+              const isSleeve = name === "Sleeve";
               return (
                 <mesh
                   key={name}
@@ -112,25 +114,27 @@ function Products({ angle, ready, fail }: Props) {
                   scale={m.scale}
                 >
                   <meshStandardMaterial
-                    color={name === "Lid" ? "#201d1a" : "#fff4df"}
-                    roughness={name === "Lid" ? 0.41 : 0.78}
+                    color={
+                      isLid ? "#1e1b18" : isSleeve ? "#c09060" : "#fff4df"
+                    }
+                    roughness={isLid ? 0.38 : isSleeve ? 0.9 : 0.76}
                   />
                 </mesh>
               );
             })}
             <mesh position={[0, -0.025, 0]}>
               <cylinderGeometry
-                args={[0.904, 0.793, 1.08, 64, 1, true, -0.682, 1.364]}
+                args={[0.929, 0.817, 1.06, 64, 1, true, -0.682, 1.364]}
               />
               <meshStandardMaterial
                 map={logo}
                 transparent
                 polygonOffset
                 polygonOffsetFactor={-2}
-                roughness={0.62}
+                roughness={0.6}
               />
             </mesh>
-            <mesh position={[0, 1.391, 0.805]} scale={[1, 0.05, 0.32]}>
+            <mesh position={[0, 1.404, 0.81]} scale={[1, 0.05, 0.32]}>
               <sphereGeometry args={[0.098, 24, 12]} />
               <meshBasicMaterial color="#090706" />
             </mesh>
@@ -142,6 +146,7 @@ function Products({ angle, ready, fail }: Props) {
           </group>
           {["Left", "Right"].map((key, k) => {
             const half = cookie.nodes[key] as Mesh;
+            const chunk = cookie.nodes.Chunk as Mesh;
             return (
               <group key={key} name={k ? "east" : "west"}>
                 <mesh
@@ -155,21 +160,26 @@ function Products({ angle, ready, fail }: Props) {
                   [0.32, 0.26, 0.13],
                   [-0.42, 0.43, 0.11],
                   [0.57, -0.17, 0.095],
-                  [-0.14, -0.35, 0.15],
+                  [-0.14, -0.35, 0.145],
                   [-0.59, -0.22, 0.09],
-                  [0.24, -0.57, 0.08],
-                  [-0.07, 0.13, 0.08],
+                  [0.24, -0.57, 0.085],
+                  [-0.07, 0.13, 0.082],
                 ]
                   .filter(([x]) => (k ? x > 0 : x < 0))
                   .map(([x, z, r], i) => (
                     <mesh
                       key={i}
+                      geometry={chunk.geometry}
                       position={[x, -0.098, z]}
-                      scale={[r, 0.091, r * 0.88]}
-                      rotation={[0.1, i * 1.2, 0.15]}
+                      scale={[r * 0.92, r * 0.68, r * 0.85]}
+                      rotation={[0.14 * (i % 3), i * 1.25, 0.18]}
                     >
-                      <dodecahedronGeometry args={[1, 0]} />
-                      <meshStandardMaterial color="#441e0f" roughness={0.45} />
+                      <meshPhysicalMaterial
+                        color="#35160a"
+                        roughness={0.32}
+                        clearcoat={0.35}
+                        clearcoatRoughness={0.28}
+                      />
                     </mesh>
                   ))}
               </group>

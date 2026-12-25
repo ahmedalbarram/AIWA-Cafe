@@ -40,8 +40,10 @@ function Models({ index, ready }: Props) {
   return (
     <group>
       <group rotation={[0.24, 0, 0.19]} position={[-0.55, 0.19, 0]}>
-        {["Paper", "Lip", "Lid"].map((name) => {
+        {["Paper", "Lip", "Lid", "Sleeve"].map((name) => {
           const m = cup.nodes[name] as Mesh;
+          const isLid = name === "Lid";
+          const isSleeve = name === "Sleeve";
           return (
             <mesh
               key={name}
@@ -50,15 +52,15 @@ function Models({ index, ready }: Props) {
               scale={m.scale}
             >
               <meshStandardMaterial
-                roughness={name === "Lid" ? 0.34 : 0.7}
-                color={name === "Lid" ? "#211a18" : "#fff5e4"}
+                roughness={isLid ? 0.34 : isSleeve ? 0.9 : 0.7}
+                color={isLid ? "#1e1b18" : isSleeve ? "#c09060" : "#fff5e4"}
               />
             </mesh>
           );
         })}
         <mesh position={[0, -0.025, 0]}>
           <cylinderGeometry
-            args={[0.904, 0.793, 1.08, 64, 1, true, -0.682, 1.364]}
+            args={[0.929, 0.817, 1.06, 64, 1, true, -0.682, 1.364]}
           />
           <meshStandardMaterial map={maps[0]} alphaTest={0.5} />
         </mesh>

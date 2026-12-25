@@ -2,43 +2,84 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
-## 2026-12-25 — Takeover audit (no feature code changed)
+## 2026-12-25 — Blender 5.3.1 3D Upgrade Pass (real-time GLBs + Cycles showcase)
 
-New session took over from the previous model. Read-only audit plus verification runs. Only this file was added.
+Upgraded both the real-time Three.js/R3F hero models and all Blender Cycles editorial renders using Blender 5.3.1 headless:
+
+### Real-time GLBs (`scripts/product.py`, `scripts/chapters.py`, `public/product/`)
+- `cup.glb` (46.1 KB Meshopt): refined lid silhouette + new corrugated kraft **`Sleeve`** mesh.
+- `latte.glb` (55.6 KB Meshopt): organically melted beveled `Ice` + sculpted **`CoffeeSplash`** and **`MilkSplash`** crowns with satellite teardrop droplets (replacing procedural `TorusGeometry` hoops).
+- `split.glb` (143.6 KB Meshopt): subdivided craggy 3D fracture seam + irregular beveled **`Chunk`** node (replacing `dodecahedronGeometry` chips).
+- `cookie.glb` (74.5 KB) & `bean.glb` (10.6 KB) re-exported & compressed. Total hero runtime GLBs: **255.9 KB**.
+- `studio.tsx`, `pair.tsx`, `effects.tsx` updated with kraft sleeve material, lifted decal cylinder (zero Z-fighting), `meshPhysicalMaterial` chunks & splashes (`clearcoat`, `ior: 1.31` ice), and organic 3D fracture crumb cloud.
+- `public/product/poster.webp` regenerated from the upgraded live 3D scene via `node scripts/review.mjs --poster`.
+
+### Cycles showcase & Story renders (`scripts/showcase.py`, `public/showcase/`)
+- Upgraded from 7 samples @ 480px grey world to **32 samples + OpenImageDenoise @ 640×640 AgX** lit by CC0 `studio_small_09_4k.exr` HDRI.
+- Upgraded all 7 existing WebP renders (`flat`, `cookie`, `velvet`, `cocoa`, `pastry`, `fresh`, `latte`) and added 2 bespoke Story macro shots: `story-espresso.webp` and `story-cookie-break.webp` (wired into Section 6 Story).
+- Added `--only=<names>` filter to `scripts/showcase.py` for fast targeted re-renders; fixed handle placement on `flat`, glass IOR (`1.04`) on `latte`/`fresh`, deeper croissant bake on `pastry`, and removed stray reference `Chunk` node in `story-cookie-break`.
+
+### Verification results
+- `pnpm typecheck` PASS · `pnpm lint` PASS · `pnpm test` PASS (3/3) · `pnpm build` PASS (16 SSG routes).
+- `review.mjs --poster` PASS (13 draw calls) · `smoke.mjs` PASS · `check-product.mjs` PASS · `film.mjs` PASS · `shelf.mjs` PASS · `verify-stage35.mjs` PASS.
+- Visual review completed for updated `en-film.png`, `en-scene-1/3/4.png`, `story-espresso.webp`, `story-cookie-break.webp`, `flat.webp`, `pastry.webp`, `fresh.webp`, `latte.webp`, and `stage35-en-story.png`.
+- See updated [ASSET-MANIFEST.md](ASSET-MANIFEST.md).
+
+### Live preview
+Production server running locally on `http://127.0.0.1:3000/en` and `http://127.0.0.1:3000/ar`.
+
+### Next proposed step
+Milestone 4 (Full Menu + Product Drawer + Cart + simulated Checkout + Order Confirmation), plus optional replacement of procedural croissant/ceramic cup if the user downloads higher-detail CC0/CC BY models into `downloaded-3d/`.
+
+---
+
+## 2026-12-25 — Stage 3.5 Complete Homepage + structural fixes
+
+Baseline committed (`c1e31b3`, 103 files). Leftover servers on ports 3000 and 3001 stopped. `pnpm@11.25.0` installed globally and verified.
+
+### What was fixed / added
+
+1. **Multiple root layouts for real `<html lang>` & `<html dir>`:**
+   - Replaced `src/app/layout.tsx`, `src/app/page.tsx`, and `src/app/not-found.tsx` with `src/app/(root)/{layout,page,not-found}.tsx` and `src/app/[locale]/{layout,not-found}.tsx`.
+   - `/en/*` renders `<html lang="en" dir="ltr">`; `/ar/*` renders `<html lang="ar" dir="rtl">` with localized `generateMetadata`.
+2. **Centralized bilingual copy:** `src/data/site-copy.ts` holds typed `en`/`ar` copy for demo banner, nav/mobile menu, Homepage Sections 6–10, branch metadata, historical Mosaic Art Workshop (22 Oct 2026, marked past), social links, reference phone candidates (unconfirmed), and 3D credits (CC BY 4.0 + CC0).
+3. **Sticky compact header + mobile drawer + live bag count:** `src/components/site-header.tsx` renders unchanged `/branding/logo.png`, desktop nav with `aria-current`, route-preserving locale toggle, live `ShoppingBag` count from `useBag`, Explore Menu CTA, and accessible Radix Dialog mobile drawer (`<= 760px`) with Escape close. Fixed `.shade`/`.tray` z-index (`30`/`31`) above `.site-header` (`20`) and offset `.film[data-scene] .chapters` below the sticky header.
+4. **Homepage Sections 6–9:** `src/components/home-story-sections.tsx`
+   - Section 6: **Coffee & Cookies Story** (dark `#111`, since-2020 statement, 3 verified stats, concept 3D renders, About link).
+   - Section 7: **More Than Coffee** (Stanley Focus Zone, Coffee on the Go, past Mosaic Art Workshop with Artiva on 22 Oct 2026 — no upcoming events fabricated).
+   - Section 8: **Find Your AIWA** (Stanley & Sidi Gaber Railway Station cards with hours confirmation disclaimer, Google Maps links, plus codes, and Branches link).
+   - Section 9: **Final CTA** (yellow `#ffc400`, "Ready for a Good Mood?", Explore Menu & Find a branch pills).
+5. **Section 10 — Premium Footer:** `src/components/site-footer.tsx` (shared on all routes, fully bilingual & RTL-safe, 4-column grid with nav, branches, social + unconfirmed reference phones, demo notice, and `#credits` bar covering Fervinas, texturecan, and Poly Haven HDRI).
+6. **Styling & BiDi/RTL fixes:** `src/app/home-complete.css` using CSS logical properties, WCAG-compliant contrast, responsive breakpoints down to `320px`, and `prefers-reduced-motion` support. Wrapped plus codes, time ranges, and phone numbers in `<bdi dir="ltr">` so Arabic aligns natively right with accurate LTR digit ranges.
+
+### Verification results
+
+- `pnpm typecheck` PASS · `pnpm lint` PASS · `pnpm test` PASS (3/3 catalog tests) · `pnpm build` PASS (`/`, `/_not-found`, 16 SSG locale routes).
+- Legacy browser scripts on `http://127.0.0.1:3001` (production server): `smoke.mjs`, `check-product.mjs`, `film.mjs`, `shelf.mjs` all PASS (legacy `docs/` snapshots restored from backup afterwards).
+- Stage 3.5 Playwright check (`1440×900`, `390×844`, `320×800`, EN & AR): PASS — `<html lang>`/`<html dir>` verified, zero horizontal or header overflow, all 10 sections present in order, `#credits` present, all 13 external links use `target="_blank"`, mobile drawer opens with 6 links and closes with Escape, header bag count synced live (`0` → `1`), `.tray` z-index (`31`) > `.site-header` z-index (`20`).
+- Visual screenshot review completed for EN & AR desktop/mobile plus dedicated Story, More, Branches, and Footer captures. BiDi alignment fixes verified in a second capture pass.
+- Local server stopped after QA.
 
 ### Stage ↔ milestone map
 
-| Previous "Stage" | Master prompt milestone | Status (verified in code) |
+| Stage | Master prompt milestone | Status |
 |---|---|---|
-| Stage 0 preflight | M0 | Done (docs/IMPLEMENTATION.md) |
-| Stage 1 foundation | M1 | Mostly done; gaps below |
-| Stage 2 product view | M2 | Done (cup/cookie/bean GLBs, poster fallback, context loss) |
-| Stage 3 five-chapter hero | M3 part 1 | Done as procedural/concept quality (docs/STAGE-3.md) |
-| "Homepage collections" | M3 part 2, home sections 2–5 | Done: marquee, Discover, Featured, Bundles + home bag drawer |
-| "Stage 3.5" home sections 6–10 | M3 part 3 | **Not implemented.** No Story, More Than Coffee, Find Your AIWA, Final CTA. Footer is the basic Stage 1 footer |
-| — | M4 menu/cart/checkout/confirmation | Not started (menu has search/filter/sort only) |
-| — | M5 About/Branches/Experience | Stub pages only |
-| — | M6, M7 | Not started |
-
-### Verification results (this session)
-
-- `tsc --noEmit` PASS · `eslint .` PASS · `vitest run` PASS (3 catalog tests) · `next build` PASS (16 localized SSG routes).
-- Browser scripts against the dev server on 127.0.0.1:3001 (Edge/Chromium headless): `smoke.mjs`, `check-product.mjs`, `film.mjs`, `shelf.mjs` all PASS, no page errors. These scripts overwrite files in docs/; originals were restored from a backup afterwards.
-- No Playwright test suite/config exists; E2E = the ad-hoc scripts in scripts/.
-- Blender 5.3.1 headless works (`--background --factory-startup`), opened assets/source/split.blend.
-
-### Known issues found
-
-- Git repo has **no commits**; everything is untracked.
-- `pnpm` is not on PATH (no corepack). node_modules is installed and works via `node_modules/.bin/*`.
-- Two leftover servers from the previous session: `next dev` on :3001 and `next start` on :3000.
-- `<html lang>` is always `en`, also on /ar routes (dir=rtl is set on an inner div only).
-- No mobile menu (nav wraps on 390px), no cart icon/count in header, no sticky/compact header.
-- Footer heading is English-only and its punctuation flips in RTL.
-- next-intl installed but unused; strings are inline ternaries.
-- Menu cards have no images, no product drawer, no add-to-bag. Cart/checkout/confirmation are placeholders.
-- Home bag (`aiwa-bag` v1) exists only inside the homepage showcase.
+| Stage 0 preflight | M0 | Done |
+| Stage 1 foundation | M1 | Done (`<html lang/dir>`, header, footer, centralized Stage 3.5 copy fixed; `next-intl` still optional/unused) |
+| Stage 2 product view | M2 | Done |
+| Stage 3 five-chapter hero | M3 part 1 | Done (prototype/concept 3D quality) |
+| Homepage collections | M3 part 2 (sections 2–5) | Done |
+| **Stage 3.5 Complete Homepage** | **M3 part 3 (sections 6–10)** | **Done & verified** |
+| Next: M4 or Blender 3D pass | M4 / M2–M3 upgrade | Pending approval |
 
 ### Next proposed step
 
-Stage 3.5 (finish homepage sections 6–10) after user approval. See the chat report.
+Either:
+- **Milestone 4 (Recommended next):** Full Menu experience (images/concept visuals, product customization drawer, add-to-bag across all 64 items & 11 categories), dedicated Cart page, multi-step simulated Checkout, and Order Confirmation — reusing the existing `useBag` (`aiwa-bag` v1) store.
+- **OR Blender 3D Upgrade Pass:** Upgrade the procedural cups, cookie fracture seam, splash meshes, ice, and 200px cup logo texture using Blender 5.3.1 headless before moving to M4.
+
+---
+
+## 2026-12-25 — Takeover audit (no feature code changed)
+
+New session took over from the previous model. Read-only audit plus verification runs (`tsc`, `eslint`, `vitest`, `next build`, `smoke`, `check-product`, `film`, `shelf`, Blender 5.3.1 check). Saved as baseline commit `c1e31b3`.
