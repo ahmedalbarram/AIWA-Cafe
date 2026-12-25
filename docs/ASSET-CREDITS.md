@@ -38,3 +38,7 @@ The 64 unique per-product Blender 5.3.1 Cycles renders live in `public/menu-3d/a
 ## Milestone 5 Public Reference Copies (`public/reference/`)
 
 Ten untouched reference JPEGs (`espresso-open.jpg`, `espresso-morning.jpg`, `cookies-stack.jpg`, `cookie-crunch.jpg`, `lifestyle-vibes.jpg`, `lifestyle-morning.jpg`, `stanley-map-cup.jpg`, `drinks-mood.jpg`, `mojito-cherry.jpg`, `lemon-mint.jpg`) were copied directly from `inputs/research/AIWA-Research/assets/` (public Aklmsr directory copies, original watermarks preserved) solely for the local private demo pages (`/about`, `/branches`, `/experience`). Official brand permission and clean high-resolution originals are required before any public or commercial release.
+
+## Milestone 5 Bespoke Blender 5.3.1 3D Assets (`scripts/pages-3d.py`)
+
+`portafilter.glb`, `pin.glb`, `mosaic.glb`, `badge-pin.webp`, `badge-mosaic.webp`, and `badge-focus.webp` are original procedural models created in Blender 5.3.1 for this private demo and lit by the CC0 `studio_small_09_4k.exr` HDRI (Sergej Majboroda / Poly Haven). All are concept illustrations, not official packaging or venue photographs.

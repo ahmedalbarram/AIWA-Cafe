@@ -79,6 +79,19 @@ Copied untouched (watermarks preserved) from `inputs/research/AIWA-Research/asse
 
 No storefront photo was supplied for Sidi Gaber Railway Station — `/branches` renders an honest neutral architectural placeholder with verified coordinates (`31.2192797, 29.943078`, `6W9V+P68`).
 
+## Milestone 5 Bespoke Blender 5.3.1 3D Upgrade (`scripts/pages-3d.py`, `assets/source/pages-3d.blend`)
+
+Added 3 custom real-time Meshopt GLBs (`public/product/`, **87.1 KB total**) and 3 transparent `512×512` Cycles WebP floating card badges (`public/showcase/`, `24 samples` + OIDN, `AgX`, CC0 `studio_small_09_4k.exr` HDRI):
+
+| Asset | Size | Nodes / purpose |
+|---|---:|---|
+| `public/product/portafilter.glb` | 20.8 KB | `Basket` (incl. twin spout), `CoffeePuck`, `Collar`, `Handle` — About 3-chapter hero |
+| `public/product/pin.glb` | 30.0 KB | `PinBody`, `PinCore`, `RingInner`, `RingOuter` — Branches 3-chapter hero |
+| `public/product/mosaic.glb` | 36.3 KB | `Tray`, `TilesGold`, `TilesCream`, `TilesBrown`, `Shards` (`gltf-transform meshopt`, all 5 nodes preserved) — Experience 3-chapter hero |
+| `public/showcase/badge-pin.webp` | 18.8 KB | Floating 3D prop on Branches cards & hero fallback |
+| `public/showcase/badge-mosaic.webp` | 19.4 KB | Floating 3D prop on Experience archived workshop card & hero fallback |
+| `public/showcase/badge-focus.webp` | 13.0 KB | Floating 3D prop (minimalist laptop w/ keycaps + mini AIWA cup) on Stanley Focus Zone card |
+
 See [credits](ASSET-CREDITS.md). Meshopt decoding uses the local Three loader via Drei.
 
 ## Rebuild from the project root

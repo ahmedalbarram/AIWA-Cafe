@@ -153,11 +153,72 @@ try {
     }
   }
 
+  // 5. Live WebGL2 3-Chapter Scroll-Driven 3D Heroes on About, Branches, Experience (1366x768)
+  const p3d = await browser.newPage({
+    viewport: { width: 1366, height: 768 },
+    reducedMotion: "no-preference",
+  });
+  p3d.on("pageerror", (e) => errors.push(`p3d pageerror: ${e.message}`));
+  p3d.on("console", (m) => {
+    if (m.type() === "error") errors.push(`p3d console.error: ${m.text()}`);
+  });
+
+  const test3dRoute = async (route, shots) => {
+    await p3d.goto(`${base}${route}`, { waitUntil: "networkidle" });
+    await p3d.waitForSelector('.p3d-stage[data-live="true"]', { timeout: 30000 });
+    await p3d.waitForSelector(".p3d-film[data-scene]", { timeout: 15000 });
+    await p3d.waitForTimeout(1150);
+
+    for (const [f, expected, shotName] of [
+      [0.05, "1", shots[0]],
+      [0.5, "2", shots[1]],
+      [0.94, "3", shots[2]],
+      [0.05, "1", null],
+    ]) {
+      await p3d.evaluate((frac) => {
+        const film = document.querySelector(".p3d-film");
+        const top = film.getBoundingClientRect().top + window.scrollY;
+        const max = Math.max(1, film.clientHeight - window.innerHeight);
+        window.scrollTo({ top: top + max * frac, behavior: "instant" });
+      }, f);
+      await p3d.waitForTimeout(650);
+      const state = await p3d.evaluate(() => ({
+        scene: document.querySelector(".p3d-film")?.getAttribute("data-scene"),
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+      }));
+      assert.equal(
+        state.scene,
+        expected,
+        `${route} expected scene ${expected} at ${f}, got ${state.scene}`,
+      );
+      assert.equal(state.scrollW, state.innerW, `Overflow on ${route} @ ${f}: ${state.scrollW}`);
+      if (shotName && shotDir) {
+        await p3d.screenshot({ path: `${shotDir}/${shotName}` });
+      }
+    }
+  };
+
+  await test3dRoute("/en/about", ["m5-3d-about-ch1.png", null, "m5-3d-about-ch3.png"]);
+  await test3dRoute("/en/branches", ["m5-3d-branches-ch1.png", "m5-3d-branches-ch2.png", null]);
+  await test3dRoute("/en/experience", ["m5-3d-exp-ch1.png", "m5-3d-exp-ch2.png", null]);
+
+  // Arabic RTL Experience live 3D Chapter 1 screenshot
+  await p3d.goto(`${base}/ar/experience`, { waitUntil: "networkidle" });
+  await p3d.waitForSelector('.p3d-stage[data-live="true"]', { timeout: 30000 });
+  await p3d.waitForSelector('.p3d-film[data-scene="1"]', { timeout: 15000 });
+  await p3d.waitForTimeout(1150);
+  if (shotDir) {
+    await p3d.screenshot({ path: `${shotDir}/m5-3d-ar-exp-ch1.png` });
+  }
+  await p3d.close();
+
   assert.deepEqual(errors, [], `Browser errors: ${errors.join(" | ")}`);
   console.log("MILESTONE5_E2E_OK", {
     aboutImages: aboutImgs.count,
     branchHandoff: "sidi-gaber -> checkout verified",
     expRef,
+    live3dHeroes: ["about", "branches", "experience", "ar/experience"],
     piiLeak: false,
     widthsChecked: [320, 390, 768, 1024, 1440],
   });

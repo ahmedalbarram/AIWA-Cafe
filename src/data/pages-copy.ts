@@ -35,10 +35,31 @@ export interface ReferencePhoneEntry {
 
 export const pagesCopy = {
   en: {
+    controls3d: {
+      rotateLeft: "Rotate left",
+      rotateRight: "Rotate right",
+      reset: "Reset",
+      loading3d: "Loading 3D…",
+      stillPreview: "3D concept preview",
+      concept3dTag: "3D Concept · interactive stage",
+    },
     about: {
       eyebrow: "AIWA / ABOUT · PRIVATE DEMO",
       title: "Coffee & Cookies",
       titleEm: "Since 2020.",
+      heroChapters: [
+        ["Coffee & Cookies", "Since 2020."],
+        ["Crafted for", "Alexandria."],
+        ["Espresso Meets", "Crunch."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "Skip to story",
+      marqueeItems: [
+        "Since 2020",
+        "Alexandria",
+        "Coffee & Cookies",
+        "Stanley",
+        "Sidi Gaber",
+      ] as readonly string[],
       subtitle:
         "An upbeat coffee-and-cookies concept rooted in Alexandria, Egypt — built around everyday espresso rituals, iced drinks, fresh juices, and warm cookies across two city locations.",
       conceptBadge: "3D Concept · illustrative packaging",
@@ -146,6 +167,19 @@ export const pagesCopy = {
       eyebrow: "AIWA / BRANCHES · ALEXANDRIA",
       title: "Two Alexandria",
       titleEm: "Locations.",
+      heroChapters: [
+        ["Two Alexandria", "Locations."],
+        ["Stanley", "Corniche."],
+        ["Sidi Gaber", "Station."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "Skip to branches",
+      marqueeItems: [
+        "Stanley Corniche",
+        "Sidi Gaber Station",
+        "Alexandria",
+        "Takeaway & Pickup",
+        "Good Mood",
+      ] as readonly string[],
       subtitle:
         "Listed branch details gathered from public directory snapshots. Opening hours, phone allocation, and Stanley menu availability require management confirmation.",
       activeLabel: "Active simulated pickup branch",
@@ -245,6 +279,19 @@ export const pagesCopy = {
       eyebrow: "AIWA / EXPERIENCE & EVENTS",
       title: "More Than",
       titleEm: "Coffee.",
+      heroChapters: [
+        ["More Than", "Coffee."],
+        ["Work, Sip &", "Unwind."],
+        ["Community", "Archive."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "Skip to experience",
+      marqueeItems: [
+        "Focus Zone",
+        "Coffee on the Go",
+        "Workshop Archive",
+        "Artiva Mosaic",
+        "Alexandria",
+      ] as readonly string[],
       subtitle:
         "Spaces, quick takeaway rituals, and archived workshops drawn strictly from public AIWA content — zero fabricated upcoming events or active promos.",
       heroImageAlt: "Public reference image of AIWA iced drink atmosphere",
@@ -397,10 +444,31 @@ export const pagesCopy = {
     },
   },
   ar: {
+    controls3d: {
+      rotateLeft: "تدوير لليسار",
+      rotateRight: "تدوير لليمين",
+      reset: "إعادة",
+      loading3d: "جاري تحميل 3D…",
+      stillPreview: "معاينة 3D ثابتة",
+      concept3dTag: "مجسم 3D توضيحي · منصة تفاعلية",
+    },
     about: {
       eyebrow: "أيوة / عن البراند · عرض خاص",
       title: "قهوة وكوكيز",
       titleEm: "منذ ٢٠٢٠.",
+      heroChapters: [
+        ["قهوة وكوكيز", "منذ ٢٠٢٠."],
+        ["من قلب", "الإسكندرية."],
+        ["الإسبريسو", "مع القرمشة."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "تخطّي للقصة",
+      marqueeItems: [
+        "منذ ٢٠٢٠",
+        "الإسكندرية",
+        "قهوة وكوكيز",
+        "ستانلي",
+        "سيدي جابر",
+      ] as readonly string[],
       subtitle:
         "تجربة قهوة وكوكيز حيوية من قلب الإسكندرية — معمولة لطقوس الإسبريسو اليومية، المشروبات المثلجة، العصاير الفريش، والكوكيز الدافئة في فرعين بالمدينة.",
       conceptBadge: "مجسم 3D توضيحي · تغليف تخيلي",
@@ -507,6 +575,19 @@ export const pagesCopy = {
       eyebrow: "أيوة / الفروع · الإسكندرية",
       title: "فرعين في",
       titleEm: "الإسكندرية.",
+      heroChapters: [
+        ["فرعين في", "الإسكندرية."],
+        ["كورنيش", "ستانلي."],
+        ["محطة", "سيدي جابر."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "تخطّي للفروع",
+      marqueeItems: [
+        "كورنيش ستانلي",
+        "محطة سيدي جابر",
+        "الإسكندرية",
+        "استلام سريع",
+        "مزاج حلو",
+      ] as readonly string[],
       subtitle:
         "بيانات الفروع من لقطات دلائل عامة. المواعيد وتخصيص أرقام التواصل وتوافر قائمة ستانلي تحتاج تأكيد الإدارة.",
       activeLabel: "فرع الاستلام التجريبي الحالي",
@@ -606,6 +687,19 @@ export const pagesCopy = {
       eyebrow: "أيوة / التجربة والفعاليات",
       title: "أكثر من",
       titleEm: "قهوة.",
+      heroChapters: [
+        ["أكثر من", "قهوة."],
+        ["شغل ومزاج", "وانطلاق."],
+        ["أرشيف", "الفعاليات."],
+      ] as ReadonlyArray<readonly [string, string]>,
+      skipLabel: "تخطّي للتجربة",
+      marqueeItems: [
+        "Focus Zone",
+        "Coffee on the Go",
+        "أرشيف الورش",
+        "ورشة الفسيفساء",
+        "الإسكندرية",
+      ] as readonly string[],
       subtitle:
         "المساحات، تجربة التيك أواي السريعة، وأرشيف الورش من محتوى أيوة العام فقط — بدون أي فعاليات قادمة مختلقة أو عروض مزيفة.",
       heroImageAlt: "صورة مرجعية لأجواء أيوة ومشروباتها",

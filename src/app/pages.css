@@ -1419,7 +1419,642 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pg-branch-card {
+  .pg-branch-card,
+  .pg-tilt,
+  .pg-tilt__sheen,
+  .pg-tilt__float {
     transition: none !important;
+  }
+
+  .pg-tilt__float img,
+  .pg-marquee__track {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Milestone 5 Upgrade: 3-Chapter Interactive 3D Page Heroes
+   ========================================================= */
+.p3d-film {
+  position: relative;
+}
+
+.p3d-film[data-scene] {
+  height: 290svh;
+}
+
+.p3d-hero {
+  position: relative;
+  overflow: clip;
+  padding-block: clamp(36px, 5vw, 72px);
+  background: radial-gradient(
+      ellipse 56% 78% at 74% 48%,
+      #2b2119 0%,
+      #141210 56%,
+      #0c0b0a 100%
+    ),
+    #111;
+  color: var(--cream);
+  transition: color 0.28s ease;
+}
+
+.p3d-film[data-variant="branches"] .p3d-hero {
+  background: radial-gradient(
+      ellipse 56% 80% at 74% 48%,
+      #ffe59f 0%,
+      #ffc400 54%,
+      #f2a200 100%
+    ),
+    var(--yellow);
+  color: var(--ink);
+}
+
+.p3d-film[data-scene] .p3d-hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-top: 106px;
+  padding-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.p3d-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* About: Dark #111 -> Yellow #FFC400 -> Cream #FFF5E4 */
+.p3d-film[data-variant="about"] .p3d-bg--mid {
+  opacity: var(--bg-mid, 0);
+  background: radial-gradient(
+      ellipse 56% 78% at 72% 48%,
+      #ffe59f 0%,
+      #ffc400 54%,
+      #f2a200 100%
+    ),
+    var(--yellow);
+}
+
+/* Branches: Yellow #FFC400 -> Dark #111 -> Cream #FFF5E4 */
+.p3d-film[data-variant="branches"] .p3d-bg--mid {
+  opacity: var(--bg-mid, 0);
+  background: radial-gradient(
+      ellipse 56% 78% at 72% 48%,
+      #2b2119 0%,
+      #141210 56%,
+      #0c0b0a 100%
+    ),
+    #111;
+}
+
+/* Experience: Dark #111 -> Coffee Brown #3B2114 -> Cream #FFF5E4 */
+.p3d-film[data-variant="experience"] .p3d-bg--mid {
+  opacity: var(--bg-mid, 0);
+  background: radial-gradient(
+      ellipse 56% 78% at 72% 48%,
+      #593420 0%,
+      #3b2114 56%,
+      #24130b 100%
+    ),
+    #3b2114;
+}
+
+.p3d-bg--end {
+  opacity: var(--bg-end, 0);
+  background: radial-gradient(
+      ellipse 58% 78% at 70% 48%,
+      #ffffff 0%,
+      #fff5e4 56%,
+      #f3e4cc 100%
+    ),
+    var(--cream);
+}
+
+/* Scene-aware WCAG contrast tokens */
+.p3d-film[data-variant="about"]:is([data-scene="2"], [data-scene="3"]) .p3d-hero,
+.p3d-film[data-variant="branches"]:is([data-scene="1"], [data-scene="3"]) .p3d-hero,
+.p3d-film[data-variant="experience"][data-scene="3"] .p3d-hero {
+  color: #16110b;
+}
+
+.p3d-film[data-variant="branches"][data-scene="2"] .p3d-hero {
+  color: var(--cream);
+}
+
+.p3d-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+[lang="ar"] .p3d-eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+}
+
+.p3d-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: clamp(36px, 5.8vw, 80px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+[lang="ar"] .p3d-title {
+  font-family: "Alexandria Variable", sans-serif;
+  letter-spacing: 0;
+  line-height: 1.24;
+}
+
+.p3d-title em {
+  font-style: normal;
+  color: var(--yellow);
+}
+
+.p3d-film[data-variant="about"]:is([data-scene="2"], [data-scene="3"]) .p3d-title em,
+.p3d-film[data-variant="branches"]:is([data-scene="1"], [data-scene="3"], :not([data-scene])) .p3d-title em,
+.p3d-film[data-variant="experience"][data-scene="3"] .p3d-title em {
+  color: #412511;
+}
+
+.p3d-subtitle {
+  margin: 14px 0 0;
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.56;
+  max-width: 56ch;
+  opacity: 0.88;
+}
+
+.p3d-badges {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.p3d-concept-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid currentColor;
+  opacity: 0.84;
+}
+
+.p3d-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  padding-block: 6px;
+}
+
+.p3d-slot {
+  margin-top: 16px;
+}
+
+.pg-stats--hero {
+  margin-top: 0;
+  padding-top: 16px;
+  border-top-color: currentColor;
+}
+
+.pg-stats--hero .pg-stat dt {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.pg-stats--hero .pg-stat dd {
+  color: var(--yellow);
+}
+
+.p3d-film[data-variant="about"]:is([data-scene="2"], [data-scene="3"]) .pg-stats--hero .pg-stat dd {
+  color: #16110b;
+}
+
+.pg-btn-hero-primary {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 1.5px solid var(--yellow);
+  min-height: 44px;
+  gap: 6px;
+}
+
+.p3d-film[data-variant="experience"][data-scene="3"] .pg-btn-hero-primary {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.pg-btn-hero-secondary {
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+  min-height: 44px;
+  gap: 6px;
+}
+
+.p3d-chapters {
+  position: absolute;
+  top: 72px;
+  inset-inline: 5%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.p3d-film:not([data-scene]) .p3d-chapters,
+.p3d-film:not([data-scene]) .p3d-meter {
+  display: none;
+}
+
+.p3d-chapters button {
+  width: 44px;
+  height: 40px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+
+.p3d-chapters button:hover {
+  opacity: 1;
+}
+
+.p3d-film[data-scene="1"] .p3d-chapters button:nth-child(1),
+.p3d-film[data-scene="2"] .p3d-chapters button:nth-child(2),
+.p3d-film[data-scene="3"] .p3d-chapters button:nth-child(3) {
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+
+.p3d-meter {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 4;
+  height: 3px;
+  width: calc(100% * var(--progress, 0));
+  background: currentColor;
+  pointer-events: none;
+}
+
+.p3d-line {
+  display: block;
+}
+
+.p3d-line[hidden] {
+  display: none;
+}
+
+.p3d-hero__grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 52px);
+}
+
+.p3d-stage-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.p3d-stage {
+  position: relative;
+  width: min(100%, 540px, 60svh);
+  aspect-ratio: 1 / 0.88;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.p3d-stage__poster,
+.p3d-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.p3d-stage__poster {
+  object-fit: contain;
+}
+
+.p3d-stage[data-live="true"] .p3d-stage__poster {
+  opacity: 0;
+}
+
+.p3d-stage[data-live="false"] .p3d-stage__canvas {
+  opacity: 0;
+}
+
+.p3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.p3d-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 38px;
+  padding-inline: 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.p3d-controls button:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.p3d-controls__status {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* =========================================================
+   Editorial Animated Marquee Strip
+   ========================================================= */
+.pg-marquee {
+  background: var(--ink);
+  color: var(--yellow);
+  border-block: 1px solid rgba(255, 196, 0, 0.25);
+  overflow: hidden;
+  padding-block: 14px;
+}
+
+.pg-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  animation: pgMarquee 26s linear infinite;
+}
+
+[dir="rtl"] .pg-marquee__track {
+  animation-name: pgMarqueeAr;
+}
+
+.pg-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-inline: 20px;
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[lang="ar"] .pg-marquee__item {
+  font-family: "Alexandria Variable", sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pg-marquee__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cream);
+}
+
+@keyframes pgMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pgMarqueeAr {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* =========================================================
+   3D Tilt Cards with Floating Blender Props
+   ========================================================= */
+.pg-tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 35%;
+  --lift: 0;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+.pg-tilt--fill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pg-card-fill,
+.pg-tilt--fill > .pg-branch-card {
+  flex: 1;
+}
+
+.pg-tilt__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: calc(var(--lift) * 0.5);
+  background: radial-gradient(
+    circle at var(--gx) var(--gy),
+    rgba(255, 224, 130, 0.55),
+    transparent 56%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.pg-tilt--dark .pg-tilt__sheen {
+  background: radial-gradient(
+    circle at var(--gx) var(--gy),
+    rgba(255, 196, 0, 0.22),
+    transparent 58%
+  );
+}
+
+.pg-tilt__float {
+  position: absolute;
+  top: -22px;
+  inset-inline-end: -14px;
+  width: 86px;
+  height: 86px;
+  z-index: 4;
+  pointer-events: none;
+  transform: translateZ(calc(var(--lift) * 32px + 18px))
+    scale(calc(1 + var(--lift) * 0.1));
+  transition: transform 0.26s ease-out;
+}
+
+.pg-tilt__float img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.26));
+  animation: pgFloat 4.6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.pg-tilt__float-shadow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 56%;
+  height: 10px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.26), transparent 72%);
+}
+
+@keyframes pgFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Laptop 1366x768 fit */
+@media (max-height: 780px) and (min-width: 901px) {
+  .p3d-film[data-scene] .p3d-hero {
+    padding-top: 96px;
+    padding-bottom: 14px;
+  }
+
+  .p3d-title {
+    font-size: clamp(36px, 5vw, 66px);
+  }
+
+  .p3d-subtitle {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.46;
+  }
+
+  .p3d-stage {
+    width: min(100%, 460px, 56svh);
+  }
+}
+
+@media (max-width: 900px) {
+  .p3d-film[data-scene] {
+    height: 220svh;
+  }
+
+  .p3d-film[data-scene] .p3d-hero {
+    padding-top: 94px;
+    padding-bottom: 14px;
+  }
+
+  .p3d-chapters {
+    top: 60px;
+  }
+
+  .p3d-hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .p3d-title {
+    font-size: clamp(30px, 9vw, 52px);
+  }
+
+  .p3d-film[data-scene] .p3d-subtitle {
+    margin: 6px auto 0;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .p3d-badges,
+  .pg-hero-meta,
+  .p3d-slot .pg-cta-band__actions {
+    justify-content: center;
+  }
+
+  .p3d-stage {
+    width: min(100%, 300px, 38svh);
+    aspect-ratio: 1 / 0.82;
+  }
+
+  .pg-tilt__float {
+    width: 68px;
+    height: 68px;
+    top: -16px;
+    inset-inline-end: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .p3d-film[data-scene] .p3d-eyebrow,
+  .p3d-film[data-scene] .p3d-concept-tag {
+    display: none;
+  }
+
+  .p3d-slot .pg-stats--hero {
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .p3d-slot .pg-stats--hero .pg-stat dd {
+    font-size: 22px;
   }
 }

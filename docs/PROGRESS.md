@@ -2,6 +2,27 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-26 — Milestone 5 3D, Motion & Blender Upgrade (About, Branches, Experience)
+
+Committed Milestone 5 baseline (`f20356f`, 23 files) first, then upgraded `/about`, `/branches`, and `/experience` with bespoke Blender 5.3.1 3D assets, interactive 3-chapter scroll-driven 3D Heroes, floating 3D tilt cards, and GSAP motion graphics across EN & AR RTL:
+
+- **Bespoke Blender 5.3.1 3D pipeline (`scripts/pages-3d.py`, `assets/source/pages-3d.blend`):**
+  - `public/product/portafilter.glb` (**20.8 KB** Meshopt): brushed steel basket/spout, brass collar, walnut handle, espresso puck.
+  - `public/product/pin.glb` (**30.0 KB** Meshopt): beveled golden teardrop pin, espresso core, independent `RingInner` & `RingOuter` halos.
+  - `public/product/mosaic.glb` (**36.3 KB** Meshopt via `gltf-transform meshopt` preserving all 5 nodes: `Tray`, `TilesGold`, `TilesCream`, `TilesBrown`, `Shards`). Fixed an initial `optimize --join` merge that skewed gold tiles during shard orbit.
+  - 3 transparent `512×512` Cycles WebP floating badges: `badge-pin.webp` (`18.8 KB`), `badge-mosaic.webp` (`19.4 KB`), and `badge-focus.webp` (`13.0 KB`, sleek aluminum laptop with keycap rows + warm glowing screen + mini AIWA cup).
+- **Reusable 3D & motion components:**
+  - `src/components/page-3d-choreography.ts`, `src/components/page-3d-stage.tsx` (per-variant lazy GLB loading, isolated `spinRef`, WebGL context-loss fallback), `src/components/page-3d-hero.tsx` (sticky 3-chapter `.p3d-film`, `01`–`03` controls, progress meter, Rotate/Reset, Skip link, static poster fallback).
+  - `src/components/tilt-card-3d.tsx` (`preserve-3d` mouse tilt, dynamic golden sheen, floating `translateZ` Blender badge prop) and `src/components/page-motion.tsx` (`PageMotion` GSAP `ScrollTrigger` reveals + stat count-up + `PageMarquee`).
+- **Upgraded all 3 pages (`about-page.tsx`, `branches-page.tsx`, `experience-page.tsx`, `pages-copy.ts`, `pages.css`):**
+  - **About:** `#111` (solo `portafilter`) → `#FFC400` (`cup`) → `#FFF5E4` (`split` cookie + `cup` + `portafilter`, unobstructed position verified), stat count-up visible from frame 1, marquee, tilt cards & floating 3D renders.
+  - **Branches:** `#FFC400` (solo golden `pin` w/ orbiting rings) → `#111` (`latte`) → `#FFF5E4` (`cup` + `pin`), active pickup pill in hero, floating 3D pins on both branch cards (honest Sidi Gaber placeholder intact), marquee, tilt cards.
+  - **Experience:** `#111` (solo `mosaic` w/ orbiting `Shards`) → `#3B2114` (`cup` + `croissant`) → `#FFF5E4` (`mosaic` + `latte` + `cookie`), floating 3D `badge-focus`, `latte`, and `badge-mosaic` props, **Past Event** badge + Radix Dialog + zero-PII simulated booking intact.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 errors / 0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `scripts/milestone5.mjs` PASS (`aboutImages: 14`, `branchHandoff: sidi-gaber -> checkout verified`, `expRef: DEMO-EXP-8786`, `live3dHeroes: [about, branches, experience, ar/experience]`, `piiLeak: false`, `[320,390,768,1024,1440]`), `scripts/commerce.mjs` PASS, `scripts/smoke.mjs` PASS. Visually verified all live 3D chapter screenshots (`m5-3d-about-ch1/ch3`, `m5-3d-branches-ch1/ch2`, `m5-3d-exp-ch1/ch2`, `m5-3d-ar-exp-ch1`) plus full-page `Branches` & `Experience`.
+- **Uncommitted** on top of `f20356f` (waiting for user instruction to commit or start Milestone 6).
+
+---
+
 ## 2026-12-26 — Milestone 5 Complete About, Branches, and Experience Pages (EN & AR RTL)
 
 Built and verified all three remaining content & interactive routes strictly grounded in `Brand-Research.md` and `AIWA-Complete-Master-Prompt.md` (zero fabricated founders, storefronts, promos, or upcoming events; zero PII persisted or transmitted):

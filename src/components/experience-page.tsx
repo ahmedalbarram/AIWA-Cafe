@@ -21,6 +21,9 @@ import {
 import type { Locale } from "@/data/catalog";
 import { pagesCopy } from "@/data/pages-copy";
 import { generateDemoReference } from "@/stores/demo-order";
+import { Page3DHero } from "./page-3d-hero";
+import { PageMarquee, PageMotion } from "./page-motion";
+import { TiltCard3D } from "./tilt-card-3d";
 
 interface BookingFormValues {
   experienceType: "workshop" | "focus";
@@ -37,7 +40,8 @@ interface BookingPreviewReceipt extends BookingFormValues {
 
 export function ExperiencePage({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
-  const copy = pagesCopy[locale].experience;
+  const all = pagesCopy[locale];
+  const copy = all.experience;
 
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -123,65 +127,78 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
     copy.booking.slots.find((s) => s.id === id)?.label ?? id;
 
   return (
-    <div className="pg-shell">
-      {/* Dark Lifestyle Hero */}
-      <section className="pg-hero pg-hero--dark" aria-labelledby="exp-h1">
-        <div className="section-inner pg-hero__grid">
-          <div className="pg-hero__copy">
-            <span className="pg-eyebrow pg-eyebrow--yellow">{copy.eyebrow}</span>
-            <h1 id="exp-h1" className="pg-title">
-              {copy.title}
-              <br />
-              <em>{copy.titleEm}</em>
-            </h1>
-            <p className="pg-subtitle">{copy.subtitle}</p>
-            <div className="pg-cta-band__actions">
-              <a className="pill yellow" href="#demo-booking">
-                <span>{copy.heroCta}</span>
-                <ArrowDown size={17} aria-hidden />
-              </a>
-              <Link className="pill pg-btn-outline-light" href={`/${locale}/menu`}>
-                <span>{copy.heroSecondary}</span>
-                <ArrowUpRight size={17} aria-hidden />
-              </Link>
-            </div>
+    <PageMotion className="pg-shell">
+      <Page3DHero
+        variant="experience"
+        ar={ar}
+        eyebrow={copy.eyebrow}
+        chapters={copy.heroChapters}
+        subtitle={copy.subtitle}
+        posterSrc="/showcase/badge-mosaic.webp"
+        posterAlt={copy.heroImageAlt}
+        conceptBadge={all.controls3d.concept3dTag}
+        skipLabel={copy.skipLabel}
+        skipHref="#exp-highlights"
+        controlsCopy={all.controls3d}
+        footerSlot={
+          <div className="pg-cta-band__actions">
+            <a className="pill pg-btn-hero-primary" href="#demo-booking">
+              <span>{copy.heroCta}</span>
+              <ArrowDown size={17} aria-hidden />
+            </a>
+            <Link className="pill pg-btn-hero-secondary" href={`/${locale}/menu`}>
+              <span>{copy.heroSecondary}</span>
+              <ArrowUpRight size={17} aria-hidden />
+            </Link>
           </div>
+        }
+      />
 
-          <figure className="pg-hero-photo">
-            <img src="/reference/lifestyle-vibes.jpg" alt={copy.heroImageAlt} />
-            <figcaption>{copy.heroBadge}</figcaption>
-          </figure>
-        </div>
-      </section>
+      <PageMarquee items={copy.marqueeItems} />
 
       {/* Focus Zone & Coffee on the Go (Cream) */}
-      <section className="pg-section pg-section--cream" aria-label="Spaces and pickup">
+      <section
+        id="exp-highlights"
+        className="pg-section pg-section--cream"
+        aria-label="Spaces and pickup"
+      >
         <div className="section-inner pg-highlights-grid">
-          {copy.highlights.map((item) => (
-            <article key={item.id} className="pg-highlight-card">
-              <figure className="pg-highlight-media">
-                <img
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  className={item.id === "pickup" ? "is-contain" : undefined}
-                  loading="lazy"
-                />
-                <figcaption>{item.imageBadge}</figcaption>
-              </figure>
-              <div className="pg-highlight-body">
-                <span className="pg-eyebrow">
-                  {item.id === "focus" ? (
-                    <Laptop size={14} aria-hidden />
-                  ) : (
-                    <Coffee size={14} aria-hidden />
-                  )}{" "}
-                  {item.eyebrow}
-                </span>
-                <h2>{item.title}</h2>
-                <p>{item.description}</p>
-                <span className="pg-highlight-meta">{item.meta}</span>
-              </div>
-            </article>
+          {copy.highlights.map((item, idx) => (
+            <TiltCard3D
+              key={item.id}
+              className="pg-reveal pg-tilt--fill"
+              floatSrc={
+                item.id === "focus"
+                  ? "/showcase/badge-focus.webp"
+                  : "/showcase/latte.webp"
+              }
+              floatDelay={idx * 0.4}
+            >
+              <article className="pg-highlight-card pg-card-fill">
+                <figure className="pg-highlight-media">
+                  <img
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    className={item.id === "pickup" ? "is-contain" : undefined}
+                    loading="lazy"
+                  />
+                  <figcaption>{item.imageBadge}</figcaption>
+                </figure>
+                <div className="pg-highlight-body">
+                  <span className="pg-eyebrow">
+                    {item.id === "focus" ? (
+                      <Laptop size={14} aria-hidden />
+                    ) : (
+                      <Coffee size={14} aria-hidden />
+                    )}{" "}
+                    {item.eyebrow}
+                  </span>
+                  <h2>{item.title}</h2>
+                  <p>{item.description}</p>
+                  <span className="pg-highlight-meta">{item.meta}</span>
+                </div>
+              </article>
+            </TiltCard3D>
           ))}
         </div>
       </section>
@@ -189,7 +206,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
       {/* Events & Workshops Archive (Dark) */}
       <section className="pg-section pg-section--dark" aria-labelledby="exp-events-h2">
         <div className="section-inner">
-          <div className="pg-head">
+          <div className="pg-head pg-reveal">
             <span className="pg-eyebrow pg-eyebrow--yellow">
               {copy.events.eyebrow}
             </span>
@@ -201,68 +218,77 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
 
           <div className="pg-events-grid">
             {/* Calm Upcoming Status Card */}
-            <article className="pg-dark-card pg-upcoming-card">
-              <span className="pg-status-icon">
-                <CalendarClock size={24} aria-hidden />
-              </span>
-              <h3>{copy.events.upcomingTitle}</h3>
-              <p>{copy.events.upcomingBody}</p>
-              <a className="pill pg-btn-outline-light" href="#demo-booking">
-                <span>{copy.events.upcomingCta}</span>
-                <ArrowDown size={16} aria-hidden />
-              </a>
-            </article>
+            <TiltCard3D sheenDark className="pg-reveal pg-tilt--fill">
+              <article className="pg-dark-card pg-upcoming-card pg-card-fill">
+                <span className="pg-status-icon">
+                  <CalendarClock size={24} aria-hidden />
+                </span>
+                <h3>{copy.events.upcomingTitle}</h3>
+                <p>{copy.events.upcomingBody}</p>
+                <a className="pill pg-btn-outline-light" href="#demo-booking">
+                  <span>{copy.events.upcomingCta}</span>
+                  <ArrowDown size={16} aria-hidden />
+                </a>
+              </article>
+            </TiltCard3D>
 
             {/* Archived Past Event Card */}
-            <article className="pg-dark-card pg-archive-card">
-              <div className="pg-archive-card__top">
-                <span className="pg-past-badge">{copy.events.archiveBadge}</span>
-                <span className="pg-archive-date">{copy.events.archiveMeta}</span>
-              </div>
-              <h3>{copy.events.archiveTitle}</h3>
-              <p>{copy.events.archiveSummary}</p>
-              <Dialog.Root open={archiveOpen} onOpenChange={setArchiveOpen}>
-                <Dialog.Trigger asChild>
-                  <button type="button" className="pill yellow">
-                    <span>{copy.events.archiveCta}</span>
-                    <ArrowUpRight size={16} aria-hidden />
-                  </button>
-                </Dialog.Trigger>
-                <Dialog.Portal>
-                  <Dialog.Overlay className="pg-dialog-overlay" />
-                  <Dialog.Content className="pg-dialog-content">
-                    <div className="pg-dialog-head">
-                      <span className="pg-eyebrow">
-                        {copy.events.dialogEyebrow}
-                      </span>
-                      <Dialog.Close asChild>
-                        <button
-                          type="button"
-                          className="pg-dialog-close"
-                          aria-label={copy.events.dialogClose}
-                        >
-                          <X size={20} aria-hidden />
-                        </button>
-                      </Dialog.Close>
-                    </div>
-                    <Dialog.Title className="pg-dialog-title">
-                      {copy.events.archiveTitle}
-                    </Dialog.Title>
-                    <Dialog.Description className="pg-dialog-desc">
-                      {copy.events.dialogDisclaimer}
-                    </Dialog.Description>
-                    <dl className="pg-dialog-dl">
-                      {copy.events.dialogDetails.map((row) => (
-                        <div key={row.label}>
-                          <dt>{row.label}</dt>
-                          <dd>{row.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </Dialog.Content>
-                </Dialog.Portal>
-              </Dialog.Root>
-            </article>
+            <TiltCard3D
+              sheenDark
+              className="pg-reveal pg-tilt--fill"
+              floatSrc="/showcase/badge-mosaic.webp"
+              floatDelay={0.35}
+            >
+              <article className="pg-dark-card pg-archive-card pg-card-fill">
+                <div className="pg-archive-card__top">
+                  <span className="pg-past-badge">{copy.events.archiveBadge}</span>
+                  <span className="pg-archive-date">{copy.events.archiveMeta}</span>
+                </div>
+                <h3>{copy.events.archiveTitle}</h3>
+                <p>{copy.events.archiveSummary}</p>
+                <Dialog.Root open={archiveOpen} onOpenChange={setArchiveOpen}>
+                  <Dialog.Trigger asChild>
+                    <button type="button" className="pill yellow">
+                      <span>{copy.events.archiveCta}</span>
+                      <ArrowUpRight size={16} aria-hidden />
+                    </button>
+                  </Dialog.Trigger>
+                  <Dialog.Portal>
+                    <Dialog.Overlay className="pg-dialog-overlay" />
+                    <Dialog.Content className="pg-dialog-content">
+                      <div className="pg-dialog-head">
+                        <span className="pg-eyebrow">
+                          {copy.events.dialogEyebrow}
+                        </span>
+                        <Dialog.Close asChild>
+                          <button
+                            type="button"
+                            className="pg-dialog-close"
+                            aria-label={copy.events.dialogClose}
+                          >
+                            <X size={20} aria-hidden />
+                          </button>
+                        </Dialog.Close>
+                      </div>
+                      <Dialog.Title className="pg-dialog-title">
+                        {copy.events.archiveTitle}
+                      </Dialog.Title>
+                      <Dialog.Description className="pg-dialog-desc">
+                        {copy.events.dialogDisclaimer}
+                      </Dialog.Description>
+                      <dl className="pg-dialog-dl">
+                        {copy.events.dialogDetails.map((row) => (
+                          <div key={row.label}>
+                            <dt>{row.label}</dt>
+                            <dd>{row.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </Dialog.Content>
+                  </Dialog.Portal>
+                </Dialog.Root>
+              </article>
+            </TiltCard3D>
           </div>
         </div>
       </section>
@@ -273,7 +299,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
         className="pg-section pg-section--cream"
         aria-labelledby="exp-booking-h2"
       >
-        <div className="section-inner pg-booking-wrap">
+        <div className="section-inner pg-booking-wrap pg-reveal">
           <div className="pg-booking-head">
             <span className="pg-eyebrow">{copy.booking.eyebrow}</span>
             <h2 id="exp-booking-h2" className="pg-h2">
@@ -489,7 +515,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
       {/* Historic Reference Moments */}
       <section className="pg-section pg-section--soft" aria-labelledby="exp-moments-h2">
         <div className="section-inner">
-          <div className="pg-head">
+          <div className="pg-head pg-reveal">
             <span className="pg-eyebrow">{copy.moments.eyebrow}</span>
             <h2 id="exp-moments-h2" className="pg-h2">
               {copy.moments.title}
@@ -497,18 +523,20 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
             <p className="pg-body">{copy.moments.subtitle}</p>
           </div>
           <div className="pg-gallery pg-gallery--3">
-            {copy.moments.items.map((item) => (
-              <figure key={item.id} className="pg-gallery__card">
-                <div className="pg-gallery__img">
-                  <img src={item.src} alt={item.alt} loading="lazy" />
-                  <span className="pg-gallery__tag">{item.tag}</span>
-                </div>
-                <figcaption>{item.caption}</figcaption>
-              </figure>
+            {copy.moments.items.map((item, idx) => (
+              <TiltCard3D key={item.id} className="pg-reveal" floatDelay={idx * 0.25}>
+                <figure className="pg-gallery__card">
+                  <div className="pg-gallery__img">
+                    <img src={item.src} alt={item.alt} loading="lazy" />
+                    <span className="pg-gallery__tag">{item.tag}</span>
+                  </div>
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              </TiltCard3D>
             ))}
           </div>
         </div>
       </section>
-    </div>
+    </PageMotion>
   );
 }
