@@ -14,7 +14,7 @@ import {
   Rotate3D,
 } from "lucide-react";
 import { products, money, type Locale } from "@/data/catalog";
-import { lookup, useBag } from "./home-bag";
+import { lineKey, lookup, useBag } from "./home-bag";
 import { Guard } from "./product-view";
 const Pair = dynamic(() => import("./pair"), { ssr: false });
 const picks = ["aiwa-012", "aiwa-008", "aiwa-042", "aiwa-041"].map((id) =>
@@ -114,7 +114,7 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
   useEffect(() => {
     void useBag.persist.rehydrate();
   }, []);
-  const total = lines.reduce((t, l) => t + lookup(l)!.price * l.qty, 0);
+  const total = lines.reduce((t, l) => t + (lookup(l)?.unitPrice ?? 0) * l.qty, 0);
   const units = lines.reduce((t, l) => t + l.qty, 0);
   const title = (p: (typeof products)[number]) =>
     p.name[locale] +
@@ -127,12 +127,12 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
   }
   function add(p: (typeof products)[number], variant = "", amount = 1) {
     const old =
-      lines.find((l) => l.id === p.id && l.option === variant)?.qty ?? 0;
+      lines.find((l) => l.id === p.id && l.option === variant && l.addons.length === 0)?.qty ?? 0;
     if (amount + old > 99) {
       announce(ar ? "الحد الأقصى ٩٩" : "Limit of 99 per selection");
       return;
     }
-    set({ id: p.id, option: variant, qty: old + amount });
+    set({ id: p.id, option: variant, addons: [], qty: old + amount });
     announce((ar ? "تمت الإضافة • " : "Added • ") + title(p));
     open(null);
   }
@@ -369,12 +369,22 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
               <>
                 {!units && <p>{ar ? "الحقيبة فاضية" : "Your bag is empty"}</p>}
                 {lines.map((l) => {
-                  const { item, variant, price } = lookup(l)!;
+                  const found = lookup(l);
+                  if (!found) return null;
+                  const { item, variant, addons, unitPrice } = found;
+                  const lk = lineKey(l);
                   return (
-                    <div className="bagLine" key={l.id + l.option}>
+                    <div className="bagLine" key={lk}>
                       <strong>
                         {title(item)} {variant?.[locale]}
                       </strong>
+                      {addons.length > 0 && (
+                        <div className="tray-addons">
+                          {addons.map((a) => (
+                            <span key={a.id}>{a[locale]}</span>
+                          ))}
+                        </div>
+                      )}
                       <div className="priceRow">
                         <button
                           aria-label={(ar ? "قلّل " : "Decrease ") + title(item)}
@@ -390,7 +400,7 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
                         >
                           <Plus />
                         </button>
-                        <bdi>{money(price * l.qty, locale)}</bdi>
+                        <bdi>{money(unitPrice * l.qty, locale)}</bdi>
                       </div>
                     </div>
                   );
@@ -399,6 +409,25 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
                   {ar ? "الإجمالي" : "Subtotal"} ·{" "}
                   <bdi>{money(total, locale)}</bdi>
                 </h3>
+                {units > 0 && (
+                  <div className="tray-actions">
+                    <Link
+                      className="pill yellow tray-link"
+                      href={`/${locale}/checkout`}
+                      onClick={() => open(null)}
+                    >
+                      {ar ? "إتمام الطلب" : "Checkout"}
+                      <ArrowUpRight size={16} />
+                    </Link>
+                    <Link
+                      className="pill tray-link--outline"
+                      href={`/${locale}/cart`}
+                      onClick={() => open(null)}
+                    >
+                      {ar ? "عرض الحقيبة كاملة" : "View full bag"}
+                    </Link>
+                  </div>
+                )}
                 <Dialog.Close className="bagBtn">
                   {ar ? "كمّل التصفح" : "Keep browsing"}
                 </Dialog.Close>

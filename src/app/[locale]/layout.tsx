@@ -7,6 +7,8 @@ import "../globals.css";
 import "../product.css";
 import "../showcase.css";
 import "../home-complete.css";
+import "../commerce.css";
+import { ToastProvider } from "@/components/toast-provider";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";
 
@@ -40,9 +42,13 @@ export default async function LocaleLayout({
   const { locale: raw } = await params;
   if (raw !== "en" && raw !== "ar") notFound();
   const locale = raw as Locale;
+  const dir = locale === "ar" ? "rtl" : "ltr";
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
-      <body>{children}</body>
+    <html lang={locale} dir={dir}>
+      <body>
+        {children}
+        <ToastProvider dir={dir} />
+      </body>
     </html>
   );
 }

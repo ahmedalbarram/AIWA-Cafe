@@ -2,6 +2,50 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-25 — Milestone 4 Complete Commerce Flow (Menu, Cart, Checkout, Confirmation)
+
+Committed Stage 3.5 + Blender 5.3.1 3D upgrade checkpoint (`cf07b88`, 56 files) first, then built and verified Milestone 4 across English and Arabic.
+
+### What was added / upgraded
+1. **Shared cart store (`src/components/home-bag.ts`, `aiwa-bag` v2):**
+   - Added `CartLine` with `addons: string[]`, `BUNDLE_ADDONS` (`extra-shot` +25 EGP, `extra-flavor:caramel|hazelnut|vanilla` +25 EGP — allowed strictly on `AIWA Bundles`, max 1 flavor per line), `normalizeAddons`, `lineKey`, `lookup` (returns `unitPrice` in integer piastres), `sanitizeLines`, `add`, `updateQty`, `replaceLine` (merges identical lines), `remove`, `clear`, and automatic v1 → v2 migration.
+   - Persists `{ lines }` only; zero PII written to `localStorage`.
+2. **In-memory demo order store (`src/stores/demo-order.ts`):** Transient Zustand store (no `persist`) holding the simulated `DEMO-AIWA-XXXX` receipt so confirmation clears cleanly on refresh and PII never touches browser storage.
+3. **Centralized commerce copy & honest visual map (`src/data/commerce-copy.ts`):** Full EN/AR copy plus `getProductVisual` mapping only coffee/cookie/fresh/croissant/bundle items to `/showcase/*.webp` concept visuals (`null` → neutral `"Photo not supplied"` placeholder for unphotographed items).
+4. **Menu, Drawers & Pages:**
+   - `src/components/product-drawer.tsx`: Accessible Radix Dialog (side drawer on desktop mirroring RTL, bottom sheet on mobile) supporting required variants, optional bundle additions, quantity 1–99, live subtotal, and edit mode.
+   - `src/components/cart-drawer.tsx`: Reusable slide-out cart drawer with edit/remove/quantity controls, subtotal, and `/cart` + `/checkout` links.
+   - `src/components/menu.tsx`: Yellow Menu hero, bilingual search (`role="textbox"`), sticky 11-category pill rail + `"All"` counts, price sorting, responsive 4/3/2-col cards, quick-add vs customize, Sonner toasts (`src/components/toast-provider.tsx`), and floating sticky bag bar.
+   - `src/components/cart-page.tsx` (`/[locale]/cart`): 2-column desktop + sticky summary, edit options, remove, clear, empty state, reload & locale-switch persistence.
+   - `src/components/checkout-page.tsx` (`/[locale]/checkout`): 4-step `react-hook-form` + `zod` v4 flow (branch & simulated pickup window, fictitious contact details + one-click sample fill, simulated payment preference with zero card inputs, review & duplicate-submit guard).
+   - `src/components/confirmation-page.tsx` (`/[locale]/order-confirmation`): Celebratory burst animation (reduced-motion safe), prominent **"Demo order — not sent to AIWA"** badge, `DEMO-AIWA-XXXX` reference, branch + Google Maps link, itemized summary, and graceful missing-order fallback on direct reload.
+   - `src/app/commerce.css`: Full responsive styling with CSS logical properties, WCAG contrast, `44px+` tap targets, and RTL arrow mirroring.
+   - Updated `src/components/home-showcase.tsx` with addons display and `/cart` + `/checkout` links inside the homepage bag tray.
+
+### Bugs found & fixed during verification
+- **Vitest `@/` alias:** switched `home-bag.ts` import to `../data/catalog` so Vitest runs cleanly with zero extra config.
+- **ESLint warnings:** removed unused `Locale` import in `commerce-copy.ts` and replaced `watch()` with `useWatch({ control })` in `checkout-page.tsx`.
+- **Checkout Step 2→3 auto-submit:** React reused the DOM `<button>` when switching `type="button"` → `type="submit"`. Fixed with distinct `key` props and `step !== 3` guard in `onSubmit`.
+- **320px overflow on `/en/order-confirmation`:** lowered `.content .page-title` minimum font size to `34px` with `overflow-wrap: break-word` (eliminated 12px overflow).
+
+### Verification results
+- `pnpm typecheck`: **PASS** (0 errors)
+- `pnpm lint`: **PASS** (0 errors, 0 warnings)
+- `pnpm test`: **PASS** (2 files, **8/8** tests: `tests/catalog.test.ts` + new `tests/bag.test.ts`)
+- `pnpm build`: **PASS** (`/`, `/_not-found`, 16 localized SSG routes)
+- `scripts/commerce.mjs` (Playwright): **PASS** (`COMMERCE_E2E_OK` — `173 / 327 / 352 EGP`, `DEMO-AIWA-XXXX`, zero PII in `localStorage`/`sessionStorage`, corrupted storage sanitized, EN/AR reload & locale switch persisted, zero overflow at `320/390/768/1024/1440` across all 4 commerce routes)
+- `scripts/smoke.mjs`: **PASS** (rerun after transient Windows file handle lock)
+- Earlier in cycle: `check-product.mjs`, `film.mjs`, `shelf.mjs`, and `verify-stage35.mjs` all **PASS**
+- Visual screenshots inspected via `read_file`: EN/AR Menu desktop & mobile (`390px`), EN/AR Cart, Checkout, and Confirmation (minor cosmetic note: search placeholder text trims slightly on 390px input).
+
+### Live preview
+Production server running locally on `http://127.0.0.1:3000/en` and `/ar` (including `/menu`, `/cart`, `/checkout`, `/order-confirmation`).
+
+### Next proposed step
+**Milestone 5:** Complete **About**, **Branches**, and **Experience** pages using verified research copy and imagery (with explicit placeholder/reference labels, past 22 Oct 2026 Mosaic Art Workshop archive, no fabricated upcoming events, and simulated booking preview).
+
+---
+
 ## 2026-12-25 — Blender 5.3.1 3D Upgrade Pass (real-time GLBs + Cycles showcase)
 
 Upgraded both the real-time Three.js/R3F hero models and all Blender Cycles editorial renders using Blender 5.3.1 headless:

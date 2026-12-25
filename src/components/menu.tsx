@@ -1,101 +1,374 @@
 "use client";
-import { useSearchParams } from "next/navigation";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import {
+  ArrowUpRight,
+  Coffee,
+  Plus,
+  Search,
+  ShoppingBag,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import { toast } from "sonner";
 import { products, money, type Locale } from "@/data/catalog";
+import {
+  commerceCopy,
+  getProductVisual,
+  type ProductRecord,
+} from "@/data/commerce-copy";
+import { CartDrawer } from "./cart-drawer";
+import {
+  isBundleItem,
+  lookup,
+  useBag,
+  type CartLine,
+  type CartLineInput,
+} from "./home-bag";
+import { ProductDrawer } from "./product-drawer";
+
+const categories = [...new Set(products.map((p) => p.category.en))].map(
+  (en) => ({
+    en,
+    ar: products.find((p) => p.category.en === en)!.category.ar,
+    count: products.filter((p) => p.category.en === en).length,
+  }),
+);
+
 export function Menu({ locale }: { locale: Locale }) {
+  const ar = locale === "ar";
+  const copy = commerceCopy[locale].menu;
+  const searchParams = useSearchParams();
+  const initialParam = searchParams.get("category");
+
   const [query, setQuery] = useState("");
-  const initial = useSearchParams().get("category");
   const [category, setCategory] = useState(
-    products.some((p) => p.category.en === initial) ? initial! : "",
+    products.some((p) => p.category.en === initialParam) ? initialParam! : "",
   );
-  const [sort, setSort] = useState("source");
-  const filtered = products
-    .filter(
-      (p) =>
-        (!category || p.category.en === category) &&
-        `${p.name.en} ${p.name.ar} ${p.category.en} ${p.category.ar}`
-          .toLowerCase()
-          .includes(query.toLowerCase()),
-    )
-    .sort((a, b) =>
-      sort === "low"
-        ? a.price - b.price
-        : sort === "high"
-          ? b.price - a.price
-          : 0,
-    );
+  const [sort, setSort] = useState<"source" | "low" | "high">("source");
+
+  const [drawerProduct, setDrawerProduct] = useState<ProductRecord | null>(
+    null,
+  );
+  const [editKey, setEditKey] = useState<string | null>(null);
+  const [initialLine, setInitialLine] = useState<{
+    option: string;
+    addons: string[];
+    qty: number;
+  } | null>(null);
+  const [productOpen, setProductOpen] = useState(false);
+  const [bagOpen, setBagOpen] = useState(false);
+
+  const { lines, add, replaceLine, remove } = useBag();
+
+  useEffect(() => {
+    void useBag.persist.rehydrate();
+  }, []);
+
+  const units = lines.reduce((sum, l) => sum + l.qty, 0);
+  const subtotal = lines.reduce(
+    (sum, l) => sum + (lookup(l)?.unitPrice ?? 0) * l.qty,
+    0,
+  );
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return products
+      .filter(
+        (p) =>
+          (!category || p.category.en === category) &&
+          (!q ||
+            `${p.name.en} ${p.name.ar} ${p.category.en} ${p.category.ar}`
+              .toLowerCase()
+              .includes(q)),
+      )
+      .sort((a, b) =>
+        sort === "low"
+          ? a.price - b.price
+          : sort === "high"
+            ? b.price - a.price
+            : 0,
+      );
+  }, [category, query, sort]);
+
+  function openCustomize(product: ProductRecord) {
+    setEditKey(null);
+    setInitialLine(null);
+    setDrawerProduct(product);
+    setProductOpen(true);
+  }
+
+  function openEditLine(line: CartLine, key: string) {
+    const item = products.find((p) => p.id === line.id);
+    if (!item) return;
+    setEditKey(key);
+    setInitialLine({
+      option: line.option,
+      addons: line.addons,
+      qty: line.qty,
+    });
+    setDrawerProduct(item);
+    setProductOpen(true);
+  }
+
+  function handleQuickAdd(product: ProductRecord) {
+    if (product.variants.length > 0 || isBundleItem(product)) {
+      openCustomize(product);
+      return;
+    }
+    const res = add({ id: product.id, option: "", addons: [], qty: 1 });
+    if (res.capped && res.added === 0) {
+      toast.warning(copy.cappedToast);
+    } else {
+      toast.success(copy.addedToast(product.name[locale]));
+    }
+  }
+
+  function handleDrawerSubmit(line: CartLineInput, existingKey?: string | null) {
+    const item = products.find((p) => p.id === line.id);
+    if (existingKey) {
+      replaceLine(existingKey, line);
+      if (item) toast.success(commerceCopy[locale].drawer.saveChanges);
+    } else {
+      const res = add(line);
+      if (res.capped && res.added === 0) {
+        toast.warning(copy.cappedToast);
+      } else if (item) {
+        toast.success(copy.addedToast(item.name[locale]));
+      }
+    }
+  }
+
+  const hasActiveFilters = Boolean(query.trim() || category || sort !== "source");
+
   return (
-    <>
-      <div className="filters">
-        <input
-          aria-label={locale === "ar" ? "ابحث في القائمة" : "Search menu"}
-          placeholder={
-            locale === "ar" ? "ابحث عن مزاجك…" : "Find your good mood…"
-          }
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <select
-          aria-label={locale === "ar" ? "القسم" : "Category"}
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-        >
-          <option value="">
-            {locale === "ar" ? "كل الأقسام" : "All categories"}
-          </option>
-          {[...new Set(products.map((p) => p.category.en))].map((c) => (
-            <option key={c} value={c}>
-              {products.find((p) => p.category.en === c)!.category[locale]}
-            </option>
-          ))}
-        </select>
-        <select
-          aria-label={locale === "ar" ? "ترتيب الأسعار" : "Sort by price"}
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
-          <option value="source">
-            {locale === "ar" ? "ترتيب القائمة" : "Menu order"}
-          </option>
-          <option value="low">
-            {locale === "ar" ? "السعر: تصاعدي" : "Price: low to high"}
-          </option>
-          <option value="high">
-            {locale === "ar" ? "السعر: تنازلي" : "Price: high to low"}
-          </option>
-        </select>
+    <div className={`cm-menu${units > 0 ? " has-bag-bar" : ""}`}>
+      <div className="cm-menu-controls">
+        <div className="cm-search-wrap">
+          <Search size={18} aria-hidden className="cm-search-icon" />
+          <input
+            type="text"
+            role="textbox"
+            className="cm-search-input"
+            aria-label={copy.searchLabel}
+            placeholder={copy.searchPlaceholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button
+              type="button"
+              className="cm-search-clear"
+              aria-label={copy.resetFilters}
+              onClick={() => setQuery("")}
+            >
+              <X size={16} aria-hidden />
+            </button>
+          )}
+        </div>
+
+        <label className="cm-sort-wrap">
+          <SlidersHorizontal size={16} aria-hidden />
+          <select
+            aria-label={copy.sortLabel}
+            value={sort}
+            onChange={(e) => setSort(e.target.value as "source" | "low" | "high")}
+          >
+            <option value="source">{copy.sortOptions.source}</option>
+            <option value="low">{copy.sortOptions.low}</option>
+            <option value="high">{copy.sortOptions.high}</option>
+          </select>
+        </label>
       </div>
-      <p aria-live="polite">
-        {filtered.length} {locale === "ar" ? "نتيجة" : "results"}
-      </p>
-      <div className="products">
-        {filtered.map((p) => (
-          <article key={p.id}>
-            <span className="eyebrow">{p.category[locale]}</span>
-            <h3>{p.name[locale]}</h3>
-            <p>
-              {p.variants.length > 0 ? (locale === "ar" ? "من " : "From ") : ""}
-              {money(p.price, locale)}
-            </p>
-            <small>
-              {locale === "ar"
-                ? "صورة المنتج غير متاحة"
-                : "Product photograph not supplied"}
-            </small>
-          </article>
-        ))}
-      </div>
-      {!filtered.length && (
+
+      <div
+        className="cm-cat-rail"
+        role="tablist"
+        aria-label={copy.categoryAria}
+      >
         <button
-          onClick={() => {
-            setQuery("");
-            setCategory("");
-          }}
+          type="button"
+          role="tab"
+          aria-selected={category === ""}
+          className={`cm-cat-pill${category === "" ? " is-active" : ""}`}
+          onClick={() => setCategory("")}
         >
-          {locale === "ar" ? "مسح الفلاتر" : "Reset filters"}
+          <span>{copy.allCategories}</span>
+          <span className="cm-cat-count">{products.length}</span>
         </button>
+        {categories.map((cat) => {
+          const active = category === cat.en;
+          return (
+            <button
+              key={cat.en}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`cm-cat-pill${active ? " is-active" : ""}`}
+              onClick={() => setCategory(cat.en)}
+            >
+              <span>{ar ? cat.ar : cat.en}</span>
+              <span className="cm-cat-count">{cat.count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="cm-results-bar">
+        <p className="cm-results-count" aria-live="polite">
+          {copy.resultsCount(filtered.length)}
+        </p>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="cm-reset-link"
+            onClick={() => {
+              setQuery("");
+              setCategory("");
+              setSort("source");
+            }}
+          >
+            {copy.resetFilters}
+          </button>
+        )}
+      </div>
+
+      <div className="products cm-products-grid">
+        {filtered.map((p) => {
+          const visual = getProductVisual(p);
+          const hasVariants = p.variants.length > 0;
+          const bundle = isBundleItem(p);
+          const needsDrawer = hasVariants || bundle;
+
+          return (
+            <article key={p.id} className="cm-card">
+              <button
+                type="button"
+                className="cm-card-hit"
+                onClick={() => openCustomize(p)}
+              >
+                <div className="cm-card-media">
+                  {visual ? (
+                    <>
+                      <img
+                        src={visual.src}
+                        alt={p.name[locale]}
+                        width={320}
+                        height={320}
+                        loading="lazy"
+                      />
+                      <span className="cm-visual-badge">
+                        {copy.conceptLabel}
+                      </span>
+                    </>
+                  ) : (
+                    <div className="cm-media-placeholder">
+                      <Coffee size={28} aria-hidden />
+                      <span>{copy.noPhotoLabel}</span>
+                    </div>
+                  )}
+                </div>
+
+                <span className="cm-card-eyebrow">{p.category[locale]}</span>
+                <h3 className="cm-card-title">{p.name[locale]}</h3>
+              </button>
+
+              <div className="cm-card-foot">
+                <span className="cm-card-price">
+                  {hasVariants ? copy.fromPrefix : ""}
+                  <bdi>{money(p.price, locale)}</bdi>
+                </span>
+                <button
+                  type="button"
+                  className={`cm-card-add${needsDrawer ? " is-options" : ""}`}
+                  aria-label={`${needsDrawer ? copy.customize : copy.quickAdd} ${p.name[locale]}`}
+                  onClick={() => handleQuickAdd(p)}
+                >
+                  {needsDrawer ? (
+                    <span>{copy.customize}</span>
+                  ) : (
+                    <>
+                      <Plus size={16} aria-hidden />
+                      <span className="cm-add-label">{copy.quickAdd}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {!filtered.length && (
+        <div className="cm-empty-state">
+          <Search size={36} aria-hidden />
+          <h3>{copy.emptyTitle}</h3>
+          <p>{copy.emptyDesc}</p>
+          <button
+            type="button"
+            className="pill yellow"
+            onClick={() => {
+              setQuery("");
+              setCategory("");
+              setSort("source");
+            }}
+          >
+            {copy.resetFilters}
+          </button>
+        </div>
       )}
-    </>
+
+      {units > 0 && (
+        <div className="cm-bag-bar" role="region" aria-label={copy.openBag}>
+          <div className="cm-bag-bar__inner">
+            <button
+              type="button"
+              className="cm-bag-bar__summary"
+              onClick={() => setBagOpen(true)}
+            >
+              <ShoppingBag size={20} aria-hidden />
+              <span>{copy.bagBarCount(units)}</span>
+              <bdi className="cm-bag-bar__total">{money(subtotal, locale)}</bdi>
+            </button>
+            <div className="cm-bag-bar__actions">
+              <button
+                type="button"
+                className="pill cm-bag-bar__btn-outline"
+                onClick={() => setBagOpen(true)}
+              >
+                {copy.openBag}
+              </button>
+              <Link
+                className="pill yellow cm-bag-bar__btn"
+                href={`/${locale}/checkout`}
+              >
+                <span>{copy.checkoutShort}</span>
+                <ArrowUpRight size={16} aria-hidden />
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ProductDrawer
+        locale={locale}
+        product={drawerProduct}
+        open={productOpen}
+        onOpenChange={setProductOpen}
+        editKey={editKey}
+        initialLine={initialLine}
+        onSubmit={handleDrawerSubmit}
+        onRemove={remove}
+      />
+
+      <CartDrawer
+        locale={locale}
+        open={bagOpen}
+        onOpenChange={setBagOpen}
+        onEditLine={openEditLine}
+      />
+    </div>
   );
 }

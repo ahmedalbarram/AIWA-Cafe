@@ -1,6 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CartPage } from "@/components/cart-page";
+import { CheckoutPage } from "@/components/checkout-page";
+import { ConfirmationPage } from "@/components/confirmation-page";
 import { HomeShowcase } from "@/components/home-showcase";
 import { HomeStorySections } from "@/components/home-story-sections";
 import { Menu } from "@/components/menu";
@@ -8,6 +10,7 @@ import { ProductView } from "@/components/product-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import type { Locale } from "@/data/catalog";
+import { commerceCopy } from "@/data/commerce-copy";
 import { siteCopy } from "@/data/site-copy";
 
 const routes = [
@@ -38,7 +41,7 @@ export default async function Page({
   const locale = raw as Locale;
   const ar = locale === "ar";
   const copy = siteCopy[locale];
-  const url = (r: string) => (r ? `/${locale}/${r}` : `/${locale}`);
+  const cm = commerceCopy[locale];
 
   return (
     <div lang={locale} dir={ar ? "rtl" : "ltr"}>
@@ -51,25 +54,36 @@ export default async function Page({
             <HomeShowcase locale={locale} />
             <HomeStorySections locale={locale} />
           </>
+        ) : route === "menu" ? (
+          <>
+            <section className="cm-menu-hero">
+              <div className="section-inner">
+                <span className="cm-menu-hero__eyebrow">{cm.menu.eyebrow}</span>
+                <h1 className="cm-menu-hero__title">{cm.menu.title}</h1>
+                <p className="cm-menu-hero__subtitle">{cm.menu.subtitle}</p>
+                <span className="cm-menu-hero__note">{cm.menu.demoNote}</span>
+              </div>
+            </section>
+            <section className="cm-menu-section">
+              <div className="section-inner">
+                <Suspense>
+                  <Menu locale={locale} />
+                </Suspense>
+              </div>
+            </section>
+          </>
         ) : (
           <section className="content">
             <span className="eyebrow">AIWA / {route.toUpperCase()}</span>
             <h1 className="page-title">
-              {copy.routeLabels[route]}
+              {route === "cart"
+                ? cm.cart.title.replace(/\.$/, "")
+                : route === "checkout"
+                  ? cm.checkout.title.replace(/\.$/, "")
+                  : copy.routeLabels[route]}
               <span className="dot">.</span>
             </h1>
-            {route === "menu" ? (
-              <>
-                <p>
-                  {ar
-                    ? "أسعار مرجعية بتاريخ ١٧ أكتوبر ٢٠٢٦. ليست أسعاراً حالية مؤكدة. توافر منتجات ستانلي غير مؤكد."
-                    : "Reference prices · 17 October 2026. Current prices and Stanley availability are unconfirmed."}
-                </p>
-                <Suspense>
-                  <Menu locale={locale} />
-                </Suspense>
-              </>
-            ) : route === "branches" ? (
+            {route === "branches" ? (
               <div className="products">
                 {copy.branches.list.map((branch) => (
                   <article key={branch.id}>
@@ -101,22 +115,12 @@ export default async function Page({
                   <p>{copy.more.items[2].note}</p>
                 </article>
               </>
+            ) : route === "cart" ? (
+              <CartPage locale={locale} />
+            ) : route === "checkout" ? (
+              <CheckoutPage locale={locale} />
             ) : (
-              <>
-                <h2>
-                  {ar
-                    ? "تجربة الطلب قيد التطوير."
-                    : "The ordering experience is in development."}
-                </h2>
-                <p>
-                  {ar
-                    ? "هيكل الصفحة فقط — لا يتم إرسال أي طلبات."
-                    : "Route foundation only. Cart, checkout, and confirmation are not implemented at this stage."}
-                </p>
-                <Link className="pill" href={url("menu")}>
-                  {ar ? "تصفح القائمة" : "Browse the reference menu"} ↗
-                </Link>
-              </>
+              <ConfirmationPage locale={locale} />
             )}
           </section>
         )}
