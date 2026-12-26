@@ -2446,15 +2446,25 @@
 .products.cm-products-grid article.cm-card--3d {
   --rx: 0deg;
   --ry: 0deg;
+  --sc-y: 0px;
+  --sc-scale: 1;
+  --sc-rx: 0deg;
+  --sc-ry: 0deg;
+  --sc-op: 1;
   --gx: 50%;
   --gy: 35%;
   --lift: 0;
   position: relative;
   overflow: visible;
+  opacity: var(--sc-op, 1);
   transform-style: preserve-3d;
-  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition: transform 0.22s ease-out, box-shadow 0.25s ease;
-  will-change: transform;
+  transform: perspective(1050px)
+    translate3d(0, var(--sc-y, 0px), 0)
+    scale(var(--sc-scale, 1))
+    rotateX(calc(var(--sc-rx, 0deg) + var(--rx, 0deg)))
+    rotateY(calc(var(--sc-ry, 0deg) + var(--ry, 0deg)));
+  transition: box-shadow 0.25s ease;
+  will-change: transform, opacity;
 }
 
 .products.cm-products-grid article.cm-card--3d:hover {

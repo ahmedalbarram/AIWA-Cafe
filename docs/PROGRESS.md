@@ -2,6 +2,20 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-26 — Site-Wide Progressive 3D Scroll Reveal System (`ScrollCinema`)
+
+Committed Milestone 5 3D & Motion upgrade (`3b3c4dc`, 21 files) first, then built a unified, zero-conflict 3D scroll-reveal system across **every page** (`Home`, `Menu`, `About`, `Branches`, `Experience`, `Cart`, `Checkout`, `Order Confirmation`, and `SiteFooter`) in EN & AR RTL:
+
+- **New `src/components/scroll-cinema.tsx` + `src/app/scroll-cinema.css`** (mounted in `src/app/[locale]/layout.tsx`):
+  - **Header-only opening curtain (`0px → 130px`, only when `maxScroll >= 180`):** At `scrollY = 0` only `.site-header` and a whisper-quiet downward chevron (`.sc-arrow`, no box/card/text, `top: 100px` desktop / `90px` mobile below `.demo` + `.site-header`, `opacity: 0.45 → 0` over `0 → 90px`, high-contrast `.sc-arrow--ink` on light routes) are visible. Scrolling smoothly unfolds the hero's inner children in 3D (`rotateX: 8° → 0°`, `y: 46 → 0`, `scale: 0.94 → 1`, `opacity: 0 → 1`) — never transforming sticky containers.
+  - **True sequential section-by-section & row-by-row 3D scroll reveals:** Section headings, splits, banners, and footer blocks animate cleanly over `start: "top 86%"` → `end: "clamp(top 64%)"`. Grid containers (`.cm-products-grid`, `.discoverGrid .four`, `.featured .four`, `.more-grid`, `.branches-grid`, `.pg-branches-grid`, `.pg-discrepancy-grid`, `.pg-highlights-grid`, `.pg-events-grid`, `.pg-gallery`, `.pg-duo-media`, `.site-footer__cols`) group cards by rendered visual row and stagger each column sequentially (`colOffset = min(colIdx, 3) * 4%`, RTL-aware) so Row 1 unfolds one card after another, then Row 2, then Row 3, etc., with a debounced `120ms` `MutationObserver` on `#main`.
+  - **Zero-conflict tilt card composition:** Updated `.cm-card--3d` (`commerce.css`) and `.pg-tilt` (`pages.css`) to compose `--sc-y`, `--sc-scale`, `--sc-rx`, `--sc-ry`, `--sc-op` directly with mouse-hover `--rx`/`--ry`, and removed competing reveal tweens from `page-motion.tsx` and `menu.tsx`.
+  - **Accessibility & fallbacks:** 100% disabled under `prefers-reduced-motion: reduce` (zero arrow, everything immediately visible); `focusin` auto-scrolls past `165px` if a keyboard user tabs into `#main` while at the opening curtain.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 errors / 0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), and **all 6 Playwright E2E suites PASS**: `scroll-cinema.mjs` (no `.sc-cue` box, subtle `.sc-arrow` visible & faded, `sequentialRowsVerified: true`, `reducedMotionVerified: true`, 5 widths), `milestone5.mjs`, `commerce.mjs`, `smoke.mjs`, `check-product.mjs`, and `shelf.mjs`. Visually verified `sc-top-home.png`, `sc-ar-top-menu.png`, `sc-scrolled-home.png`, and `sc-scrolled-menu.png` (arrow repositioned to `top: 100px` after noticing slight header overlap in v1).
+- **Uncommitted** on top of `3b3c4dc` (waiting for user instruction before committing or starting Milestone 6).
+
+---
+
 ## 2026-12-26 — Milestone 5 3D, Motion & Blender Upgrade (About, Branches, Experience)
 
 Committed Milestone 5 baseline (`f20356f`, 23 files) first, then upgraded `/about`, `/branches`, and `/experience` with bespoke Blender 5.3.1 3D assets, interactive 3-chapter scroll-driven 3D Heroes, floating 3D tilt cards, and GSAP motion graphics across EN & AR RTL:

@@ -170,10 +170,10 @@ try {
     await p3d.waitForTimeout(1150);
 
     for (const [f, expected, shotName] of [
-      [0.05, "1", shots[0]],
+      [0.14, "1", shots[0]],
       [0.5, "2", shots[1]],
       [0.94, "3", shots[2]],
-      [0.05, "1", null],
+      [0.14, "1", null],
     ]) {
       await p3d.evaluate((frac) => {
         const film = document.querySelector(".p3d-film");
@@ -207,7 +207,8 @@ try {
   await p3d.goto(`${base}/ar/experience`, { waitUntil: "networkidle" });
   await p3d.waitForSelector('.p3d-stage[data-live="true"]', { timeout: 30000 });
   await p3d.waitForSelector('.p3d-film[data-scene="1"]', { timeout: 15000 });
-  await p3d.waitForTimeout(1150);
+  await p3d.evaluate(() => window.scrollTo({ top: 190, behavior: "instant" }));
+  await p3d.waitForTimeout(900);
   if (shotDir) {
     await p3d.screenshot({ path: `${shotDir}/m5-3d-ar-exp-ch1.png` });
   }

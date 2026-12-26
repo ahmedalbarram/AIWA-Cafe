@@ -248,11 +248,11 @@ try {
   };
 
   for (const [f, expected, shot] of [
-    [0.05, "1", "m4-ch1.png"],
+    [0.1, "1", "m4-ch1.png"],
     [0.35, "2", "m4-ch2.png"],
     [0.63, "3", "m4-ch3.png"],
     [0.94, "4", "m4-ch4.png"],
-    [0.05, "1", null],
+    [0.1, "1", null],
   ]) {
     const res = await scrollToFraction(f);
     assert.equal(res.scene, expected, `Expected scene ${expected} at fraction ${f}, got ${res.scene}`);

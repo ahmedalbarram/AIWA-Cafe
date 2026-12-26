@@ -1,0 +1,82 @@
+/* Site-wide progressive 3D scroll-reveal system (ScrollCinema) */
+
+/* Whisper-quiet downward arrow below the sticky header (no box, no label) */
+.sc-arrow {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  opacity: 0.45;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.sc-arrow--ink {
+  color: var(--ink);
+}
+
+.sc-arrow:hover {
+  opacity: 0.85;
+}
+
+.sc-arrow:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.sc-arrow svg {
+  animation: scArrowDrift 2s ease-in-out infinite;
+}
+
+@media (max-width: 760px) {
+  .sc-arrow {
+    top: 90px;
+  }
+}
+
+@keyframes scArrowDrift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Smooth GPU hinting for 3D scroll-bound elements */
+.sc-hero-veil,
+.sc-item {
+  will-change: transform, opacity;
+  transform-origin: center 65%;
+}
+
+/* Reduced motion: zero arrow, everything visible immediately */
+@media (prefers-reduced-motion: reduce) {
+  .sc-arrow {
+    display: none !important;
+  }
+
+  .sc-hero-veil,
+  .sc-item {
+    opacity: 1 !important;
+    transform: none !important;
+    --sc-op: 1 !important;
+    --sc-y: 0px !important;
+    --sc-scale: 1 !important;
+    --sc-rx: 0deg !important;
+    --sc-ry: 0deg !important;
+  }
+}

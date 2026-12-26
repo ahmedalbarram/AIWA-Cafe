@@ -20,26 +20,6 @@ export function PageMotion({
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
-      const reveals = gsap.utils.toArray<HTMLElement>(".pg-reveal", el);
-      reveals.forEach((item) => {
-        gsap.fromTo(
-          item,
-          { y: 28, opacity: 0.15 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.58,
-            ease: "power2.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 88%",
-              once: true,
-            },
-          },
-        );
-      });
-
       const counters = gsap.utils.toArray<HTMLElement>(".pg-stat-num", el);
       counters.forEach((counter) => {
         const target = Number(counter.dataset.target || "0");

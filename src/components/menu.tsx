@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Search,
@@ -10,8 +10,6 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { toast } from "sonner";
 import { products, money, type Locale } from "@/data/catalog";
 import { commerceCopy, type ProductRecord } from "@/data/commerce-copy";
@@ -26,8 +24,6 @@ import {
 import { Menu3DHero } from "./menu-3d-hero";
 import { MenuCard3D } from "./menu-card-3d";
 import { ProductDrawer } from "./product-drawer";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const categories = [...new Set(products.map((p) => p.category.en))].map(
   (en) => ({
@@ -61,7 +57,6 @@ export function Menu({ locale }: { locale: Locale }) {
   const [productOpen, setProductOpen] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
 
-  const gridRef = useRef<HTMLDivElement>(null);
   const { lines, add, replaceLine, remove } = useBag();
 
   useEffect(() => {
@@ -93,31 +88,6 @@ export function Menu({ locale }: { locale: Locale }) {
             : 0,
       );
   }, [category, query, sort]);
-
-  // Smooth GSAP staggered card reveal when entering viewport (disabled under reduced-motion)
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const grid = gridRef.current;
-    if (!grid) return;
-
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>(".cm-card--3d", grid);
-      gsap.fromTo(
-        cards,
-        { y: 24, opacity: 0.25 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.45,
-          stagger: { amount: 0.28, from: "start" },
-          ease: "power2.out",
-          clearProps: "transform,opacity",
-        },
-      );
-    }, grid);
-
-    return () => ctx.revert();
-  }, [category, sort]);
 
   function openCustomize(product: ProductRecord) {
     setEditKey(null);
@@ -280,7 +250,7 @@ export function Menu({ locale }: { locale: Locale }) {
               )}
             </div>
 
-            <div ref={gridRef} className="products cm-products-grid">
+            <div className="products cm-products-grid">
               {filtered.map((p, idx) => (
                 <MenuCard3D
                   key={p.id}

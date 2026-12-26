@@ -9,6 +9,8 @@ import "../showcase.css";
 import "../home-complete.css";
 import "../commerce.css";
 import "../pages.css";
+import "../scroll-cinema.css";
+import { ScrollCinema } from "@/components/scroll-cinema";
 import { ToastProvider } from "@/components/toast-provider";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";
@@ -48,6 +50,7 @@ export default async function LocaleLayout({
     <html lang={locale} dir={dir}>
       <body>
         {children}
+        <ScrollCinema locale={locale} />
         <ToastProvider dir={dir} />
       </body>
     </html>
