@@ -14,7 +14,10 @@ const gl=canvas.getContext('webgl2')
 const times=[]
 let previous=performance.now()
 for(let i=0;i<24;i++){
-if(i%6===0)document.querySelector('[aria-label="Rotate right"]').click()
+if(i%6===0){
+const s=document.querySelector('.stage')
+s?.dispatchEvent(new PointerEvent('pointermove',{clientX:120+i*4,pointerId:1,bubbles:true}))
+}
 await new Promise(resolve=>requestAnimationFrame(resolve))
 const now=performance.now()
 times.push(now-previous);previous=now
@@ -22,7 +25,6 @@ times.push(now-previous);previous=now
 times.sort((a,b)=>a-b)
 return {renderer:gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL||gl.RENDERER),viewport:[innerWidth,innerHeight],buffer:[canvas.width,canvas.height],calls:canvas.dataset.calls,medianFrameMs:times[12],p95FrameMs:times[22],bytes:performance.getEntriesByType('resource').filter(e=>e.name.includes('/product/')).map(e=>[e.name.split('/').pop(),e.encodedBodySize])}
 })
-await page.getByText('Reset view').click()
 await page.evaluate(()=>window.scrollTo(0,400))
 await page.waitForTimeout(350)
 await page.evaluate(()=>window.scrollTo(0,0))

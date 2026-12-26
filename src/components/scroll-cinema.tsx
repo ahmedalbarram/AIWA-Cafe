@@ -43,8 +43,6 @@ const SECTION_ITEM_SELECTORS = [
   ".discoverGrid .shelfHead",
   ".featured .shelfHead",
   ".featured .reference",
-  ".sets .setContent",
-  ".sets .pairBox",
   ".story-copy",
   ".story-card",
   ".more-section .section-head",

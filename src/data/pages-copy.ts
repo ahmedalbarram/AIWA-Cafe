@@ -234,12 +234,11 @@ export const pagesCopy = {
           ],
           caveat:
             "Do not assume Stanley Focus Zone or workshop space is available at the railway station branch.",
-          mediaKind: "placeholder",
-          mediaAlt: "No verified storefront photograph supplied for Sidi Gaber",
-          mediaBadge: "Honest placeholder · no fake storefront",
-          placeholderTitle: "Storefront photo not supplied",
-          placeholderSubtitle:
-            "Verified railway station coordinates from research pack — awaiting official branch photography.",
+          mediaKind: "reference",
+          mediaSrc: "/showcase/sidi-gaber-map-cup.webp",
+          mediaAlt:
+            "Concept map graphic showing Sidi Gaber Railway Station layout and an AIWA hot cup",
+          mediaBadge: "Concept map graphic · not an official storefront photo",
         },
       ] as BranchDetailCopy[],
       discrepancy: {
@@ -642,12 +641,11 @@ export const pagesCopy = {
           ],
           caveat:
             "لا يُفترض وجود Focus Zone أو مساحة ورش في فرع محطة القطار.",
-          mediaKind: "placeholder",
-          mediaAlt: "لم تتوفر صورة واجهة رسمية لفرع سيدي جابر",
-          mediaBadge: "عنصر نائب صادق · بدون صورة واجهة مزيفة",
-          placeholderTitle: "صورة الواجهة غير متوفرة",
-          placeholderSubtitle:
-            "إحداثيات محطة القطار الموثقة من ملف البحث — في انتظار الصور الرسمية من الإدارة.",
+          mediaKind: "reference",
+          mediaSrc: "/showcase/sidi-gaber-map-cup.webp",
+          mediaAlt:
+            "جرافيك خريطة توضيحي يوضح موقع محطة سيدي جابر وكوب قهوة أيوة",
+          mediaBadge: "جرافيك خريطة توضيحي · مش صورة واجهة رسمية",
         },
       ] as BranchDetailCopy[],
       discrepancy: {

@@ -356,7 +356,7 @@ export default function Page3DStage(props: StageProps) {
     <Canvas
       frameloop="demand"
       dpr={[1, 1.5]}
-      camera={{ position: [0, 0, 7.25], fov: 30 }}
+      camera={{ position: [0, 0, 6.3], fov: 30 }}
       gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
       fallback={<span />}
     >

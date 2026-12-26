@@ -56,7 +56,33 @@ try {
   const branchText = await page.locator("main").textContent();
   assert.ok(branchText.includes("Stanley"), "Missing Stanley branch");
   assert.ok(branchText.includes("Sidi Gaber Railway Station"), "Missing Sidi Gaber branch");
-  assert.ok(branchText.includes("Storefront photo not supplied"), "Missing honest Sidi Gaber placeholder");
+  assert.ok(branchText.includes("not an official storefront photo"), "Missing honest Sidi Gaber concept graphic disclosure");
+  const branchImgs = await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll(".pg-branch-card img")];
+    for (const img of imgs) {
+      img.scrollIntoView({ behavior: "instant" });
+      if (!img.complete) {
+        await new Promise((res) => {
+          img.addEventListener("load", res, { once: true });
+          img.addEventListener("error", res, { once: true });
+        });
+      }
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+    return imgs.map((i) => ({
+      src: i.getAttribute("src"),
+      w: i.naturalWidth,
+      h: i.naturalHeight,
+    }));
+  });
+  assert.ok(
+    branchImgs.some((i) => i.src?.includes("stanley-map-cup.jpg") && i.w > 0),
+    `Stanley map-cup image failed: ${JSON.stringify(branchImgs)}`,
+  );
+  assert.ok(
+    branchImgs.some((i) => i.src?.includes("sidi-gaber-map-cup.webp") && i.w > 0),
+    `Sidi Gaber map-cup image failed: ${JSON.stringify(branchImgs)}`,
+  );
   for (const num of ["01112290266", "01122290266", "01100333285"]) {
     assert.ok(branchText.includes(num), `Missing reference phone ${num}`);
   }

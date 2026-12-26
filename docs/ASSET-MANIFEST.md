@@ -77,7 +77,7 @@ Copied untouched (watermarks preserved) from `inputs/research/AIWA-Research/asse
 | `mojito-cherry.jpg` | `gallery-524b46ad.jpg` | 38,512 | About & Experience reference gallery |
 | `lemon-mint.jpg` | `gallery-f7a340bf.jpg` | 41,320 | About & Experience reference gallery |
 
-No storefront photo was supplied for Sidi Gaber Railway Station — `/branches` renders an honest neutral architectural placeholder with verified coordinates (`31.2192797, 29.943078`, `6W9V+P68`).
+No official storefront photo was supplied for Sidi Gaber Railway Station. `/branches` displays a clearly labeled **concept map-cup illustration** (`public/showcase/sidi-gaber-map-cup.webp`, width `960px` WebP) designed to pair visually with Branch 01 (`stanley-map-cup.jpg`) and explicitly badged `"Concept map graphic · not an official storefront photo"`. Verified coordinates (`31.2192797, 29.943078`, `6W9V+P68`) remain unchanged.
 
 ## Milestone 5 Bespoke Blender 5.3.1 3D Upgrade (`scripts/pages-3d.py`, `assets/source/pages-3d.blend`)
 

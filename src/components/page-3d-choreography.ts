@@ -59,7 +59,7 @@ export function directPage(
     });
 
     camera.position.z =
-      7.25 + 0.8 * (1 - intro.value) + 0.5 * ch2 + 0.45 * ch3;
+      6.3 + 0.8 * (1 - intro.value) + 0.5 * ch2 + 0.45 * ch3;
     camera.position.x = -0.14 * (1 - intro.value) + 0.1 * ch2 - 0.08 * ch3;
     camera.lookAt(0, 0, 0);
 

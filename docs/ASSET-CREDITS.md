@@ -42,3 +42,7 @@ Ten untouched reference JPEGs (`espresso-open.jpg`, `espresso-morning.jpg`, `coo
 ## Milestone 5 Bespoke Blender 5.3.1 3D Assets (`scripts/pages-3d.py`)
 
 `portafilter.glb`, `pin.glb`, `mosaic.glb`, `badge-pin.webp`, `badge-mosaic.webp`, and `badge-focus.webp` are original procedural models created in Blender 5.3.1 for this private demo and lit by the CC0 `studio_small_09_4k.exr` HDRI (Sergej Majboroda / Poly Haven). All are concept illustrations, not official packaging or venue photographs.
+
+## Branch 02 Concept Map-Cup Illustration (`public/showcase/sidi-gaber-map-cup.webp`)
+
+AI-generated overhead editorial concept graphic pairing visually with `public/reference/stanley-map-cup.jpg`, depicting a stylized street map of Sidi Gaber Railway Station / Abou Quer Street and a warm-cream AIWA cup with kraft sleeve. Strictly labeled `"Concept map graphic · not an official storefront photo"` — not an official storefront photograph or verified brand artwork. Replace with official branch photography before any public launch.

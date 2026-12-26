@@ -2,6 +2,55 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-26 — Branch 02 Concept Map-Cup Graphic + Sticky 5-Chapter `AIWA Bundles` 3D Scroll
+
+Completed both requested upgrades without modifying original research inputs or committing:
+
+- **Branch 02 (`Sidi Gaber Railway Station`) concept map-cup graphic (`public/showcase/sidi-gaber-map-cup.webp`, `960×720`, `149.8 KB`):**
+  - Generated cohesive overhead editorial illustration matching Branch 01 (`public/reference/stanley-map-cup.jpg`): sunlit Alexandria terracotta paving, clean stylized map card (`AIWA Café · Sidi Gaber`, `Abou Quer St`, `Sidi Gaber Station`), and hand holding warm-cream AIWA cup with kraft sleeve (no watermarks, no third-party logos).
+  - Wired into `src/data/pages-copy.ts` (`en` & `ar` `branches.list[1]`) explicitly badged `"Concept map graphic · not an official storefront photo"` / `"جرافيك خريطة توضيحي · مش صورة واجهة رسمية"`.
+  - Updated `scripts/milestone5.mjs`, [ASSET-MANIFEST.md](ASSET-MANIFEST.md), and [ASSET-CREDITS.md](ASSET-CREDITS.md).
+- **Homepage `AIWA Bundles` 5-chapter sticky scroll-driven 3D choreography (`src/components/pair.tsx`, `src/components/home-showcase.tsx`, `src/app/showcase.css`, `src/components/scroll-cinema.tsx`):**
+  - Wrapped `.sets` in sticky `.sets-film` (`360svh` desktop / `280svh` mobile, reduced-motion safe) driven by GSAP `ScrollTrigger` (`scrub: 0.25`) advancing sequentially through all 5 pairings (`01` → `05`).
+  - Pulled `Pair` camera closer (`z: 8 → 6.9`) and added smooth GSAP `invalidate()` tweens for cup, cookie, and orbiting beans across 5 distinct poses, cookie/chunk palettes, and sleeve tints.
+  - Per-bundle background transitions: `#ffc400` (`01`), `#ffb818` (`02`), `#ffe8be` (`03`), dark espresso `#1a120d` with cream text & `#ffc400` accents (`04`), and `#ffc400` (`05`), plus `.sets-meter` progress bar, `<bdi dir="ltr">` BiDi-safe counter (`04 / 05`), subtle progressive row reveals (`upcoming`/`past`/`active`), and click-to-scroll synchronization.
+  - Removed `.sets .setContent` and `.sets .pairBox` from `ScrollCinema` so scroll reveals never conflict with the sticky film.
+  - Visually inspected desktop EN (`ch1`, `ch3`, `ch4`), desktop AR RTL (`ch4`), mobile `390×844` (`ch4`), and `/en/branches` side-by-side cards. Applied micro-polish (BiDi `<bdi>` wrapper, Red Velvet bean clearance, softened halo opacity/size).
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `verify-upgrades.mjs` PASS (`CH_1`..`CH_5` sticky, backgrounds, click sync, AR & mobile), `milestone5.mjs` PASS (both branch images load), `shelf.mjs` PASS (EN & AR), `scroll-cinema.mjs` PASS, `commerce.mjs` PASS (`COMMERCE_E2E_OK`, rerun after transient scene-2 contention), `smoke.mjs` PASS (16 routes, 5 widths).
+- **Uncommitted** on top of `249c5f3`. Next step: **Milestone 7** (final delivery handoff).
+
+---
+
+## 2026-12-26 — Visual Polish Pass (No Top Demo Strip, No Reset/Arrow Controls, Enlarged 3D Heroes)
+
+Applied three requested visual refinements across all 5 3D hero pages (`Home`, `Menu`, `About`, `Branches`, `Experience`) without changing disclosures in Footer, Checkout, Confirmation, or Simulated Booking:
+
+- **Removed yellow `.demo` top banner above header:** Removed `<div className="demo">{copy.demoBanner}</div>` in `src/app/[locale]/[[...page]]/page.tsx` and moved `.sc-arrow` up cleanly (`top: 74px` desktop / `66px` mobile) in `src/app/scroll-cinema.css`.
+- **Removed `<` `Reset` `>` buttons under all 3D stages:** Removed `.controls`, `.m3d-controls`, and `.p3d-controls` blocks from `src/components/product-view.tsx`, `src/components/menu-3d-hero.tsx`, and `src/components/page-3d-hero.tsx` while keeping pointer drag-to-rotate intact. Updated `scripts/check-product.mjs` to test rotation via pointer drag.
+- **Enlarged 3D stages & moved cameras closer:**
+  - Home (`product.css`, `choreography.ts`): `.stage` → `min(100%, 84svh)` desktop (`60svh` mobile), base `camera.position.z` `8.65 → 7.55`.
+  - Menu (`commerce.css`, `menu-choreography.ts`, `menu-3d-stage.tsx`): `.m3d-hero__grid` → `0.92fr / 1.08fr`, `.m3d-stage` → `min(100%, 680px, 78svh)` (`620px / 74svh` @ `max-height: 780px`), `camera.position.z` `7.15 → 6.25`.
+  - About / Branches / Experience (`pages.css`, `page-3d-choreography.ts`, `page-3d-stage.tsx`): `.p3d-hero__grid` → `0.92fr / 1.08fr`, `.p3d-stage` → `min(100%, 660px, 76svh)` (`600px / 72svh` @ `max-height: 780px`), `camera.position.z` `7.25 → 6.3`.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), and **all 5 Playwright suites PASS**: `scroll-cinema.mjs`, `commerce.mjs`, `milestone5.mjs`, `check-product.mjs` (`16.6ms` median frame), and `smoke.mjs`. Visually verified all 6 updated screenshots (`sc-scrolled-home.png`, `m4-ch1.png`, `m4-ch4.png`, `m5-3d-about-ch1.png`, `m5-3d-branches-ch1.png`, `m5-3d-exp-ch1.png`).
+- **Uncommitted** on top of `249c5f3`.
+
+---
+
+## 2026-12-26 — Milestone 6 Cross-Browser QA, A11y Audit, Performance Profiling & Fixes
+
+Committed `ScrollCinema` (`249c5f3`, 11 files) first, then executed full Milestone 6 QA via `scripts/qa-milestone6.mjs` (raw metrics saved to `docs/qa-report.json`, full report in [QA.md](QA.md)):
+
+- **Cross-engine results:** **Chromium PASS** (16/16 routes, bilingual search, `173 EGP` cart + EN→AR switch, 0 overflows, 0 errors), **Firefox 1589 PASS** (same full matrix, visually verified `qa-firefox-en-home.png` & `qa-firefox-ar-menu.png`), **WebKit 2413 BLOCKED** (`browserType.launch: spawn UNKNOWN` on this Windows host — documented honestly).
+- **Bugs caught & fixed:**
+  - **Arabic BiDi scramble (`معاينة 3D ثابتة`):** Fixed by setting `dir={ar ? "rtl" : "ltr"}` on `.m3d-controls__status` (`menu-3d-hero.tsx`) and `.p3d-controls__status` (`page-3d-hero.tsx`). Re-verified visually in Firefox.
+  - **Menu cold-load CLS (`0.89 → 0.0003`):** Added `<Suspense fallback={<div style={{ minHeight: "100svh", background: "#111" }} aria-hidden />}>` on `<Menu />` (`src/app/[locale]/[[...page]]/page.tsx`) and reserved `min-height: 100svh` under `prefers-reduced-motion: no-preference` on `.m3d-film`/`.m3d-hero` and `.p3d-film`/`.p3d-hero` (`commerce.css`, `pages.css`). Dropped About/Branches/Experience CLS to **`0.0036–0.0087`** on desktop.
+- **Keyboard & A11y audit (Chromium):** `0` landmark/heading issues across all 16 EN/AR routes, `0` missing `alt` attributes, `0` broken images, `Tab` navigates header, `Escape` closes Product Drawer, Cart Drawer, Experience Archive Dialog, and Mobile Nav Drawer (`390px`).
+- **Performance notes:** CSS `20 KB`, Fonts `98 KB`, JS `302–591 KB` (shared R3F/Three/GSAP bundle), shared cached `studio.hdr` ~1.61 MB. Throttled mobile (`1.6 Mbps`, `4×` CPU) LCP: `1412 ms` (`/en/menu`), `4460 ms` (`/en`).
+- **Verified:** `pnpm typecheck`, `pnpm lint` (0 warnings), `pnpm test` (8/8), `pnpm build` (19/19), `qa-milestone6.mjs`, `commerce.mjs`, `scroll-cinema.mjs`, `milestone5.mjs`, and `smoke.mjs` **ALL PASS**.
+- **Uncommitted** on top of `249c5f3`. Next step: **Milestone 7** (final private delivery handoff: `README.md` refresh, license summary, known issues & demo presentation walkthrough).
+
+---
+
 ## 2026-12-26 — Site-Wide Progressive 3D Scroll Reveal System (`ScrollCinema`)
 
 Committed Milestone 5 3D & Motion upgrade (`3b3c4dc`, 21 files) first, then built a unified, zero-conflict 3D scroll-reveal system across **every page** (`Home`, `Menu`, `About`, `Branches`, `Experience`, `Cart`, `Checkout`, `Order Confirmation`, and `SiteFooter`) in EN & AR RTL:

@@ -48,7 +48,6 @@ export default async function Page({
 
   return (
     <div lang={locale} dir={ar ? "rtl" : "ltr"}>
-      <div className="demo">{copy.demoBanner}</div>
       <SiteHeader locale={locale} route={route} />
       <main id="main">
         {!route ? (
@@ -58,7 +57,14 @@ export default async function Page({
             <HomeStorySections locale={locale} />
           </>
         ) : route === "menu" ? (
-          <Suspense>
+          <Suspense
+            fallback={
+              <div
+                style={{ minHeight: "100svh", background: "#111" }}
+                aria-hidden
+              />
+            }
+          >
             <Menu locale={locale} />
           </Suspense>
         ) : route === "about" ? (

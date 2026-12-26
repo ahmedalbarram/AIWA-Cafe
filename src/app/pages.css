@@ -1439,6 +1439,18 @@
   position: relative;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .p3d-film {
+    min-height: 100svh;
+  }
+
+  .p3d-hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+}
+
 .p3d-film[data-scene] {
   height: 290svh;
 }
@@ -1736,9 +1748,9 @@
   z-index: 2;
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(20px, 4vw, 52px);
+  gap: clamp(16px, 3vw, 44px);
 }
 
 .p3d-stage-col {
@@ -1750,8 +1762,8 @@
 
 .p3d-stage {
   position: relative;
-  width: min(100%, 540px, 60svh);
-  aspect-ratio: 1 / 0.88;
+  width: min(100%, 660px, 76svh);
+  aspect-ratio: 1 / 0.92;
   cursor: ew-resize;
   touch-action: pan-y;
 }
@@ -1996,7 +2008,7 @@
   }
 
   .p3d-stage {
-    width: min(100%, 460px, 56svh);
+    width: min(100%, 600px, 72svh);
   }
 }
 
@@ -2040,8 +2052,8 @@
   }
 
   .p3d-stage {
-    width: min(100%, 300px, 38svh);
-    aspect-ratio: 1 / 0.82;
+    width: min(100%, 360px, 46svh);
+    aspect-ratio: 1 / 0.86;
   }
 
   .pg-tilt__float {

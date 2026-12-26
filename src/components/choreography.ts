@@ -51,7 +51,7 @@ export function direct(
       }
     });
     camera.position.z =
-      8.65 -
+      7.55 -
       0.94 * phase(0, 0.13) +
       0.75 * (1 - intro.value) +
       1.79 * reveal -

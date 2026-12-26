@@ -2,13 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-  Rotate3D,
-  ArrowDown,
-} from "lucide-react";
+import { Rotate3D, ArrowDown } from "lucide-react";
 import type { Locale } from "@/data/catalog";
 import { commerceCopy } from "@/data/commerce-copy";
 import { Guard } from "./product-view";
@@ -147,35 +141,6 @@ export function Menu3DHero({
                     <Menu3DStage angle={angle} ready={ready} fail={fail} />
                   </Guard>
                 </div>
-              )}
-            </div>
-
-            <div className="m3d-controls" dir="ltr">
-              {live ? (
-                <>
-                  <button
-                    type="button"
-                    aria-label={copy.heroRotateLeft}
-                    onClick={() => setAngle((a) => a - 0.65)}
-                  >
-                    <ChevronLeft size={16} aria-hidden />
-                  </button>
-                  <button type="button" onClick={() => setAngle(0)}>
-                    <RotateCcw size={13} aria-hidden />
-                    <span>{copy.heroReset}</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={copy.heroRotateRight}
-                    onClick={() => setAngle((a) => a + 0.65)}
-                  >
-                    <ChevronRight size={16} aria-hidden />
-                  </button>
-                </>
-              ) : (
-                <span className="m3d-controls__status">
-                  {active ? copy.heroLoading : copy.heroStill}
-                </span>
               )}
             </div>
           </div>

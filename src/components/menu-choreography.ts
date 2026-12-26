@@ -67,7 +67,7 @@ export function directMenu(
 
     // Camera dolly-in on intro + gentle framing per chapter
     camera.position.z =
-      7.15 +
+      6.25 +
       0.85 * (1 - intro.value) +
       0.65 * ch2 +
       0.6 * ch3 +

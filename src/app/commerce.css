@@ -2030,6 +2030,18 @@
   position: relative;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .m3d-film {
+    min-height: 100svh;
+  }
+
+  .m3d-hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+}
+
 .m3d-film[data-scene] {
   height: 360svh;
 }
@@ -2279,9 +2291,9 @@
   z-index: 2;
   width: 100%;
   display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: clamp(20px, 4vw, 52px);
+  gap: clamp(16px, 3vw, 44px);
 }
 
 .m3d-hero__copy {
@@ -2336,8 +2348,8 @@
 
 .m3d-stage {
   position: relative;
-  width: min(100%, 560px, 64svh);
-  aspect-ratio: 1 / 0.9;
+  width: min(100%, 680px, 78svh);
+  aspect-ratio: 1 / 0.92;
   cursor: ew-resize;
   touch-action: pan-y;
 }
@@ -2436,7 +2448,7 @@
   }
 
   .m3d-stage {
-    width: min(100%, 490px, 60svh);
+    width: min(100%, 620px, 74svh);
   }
 }
 
@@ -2590,8 +2602,8 @@
   }
 
   .m3d-stage {
-    width: min(100%, 340px, 42svh);
-    aspect-ratio: 1 / 0.84;
+    width: min(100%, 380px, 48svh);
+    aspect-ratio: 1 / 0.88;
   }
 }
 

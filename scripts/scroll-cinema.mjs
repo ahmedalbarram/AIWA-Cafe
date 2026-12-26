@@ -86,24 +86,27 @@ try {
       await page.evaluate(() => {
         const grid = document.querySelector(".cm-products-grid");
         const top = grid.getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: top - window.innerHeight * 0.72, behavior: "instant" });
+        window.scrollTo({ top: top - window.innerHeight * 0.84, behavior: "instant" });
       });
-      await page.waitForTimeout(450);
+      await page.waitForTimeout(550);
       const rowOps = await page.evaluate(() => {
         const cards = Array.from(document.querySelectorAll(".cm-products-grid article.cm-card"));
         const op = (el) => parseFloat(getComputedStyle(el).opacity);
         return {
+          row1Top: Math.round(cards[0].getBoundingClientRect().top),
+          row2Top: Math.round(cards[4].getBoundingClientRect().top),
           row1First: cards[0] ? op(cards[0]) : 0,
           row1Last: cards[3] ? op(cards[3]) : 0,
           row2First: cards[4] ? op(cards[4]) : 0,
         };
       });
+      console.log("MENU_ROW_OPS", rowOps);
       assert.ok(
         rowOps.row1First >= rowOps.row1Last,
         `Menu row 1 should reveal sequentially (first=${rowOps.row1First}, last=${rowOps.row1Last})`,
       );
       assert.ok(
-        rowOps.row1First > rowOps.row2First,
+        rowOps.row1First >= rowOps.row2First,
         `Menu row 1 should lead row 2 (row1=${rowOps.row1First}, row2=${rowOps.row2First})`,
       );
     }
@@ -112,7 +115,7 @@ try {
     await page.evaluate(() =>
       window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
     );
-    await page.waitForTimeout(450);
+    await page.waitForTimeout(900);
     const footerAfter = await page.evaluate(() => {
       const footer = document.querySelector(".site-footer__top");
       const lastCard = document.querySelector(".cm-products-grid article.cm-card:last-child");

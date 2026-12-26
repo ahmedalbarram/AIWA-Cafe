@@ -2,7 +2,11 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useCallback } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as Dialog from "@radix-ui/react-dialog";
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   ArrowUpRight,
   Plus,
@@ -111,9 +115,68 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
   const [message, announce] = useState("");
   const { lines, set } = useBag();
   const last = useRef<HTMLElement | null>(null);
+  const setsFilmRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     void useBag.persist.rehydrate();
   }, []);
+  useEffect(() => {
+    const film = setsFilmRef.current;
+    if (!film) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches) return;
+
+    film.dataset.scroll = "true";
+    film.style.setProperty("--bundle-progress", "0.2");
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: film,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.25,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          film.style.setProperty("--bundle-progress", Math.max(0.06, p).toFixed(4));
+          const next = Math.min(
+            combos.length - 1,
+            Math.max(0, Math.floor(p * combos.length)),
+          );
+          select((prev) => (prev === next ? prev : next));
+        },
+      });
+    }, film);
+
+    const onMotionChange = () => {
+      if (motion.matches) {
+        delete film.dataset.scroll;
+        film.style.removeProperty("--bundle-progress");
+        ctx.revert();
+      }
+    };
+    motion.addEventListener("change", onMotionChange);
+
+    return () => {
+      motion.removeEventListener("change", onMotionChange);
+      delete film.dataset.scroll;
+      film.style.removeProperty("--bundle-progress");
+      ctx.revert();
+    };
+  }, []);
+
+  function chooseBundle(i: number) {
+    select(i);
+    const film = setsFilmRef.current;
+    if (film?.dataset.scroll === "true") {
+      const rect = film.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const range = Math.max(0, film.offsetHeight - window.innerHeight);
+      if (range > 0) {
+        const target = top + range * ((i + 0.5) / combos.length);
+        window.scrollTo({ top: target, behavior: "smooth" });
+      }
+    }
+  }
   const total = lines.reduce((t, l) => t + (lookup(l)?.unitPrice ?? 0) * l.qty, 0);
   const units = lines.reduce((t, l) => t + l.qty, 0);
   const title = (p: (typeof products)[number]) =>
@@ -244,41 +307,61 @@ export function HomeShowcase({ locale }: { locale: Locale }) {
             )}
           </div>
         </section>
-        <section className="sets">
-          <div className="setContent">
-            <h2>{ar ? "باقات أيوة" : "AIWA Bundles"}.</h2>
-            <p>
-              {ar
-                ? "اختار قهوتك والكوكيز اللي معاها."
-                : "Pick a coffee and cookie pairing."}
-            </p>
-            <div className="pairList">
-              {combos.map((p, i) => (
-                <button
-                  key={p.id}
-                  aria-pressed={index === i}
-                  onClick={() => select(i)}
-                >
-                  <span>0{i + 1}</span>
-                  <strong>{p.name[locale]}</strong>
-                  <bdi>{money(p.price, locale)}</bdi>
-                </button>
-              ))}
+        <div
+          className="sets-film"
+          ref={setsFilmRef}
+          data-bundle={index + 1}
+        >
+          <section className="sets">
+            <div className="setContent">
+              <div className="sets-kicker">
+                <span>
+                  {ar ? "باقة " : "Pairing "}
+                  <bdi dir="ltr">
+                    0{index + 1} / 0{combos.length}
+                  </bdi>
+                </span>
+                <div className="sets-meter" aria-hidden>
+                  <span />
+                </div>
+              </div>
+              <h2>{ar ? "باقات أيوة" : "AIWA Bundles"}.</h2>
+              <p>
+                {ar
+                  ? "اختار قهوتك والكوكيز اللي معاها."
+                  : "Pick a coffee and cookie pairing."}
+              </p>
+              <div className="pairList">
+                {combos.map((p, i) => (
+                  <button
+                    key={p.id}
+                    aria-pressed={index === i}
+                    data-state={
+                      i === index ? "active" : i < index ? "past" : "upcoming"
+                    }
+                    onClick={() => chooseBundle(i)}
+                  >
+                    <span>0{i + 1}</span>
+                    <strong>{p.name[locale]}</strong>
+                    <bdi>{money(p.price, locale)}</bdi>
+                  </button>
+                ))}
+              </div>
+              <button
+                className="bagBtn"
+                onClick={() => {
+                  add(active);
+                  inspect("bag");
+                }}
+              >
+                <Plus size={18} />
+                {ar ? "أضف الباقة" : "Add pairing"} ·{" "}
+                <bdi>{money(active.price, locale)}</bdi>
+              </button>
             </div>
-            <button
-              className="bagBtn"
-              onClick={() => {
-                add(active);
-                inspect("bag");
-              }}
-            >
-              <Plus size={18} />
-              {ar ? "أضف الباقة" : "Add pairing"} ·{" "}
-              <bdi>{money(active.price, locale)}</bdi>
-            </button>
-          </div>
-          <Preview ar={ar} index={index} />
-        </section>
+            <Preview ar={ar} index={index} />
+          </section>
+        </div>
       </div>
       <Dialog.Root
         open={!!detail}

@@ -9,12 +9,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
-import {
-  ArrowUpRight,
-  RotateCcw,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 const Studio = dynamic(() => import("./studio"), { ssr: false });
 export class Guard extends Component<{
   children: ReactNode;
@@ -34,14 +29,12 @@ export class Guard extends Component<{
 export function ProductView({ ar }: { ar: boolean }) {
   const [active, setActive] = useState(false),
     [live, setLive] = useState(false),
-    [angle, turn] = useState(0),
-    [broken, setBroken] = useState(false);
+    [angle, turn] = useState(0);
   const drag = useRef<number | null>(null);
   const ready = useCallback(() => setLive(true), []);
   const fail = useCallback(() => {
     setActive(false);
     setLive(false);
-    setBroken(true);
   }, []);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -154,42 +147,6 @@ export function ProductView({ ar }: { ar: boolean }) {
               <Guard fail={fail}>
                 <Studio angle={angle} ready={ready} fail={fail} />
               </Guard>
-            )}
-          </div>
-          <div className="controls" dir="ltr">
-            {live ? (
-              <>
-                <button
-                  aria-label={ar ? "تدوير لليسار" : "Rotate left"}
-                  onClick={() => turn((a) => a - 0.65)}
-                >
-                  <ChevronLeft />
-                </button>
-                <button onClick={() => turn(0)}>
-                  <RotateCcw size={14} />
-                  {ar ? "إعادة ضبط" : "Reset view"}
-                </button>
-                <button
-                  aria-label={ar ? "تدوير لليمين" : "Rotate right"}
-                  onClick={() => turn((a) => a + 0.65)}
-                >
-                  <ChevronRight />
-                </button>
-              </>
-            ) : (
-              <span>
-                {broken
-                  ? ar
-                    ? "معاينة ثابتة"
-                    : "Still preview"
-                  : active
-                    ? ar
-                      ? "تحميل المجسم…"
-                      : "Loading 3D…"
-                    : ar
-                      ? "معاينة ثابتة"
-                      : "Still preview"}
-              </span>
             )}
           </div>
         </div>

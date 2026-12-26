@@ -271,7 +271,10 @@ try {
   assert.ok(catalogTop < 260, `Expected #menu-catalog near top after skip, got ${catalogTop}`);
 
   // Test interactive 3D preview inside ProductDrawer
-  await page3d.getByRole("button", { name: "Options Spanish Latte" }).click();
+  const spanishBtn = page3d.getByRole("button", { name: "Options Spanish Latte" });
+  await spanishBtn.scrollIntoViewIfNeeded();
+  await page3d.waitForTimeout(450);
+  await spanishBtn.click({ force: true });
   await page3d.waitForSelector(".cm-drawer", { state: "visible" });
   await page3d.waitForSelector(".cm-3d-toggle", { state: "visible", timeout: 10000 });
   await page3d.locator('.cm-drawer input[value="cold"]').check();

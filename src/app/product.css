@@ -305,7 +305,7 @@ body {
   font-size: 9vw;
 }
 .film[data-scene] .stage {
-  width: min(100%, 74svh);
+  width: min(100%, 84svh);
 }
 .film[data-scene] h1 {
   max-width: 100%;
@@ -340,7 +340,7 @@ body {
     top: 2px;
   }
   .film[data-scene] .stage {
-    width: min(100%, 52svh);
+    width: min(100%, 60svh);
   }
   .film[data-scene] h1,
   .film[data-scene="4"] h1 {
@@ -366,7 +366,7 @@ body {
     display: none;
   }
   .film[data-scene] .stage {
-    width: min(100%, 48svh);
+    width: min(100%, 66svh);
   }
   .film[data-scene] .origin {
     display: none;

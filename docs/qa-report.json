@@ -1,0 +1,203 @@
+{
+  "timestamp": "2026-12-26T00:23:01.033Z",
+  "engines": {
+    "chromium": {
+      "status": "PASS",
+      "routesChecked": 16,
+      "arabicSearch": true,
+      "cart173Egp": true,
+      "localeSwitchCartPreserved": true,
+      "overflows": [],
+      "errors": []
+    },
+    "firefox": {
+      "status": "PASS",
+      "routesChecked": 16,
+      "arabicSearch": true,
+      "cart173Egp": true,
+      "localeSwitchCartPreserved": true,
+      "overflows": [],
+      "errors": []
+    },
+    "webkit": {
+      "status": "BLOCKED",
+      "reason": "browserType.launch: spawn UNKNOWN"
+    }
+  },
+  "a11y": {
+    "landmarkIssues": [],
+    "altIssues": [],
+    "brokenImgs": [],
+    "tabReachedHeader": true,
+    "escapeClosesAllDialogs": true
+  },
+  "performance": {
+    "desktop": {
+      "/en": {
+        "lcpMs": 304,
+        "cls": 0.1013,
+        "domContentLoadedMs": 51,
+        "loadMs": 315,
+        "requests": 52,
+        "kb": {
+          "js": 591,
+          "css": 20,
+          "img": 783,
+          "model3d": 1731,
+          "font": 98,
+          "other": 33
+        }
+      },
+      "/en/menu": {
+        "lcpMs": 0,
+        "cls": 0.0003,
+        "domContentLoadedMs": 520,
+        "loadMs": 1326,
+        "requests": 44,
+        "kb": {
+          "js": 590,
+          "css": 20,
+          "img": 275,
+          "model3d": 0,
+          "font": 98,
+          "other": 0
+        }
+      },
+      "/en/about": {
+        "lcpMs": 256,
+        "cls": 0.0087,
+        "domContentLoadedMs": 197,
+        "loadMs": 307,
+        "requests": 50,
+        "kb": {
+          "js": 591,
+          "css": 20,
+          "img": 1113,
+          "model3d": 1712,
+          "font": 98,
+          "other": 33
+        }
+      },
+      "/en/branches": {
+        "lcpMs": 0,
+        "cls": 0.0036,
+        "domContentLoadedMs": 1953,
+        "loadMs": 2016,
+        "requests": 20,
+        "kb": {
+          "js": 350,
+          "css": 20,
+          "img": 223,
+          "model3d": 0,
+          "font": 98,
+          "other": 0
+        }
+      },
+      "/en/experience": {
+        "lcpMs": 260,
+        "cls": 0.0037,
+        "domContentLoadedMs": 219,
+        "loadMs": 279,
+        "requests": 45,
+        "kb": {
+          "js": 591,
+          "css": 20,
+          "img": 572,
+          "model3d": 1794,
+          "font": 98,
+          "other": 30
+        }
+      }
+    },
+    "mobile": {
+      "/en": {
+        "lcpMs": 0,
+        "cls": 0.079,
+        "domContentLoadedMs": 2284,
+        "loadMs": 2413,
+        "requests": 25,
+        "kb": {
+          "js": 303,
+          "css": 20,
+          "img": 251,
+          "model3d": 0,
+          "font": 98,
+          "other": 0
+        }
+      },
+      "/en/menu": {
+        "lcpMs": 540,
+        "cls": 0.0003,
+        "domContentLoadedMs": 188,
+        "loadMs": 236,
+        "requests": 53,
+        "kb": {
+          "js": 590,
+          "css": 20,
+          "img": 644,
+          "model3d": 2035,
+          "font": 98,
+          "other": 14
+        }
+      },
+      "/en/about": {
+        "lcpMs": 1168,
+        "cls": 0.0055,
+        "domContentLoadedMs": 718,
+        "loadMs": 736,
+        "requests": 40,
+        "kb": {
+          "js": 591,
+          "css": 20,
+          "img": 822,
+          "model3d": 1712,
+          "font": 98,
+          "other": 17
+        }
+      },
+      "/en/branches": {
+        "lcpMs": 1248,
+        "cls": 0.004,
+        "domContentLoadedMs": 1527,
+        "loadMs": 2108,
+        "requests": 19,
+        "kb": {
+          "js": 302,
+          "css": 20,
+          "img": 223,
+          "model3d": 0,
+          "font": 98,
+          "other": 0
+        }
+      },
+      "/en/experience": {
+        "lcpMs": 224,
+        "cls": 0.1079,
+        "domContentLoadedMs": 211,
+        "loadMs": 301,
+        "requests": 42,
+        "kb": {
+          "js": 591,
+          "css": 20,
+          "img": 572,
+          "model3d": 1794,
+          "font": 98,
+          "other": 17
+        }
+      }
+    }
+  },
+  "throttledMobile": {
+    "/en": {
+      "lcpMs": 4460,
+      "canvasCount": 0
+    },
+    "/en/menu": {
+      "lcpMs": 1412,
+      "canvasCount": 0
+    }
+  },
+  "findings": [
+    "webkit: blocked from launching on this Windows host (browserType.launch: spawn UNKNOWN)"
+  ]
+}

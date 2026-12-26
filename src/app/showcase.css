@@ -191,18 +191,92 @@
 .added button {
   text-decoration: underline;
 }
+.sets-film {
+  position: relative;
+}
+.sets-film[data-scroll="true"] {
+  height: 360svh;
+}
 .sets {
   background: #ffc400;
+  color: #111;
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
+  grid-template-columns: 1.05fr 1fr;
   align-items: center;
   gap: 4%;
+  transition:
+    background 0.35s ease,
+    color 0.3s ease;
+}
+.sets-film[data-scroll="true"] .sets {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  padding-top: clamp(78px, 8svh, 96px);
+  padding-bottom: 24px;
+}
+.sets-film[data-bundle="1"] .sets {
+  background: #ffc400;
+  color: #111;
+}
+.sets-film[data-bundle="2"] .sets {
+  background: #ffb818;
+  color: #111;
+}
+.sets-film[data-bundle="3"] .sets {
+  background: #ffe8be;
+  color: #111;
+}
+.sets-film[data-bundle="4"] .sets {
+  background: #1a120d;
+  color: var(--cream);
+}
+.sets-film[data-bundle="5"] .sets {
+  background: #ffc400;
+  color: #111;
+}
+.sets-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sets-kicker:lang(ar) {
+  letter-spacing: 0;
+}
+.sets-meter {
+  position: relative;
+  flex: 1;
+  max-width: 180px;
+  height: 4px;
+  border-radius: 99px;
+  background: #1112;
+  overflow: hidden;
+}
+.sets-meter span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(var(--bundle-progress, 0.2));
+  background: #111;
+  transition: transform 0.12s linear;
+}
+[dir="rtl"] .sets-meter span {
+  transform-origin: right center;
 }
 .sets h2 {
-  font-size: clamp(42px, 5.5vw, 104px);
+  font-size: clamp(36px, 4.6vw, 88px);
+}
+.sets-film[data-scroll="true"] .setContent p {
+  margin: 8px 0 0;
+  font-size: clamp(14px, 1.05vw, 18px);
 }
 .pairList {
-  margin: 26px 0;
+  margin: 22px 0;
   border-top: 1px solid #1115;
 }
 .pairList button {
@@ -212,9 +286,25 @@
   width: 100%;
   text-align: start;
   border-bottom: 1px solid #1115;
-  padding: 20px 8px;
-  font-size: clamp(14px, 1.18vw, 26px);
-  transition: background 0.2s;
+  padding: 15px 10px;
+  font-size: clamp(14px, 1.12vw, 22px);
+  transition:
+    background 0.22s ease,
+    color 0.22s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.sets-film[data-scroll="true"] .pairList button[data-state="upcoming"] {
+  opacity: 0.35;
+  transform: translateY(8px);
+}
+.sets-film[data-scroll="true"] .pairList button[data-state="past"] {
+  opacity: 0.72;
+  transform: translateY(0);
+}
+.sets-film[data-scroll="true"] .pairList button[data-state="active"] {
+  opacity: 1;
+  transform: translateY(0);
 }
 .pairList button[aria-pressed="true"] {
   background: #111;
@@ -224,6 +314,7 @@
 }
 .pairList span {
   font-size: 11px;
+  font-variant-numeric: tabular-nums;
 }
 .pairList bdi {
   margin-inline-start: auto;
@@ -232,6 +323,8 @@
 }
 .pairBox {
   aspect-ratio: 1;
+  width: min(100%, 72svh);
+  margin-inline: auto;
   position: relative;
   isolation: isolate;
 }
@@ -241,8 +334,43 @@
   z-index: -1;
   display: grid;
   place-items: center;
-  font: normal 40vw/1 Arial;
+  font: normal min(26vw, 48svh)/1 Arial;
   color: #ffda5b;
+  opacity: 0.55;
+  transition: color 0.35s ease;
+}
+.sets-film[data-bundle="2"] .pairBox .halo {
+  color: #ffcf52;
+}
+.sets-film[data-bundle="3"] .pairBox .halo {
+  color: #f6d598;
+}
+.sets-film[data-bundle="4"] .pairBox .halo {
+  color: #ffc40022;
+}
+.sets-film[data-bundle="4"] .pairList {
+  border-top-color: #fff5e440;
+}
+.sets-film[data-bundle="4"] .pairList button {
+  border-bottom-color: #fff5e430;
+  color: var(--cream);
+}
+.sets-film[data-bundle="4"] .pairList button[aria-pressed="true"] {
+  background: #ffc400;
+  color: #111;
+}
+.sets-film[data-bundle="4"] .setContent .bagBtn {
+  background: #ffc400;
+  color: #111;
+}
+.sets-film[data-bundle="4"] .sets-meter {
+  background: #fff5e433;
+}
+.sets-film[data-bundle="4"] .sets-meter span {
+  background: #ffc400;
+}
+.sets-film[data-bundle="4"] .pairBox span {
+  color: var(--cream);
 }
 .pairBox canvas {
   cursor: grab;
@@ -335,19 +463,34 @@
   .four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .sets-film[data-scroll="true"] {
+    height: 280svh;
+  }
   .sets {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    justify-content: center;
+    gap: 12px;
+  }
+  .sets-film[data-scroll="true"] .sets {
+    padding-top: 72px;
+    padding-bottom: 14px;
   }
   .setContent {
     width: 100%;
   }
+  .pairList {
+    margin: 12px 0;
+  }
+  .pairList button {
+    padding: 9px 6px;
+    font-size: 13px;
+  }
   .pairBox {
-    width: min(100%, 420px);
+    width: min(100%, 340px, 34svh);
   }
   .pairBox .halo {
-    font-size: min(85vw, 390px);
+    font-size: min(72vw, 310px);
   }
   .tile {
     aspect-ratio: 0.95;
@@ -416,6 +559,19 @@
     font-size: 4.75vw;
     text-align: center;
   }
+  .sets-film[data-scroll="true"] {
+    height: auto;
+  }
+  .sets-film[data-scroll="true"] .sets {
+    position: static;
+    min-height: 0;
+  }
+  .sets-film[data-scroll="true"] .pairList button[data-state="upcoming"],
+  .sets-film[data-scroll="true"] .pairList button[data-state="past"],
+  .sets-film[data-scroll="true"] .pairList button[data-state="active"] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .pairStill {
@@ -472,5 +628,8 @@
   }
   .pairList button:hover:not([aria-pressed="true"]) {
     background: #ffda5b;
+  }
+  .sets-film[data-bundle="4"] .pairList button:hover:not([aria-pressed="true"]) {
+    background: #fff5e418;
   }
 }

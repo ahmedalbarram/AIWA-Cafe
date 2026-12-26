@@ -2,12 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  ArrowDown,
-  ChevronLeft,
-  ChevronRight,
-  RotateCcw,
-} from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import type { PageHeroVariant } from "./page-3d-choreography";
 import { Guard } from "./product-view";
 
@@ -47,7 +42,6 @@ export function Page3DHero({
   conceptBadge,
   skipLabel,
   skipHref,
-  controlsCopy,
   footerSlot,
 }: Page3DHeroProps) {
   const [active, setActive] = useState(false);
@@ -168,35 +162,6 @@ export function Page3DHero({
                     />
                   </Guard>
                 </div>
-              )}
-            </div>
-
-            <div className="p3d-controls" dir="ltr">
-              {live ? (
-                <>
-                  <button
-                    type="button"
-                    aria-label={controlsCopy.rotateLeft}
-                    onClick={() => setAngle((a) => a - 0.65)}
-                  >
-                    <ChevronLeft size={16} aria-hidden />
-                  </button>
-                  <button type="button" onClick={() => setAngle(0)}>
-                    <RotateCcw size={13} aria-hidden />
-                    <span>{controlsCopy.reset}</span>
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={controlsCopy.rotateRight}
-                    onClick={() => setAngle((a) => a + 0.65)}
-                  >
-                    <ChevronRight size={16} aria-hidden />
-                  </button>
-                </>
-              ) : (
-                <span className="p3d-controls__status">
-                  {active ? controlsCopy.loading3d : controlsCopy.stillPreview}
-                </span>
               )}
             </div>
           </div>
