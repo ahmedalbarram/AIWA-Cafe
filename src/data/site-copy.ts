@@ -44,8 +44,30 @@ export interface ExperienceItem {
   title: string;
   description: string;
   meta: string;
+  imageSrc: string;
+  imageAlt: string;
+  floatSrc: string;
   badge?: string;
   note?: string;
+}
+
+export interface ReelItem {
+  id: string;
+  title: string;
+  tag: string;
+  src: string;
+  poster: string;
+}
+
+export interface LookbookItem {
+  id: string;
+  src: string;
+  title: string;
+  tag: string;
+  caption: string;
+  span: "5" | "4" | "3" | "6";
+  aspect: "portrait" | "tall" | "square" | "editorial";
+  parallax: "up" | "down" | "none";
 }
 
 export interface SiteCopy {
@@ -77,6 +99,11 @@ export interface SiteCopy {
     visualNote: string;
     coffeeCaption: string;
     cookieCaption: string;
+    coffeePhotoAlt: string;
+    cookiePhotoAlt: string;
+    coffeeTag: string;
+    cookieTag: string;
+    emblemText: string;
     cta: string;
   };
   more: {
@@ -85,6 +112,30 @@ export interface SiteCopy {
     subtitle: string;
     items: ExperienceItem[];
     cta: string;
+  };
+  reels: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    hoverHint: string;
+    note: string;
+    playLabel: string;
+    pauseLabel: string;
+    muteLabel: string;
+    unmuteLabel: string;
+    items: ReelItem[];
+  };
+  lookbook: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    marquee: string;
+    openLabel: string;
+    closeLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    note: string;
+    items: LookbookItem[];
   };
   branches: {
     eyebrow: string;
@@ -229,9 +280,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { value: "2", label: "Alexandria branches" },
         { value: "64", label: "Reference menu items" },
       ],
-      visualNote: "Concept 3D renders · illustrative packaging",
+      visualNote: "Real café photography paired with Blender 3D concept renders",
       coffeeCaption: "Signature espresso & iced drinks",
       cookieCaption: "Fresh-baked style cookies & pairings",
+      coffeePhotoAlt: "Warm latte art pour inside AIWA Café",
+      cookiePhotoAlt: "Fresh AIWA cookies beside latte art on a sunlit table",
+      coffeeTag: "01 · Espresso",
+      cookieTag: "02 · Cookies",
+      emblemText: "EST. 2020 · ALEXANDRIA · ",
       cta: "Our story",
     },
     more: {
@@ -247,6 +303,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "Brand content promoted a dedicated Focus Zone at Stanley — an easy spot for studying, remote work, or catching up over coffee and a cookie.",
           meta: "Stanley branch · facilities unconfirmed at Sidi Gaber",
+          imageSrc: "/gallery/focus-laptop.webp",
+          imageAlt: "Laptop, orange AIWA cup, and cookie on a marble café table",
+          floatSrc: "/showcase/badge-focus.webp",
         },
         {
           id: "pickup",
@@ -255,6 +314,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "Message-ahead pickup was featured for Stanley alongside everyday commuter takeaway inside Sidi Gaber Railway Station.",
           meta: "Pickup flow in this demo is simulated only",
+          imageSrc: "/gallery/dirty-espresso.webp",
+          imageAlt: "Two signature orange AIWA takeaway cups featuring Dirty Espresso",
+          floatSrc: "/showcase/latte.webp",
         },
         {
           id: "workshop",
@@ -263,11 +325,219 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "Historical community workshop hosted with Artiva at the Stanley branch. Shown as an archive reference only — bookings are closed.",
           meta: "22 October 2026 · 5–9 pm · Stanley",
+          imageSrc: "/gallery/artiva-bedazzling.webp",
+          imageAlt: "Archived workshop poster showing AIWA and Artiva community session",
+          floatSrc: "/showcase/badge-mosaic.webp",
           badge: "Past Event",
           note: "No confirmed upcoming events.",
         },
       ],
       cta: "Explore experience",
+    },
+    reels: {
+      eyebrow: "From the bar · Alexandria",
+      title: "Inside AIWA.",
+      subtitle:
+        "Real moments captured straight from our espresso bar, cold pours, workshops, and café tables.",
+      hoverHint: "Hover to play · Tap on mobile",
+      note: "Supplied brand reels for private interactive concept review",
+      playLabel: "Play reel",
+      pauseLabel: "Pause reel",
+      muteLabel: "Mute audio",
+      unmuteLabel: "Unmute audio",
+      items: [
+        {
+          id: "espresso-craft",
+          title: "Espresso Pull & Pour",
+          tag: "Barista",
+          src: "/reels/espresso-craft.mp4",
+          poster: "/reels/espresso-craft.webp",
+        },
+        {
+          id: "aiwa-cup-ring",
+          title: "Call for Coffee",
+          tag: "Since 2020",
+          src: "/reels/aiwa-cup-ring.mp4",
+          poster: "/reels/aiwa-cup-ring.webp",
+        },
+        {
+          id: "lemon-mint-blend",
+          title: "Fresh Lemon Mint",
+          tag: "AIWA Fresh",
+          src: "/reels/lemon-mint-blend.mp4",
+          poster: "/reels/lemon-mint-blend.webp",
+        },
+        {
+          id: "focus-roast",
+          title: "Roast, Focus & Sip",
+          tag: "Focus Zone",
+          src: "/reels/focus-roast.mp4",
+          poster: "/reels/focus-roast.webp",
+        },
+        {
+          id: "mojito-share",
+          title: "Mojito Sharing",
+          tag: "Mojito",
+          src: "/reels/mojito-share.mp4",
+          poster: "/reels/mojito-share.webp",
+        },
+        {
+          id: "artiva-workshop",
+          title: "Mosaic Workshop",
+          tag: "Archive",
+          src: "/reels/artiva-workshop.mp4",
+          poster: "/reels/artiva-workshop.webp",
+        },
+        {
+          id: "cafe-hangout",
+          title: "Good Mood Hangouts",
+          tag: "Stanley",
+          src: "/reels/cafe-hangout.mp4",
+          poster: "/reels/cafe-hangout.webp",
+        },
+        {
+          id: "table-shoot",
+          title: "Shot at the Table",
+          tag: "Behind the Bar",
+          src: "/reels/table-shoot.mp4",
+          poster: "/reels/table-shoot.webp",
+        },
+      ],
+    },
+    lookbook: {
+      eyebrow: "Editorial Lookbook · Alexandria",
+      title: "Best Shots from AIWA.",
+      subtitle:
+        "A fashion-style visual journal straight from our cups, warm lighting, fresh pours, and Alexandria corners. Tap any frame to inspect.",
+      marquee:
+        "LOOKBOOK 2026 ✦ ESPRESSO ✦ COOKIES ✦ GOOD MOOD ✦ STANLEY ✦ SIDI GABER ✦ ",
+      openLabel: "Inspect photo",
+      closeLabel: "Close lightbox",
+      prevLabel: "Previous photo",
+      nextLabel: "Next photo",
+      note: "Supplied brand photography for private interactive concept review",
+      items: [
+        {
+          id: "lb-dirty",
+          src: "/gallery/dirty-espresso.webp",
+          title: "Dirty Espresso",
+          tag: "Signature",
+          caption: "Layered iced milk topped with a bold shot in the orange AIWA cup.",
+          span: "5",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-cookies",
+          src: "/gallery/cookies-latte.webp",
+          title: "All Good Things Start With C",
+          tag: "Cookies & Coffee",
+          caption: "Sunlit table pairing fresh cookies right beside creamy latte art.",
+          span: "4",
+          aspect: "tall",
+          parallax: "down",
+        },
+        {
+          id: "lb-mojito",
+          src: "/gallery/mojito-cherry.webp",
+          title: "Mojito Cherry",
+          tag: "Cold Bar",
+          caption: "Ruby cherry layers over chilled citrus against warm exposed brick.",
+          span: "3",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-wall",
+          src: "/gallery/coffee-day-wall.webp",
+          title: "Alexandria Wall",
+          tag: "Interior",
+          caption: "International Coffee Day snapshot with the framed Arabic أيوة emblem.",
+          span: "4",
+          aspect: "editorial",
+          parallax: "down",
+        },
+        {
+          id: "lb-latte",
+          src: "/gallery/latte-story.webp",
+          title: "Every Cup Tells a Story",
+          tag: "Latte Art",
+          caption: "Warm microfoam rosetta poured fresh on toasted timber.",
+          span: "5",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-croissant",
+          src: "/gallery/croissant-layers.webp",
+          title: "Crafted in Layers",
+          tag: "Bakery",
+          caption: "Flaky butter croissant sandwich built for quick morning cravings.",
+          span: "3",
+          aspect: "portrait",
+          parallax: "down",
+        },
+        {
+          id: "lb-mocha",
+          src: "/gallery/mocha-frappe.webp",
+          title: "Mocha Frappe",
+          tag: "Chilled",
+          caption: "Rich chocolate blend crowned with whipped cream on bright yellow.",
+          span: "3",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-vibes",
+          src: "/gallery/good-drinks-vibes.webp",
+          title: "Good Drinks, Better Vibes",
+          tag: "Atmosphere",
+          caption: "Sparkling berry glass framed by golden café glow.",
+          span: "5",
+          aspect: "editorial",
+          parallax: "down",
+        },
+        {
+          id: "lb-lemon",
+          src: "/gallery/lemon-mint-table.webp",
+          title: "Lemon Mint",
+          tag: "AIWA Fresh",
+          caption: "Zesty crushed citrus and fresh mint served ice-cold.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-focus",
+          src: "/gallery/focus-laptop.webp",
+          title: "But First, Coffee & Cookie",
+          tag: "Focus Zone",
+          caption: "Laptop sessions paired with a hot cup and chunked chocolate cookie.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "down",
+        },
+        {
+          id: "lb-pull",
+          src: "/gallery/espresso-pull.webp",
+          title: "Espresso Extraction",
+          tag: "Craft",
+          caption: "Golden crema cascading straight from the bar group head.",
+          span: "4",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-refresh",
+          src: "/gallery/refresh-mind.webp",
+          title: "Refresh Your Mind",
+          tag: "Campaign",
+          caption: "Signature bright orange cup on an energetic yellow backdrop.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "down",
+        },
+      ],
     },
     branches: {
       eyebrow: "Alexandria, Egypt",
@@ -378,9 +648,14 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         { value: "٢", label: "فرع في الإسكندرية" },
         { value: "٦٤", label: "منتج في القائمة المرجعية" },
       ],
-      visualNote: "رسومات ثلاثية الأبعاد توضيحية • تغليف تخيلي",
+      visualNote: "صور حقيقية من الكافيه مدمجة مع مجسمات Blender 3D توضيحية",
       coffeeCaption: "إسبريسو ومشروبات باردة ومثلجة",
       cookieCaption: "كوكيز وباقات قهوة مختارة",
+      coffeePhotoAlt: "صورة لاتيه آرت دافئة داخل أيوة كافيه",
+      cookiePhotoAlt: "تشكيلة كوكيز أيوة بجانب لاتيه آرت",
+      coffeeTag: "01 · إسبريسو",
+      cookieTag: "02 · كوكيز",
+      emblemText: "منذ ٢٠٢٠ · الإسكندرية · ",
       cta: "اعرف قصتنا",
     },
     more: {
@@ -396,6 +671,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "أشار محتوى البراند إلى وجود منطقة مخصصة للتركيز في فرع ستانلي — مناسبة للمذاكرة، الشغل، أو جلسة سريعة مع قهوة وكوكيز.",
           meta: "فرع ستانلي · توافرها في سيدي جابر غير مؤكد",
+          imageSrc: "/gallery/focus-laptop.webp",
+          imageAlt: "لابتوب وكوب أيوة البرتقالي وكوكي شوكولاتة على ترابيزة رخام",
+          floatSrc: "/showcase/badge-focus.webp",
         },
         {
           id: "pickup",
@@ -404,6 +682,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "فكرة الطلب المسبق والاستلام السريع ظهرت في محتوى ستانلي، إلى جانب خدمة التيك أواي اليومية للمسافرين داخل محطة سيدي جابر.",
           meta: "خطوات الطلب والاستلام في هذا العرض محاكاة فقط",
+          imageSrc: "/gallery/dirty-espresso.webp",
+          imageAlt: "كوبين تيك أواي برتقالي من أيوة بمشروب ديرتي إسبريسو",
+          floatSrc: "/showcase/latte.webp",
         },
         {
           id: "workshop",
@@ -412,11 +693,219 @@ export const siteCopy: Record<Locale, SiteCopy> = {
           description:
             "فعالية مجتمعية سابقة أقيمت بالتعاون مع Artiva في فرع ستانلي. تُعرض للأرشيف المرجعي فقط — الحجز غير متاح.",
           meta: "٢٢ أكتوبر ٢٠٢٦ · ٥–٩ مساءً · ستانلي",
+          imageSrc: "/gallery/artiva-bedazzling.webp",
+          imageAlt: "بوستر أرشيفي لورشة أيوة وArtiva",
+          floatSrc: "/showcase/badge-mosaic.webp",
           badge: "فعالية سابقة",
           note: "لا توجد فعاليات قادمة مؤكدة.",
         },
       ],
       cta: "اكتشف التجربة",
+    },
+    reels: {
+      eyebrow: "من جوه البار · الإسكندرية",
+      title: "أجواء أيوة.",
+      subtitle:
+        "لقطات حقيقية من استخلاص الإسبريسو، المشروبات المنعشة، ورش العمل، وقعدة الصحاب جوه الكافيه.",
+      hoverHint: "مرّر الماوس للتشغيل · اضغط على الموبايل",
+      note: "ريلز أصلية مقدمة من البراند للمراجعة الخاصة",
+      playLabel: "تشغيل الفيديو",
+      pauseLabel: "إيقاف الفيديو",
+      muteLabel: "كتم الصوت",
+      unmuteLabel: "تشغيل الصوت",
+      items: [
+        {
+          id: "espresso-craft",
+          title: "استخلاص الإسبريسو",
+          tag: "الباريستا",
+          src: "/reels/espresso-craft.mp4",
+          poster: "/reels/espresso-craft.webp",
+        },
+        {
+          id: "aiwa-cup-ring",
+          title: "اطلب مزاجك",
+          tag: "منذ ٢٠٢٠",
+          src: "/reels/aiwa-cup-ring.mp4",
+          poster: "/reels/aiwa-cup-ring.webp",
+        },
+        {
+          id: "lemon-mint-blend",
+          title: "ليمون نعناع فريش",
+          tag: "أيوة فريش",
+          src: "/reels/lemon-mint-blend.mp4",
+          poster: "/reels/lemon-mint-blend.webp",
+        },
+        {
+          id: "focus-roast",
+          title: "تركيز وقهوة",
+          tag: "Focus Zone",
+          src: "/reels/focus-roast.mp4",
+          poster: "/reels/focus-roast.webp",
+        },
+        {
+          id: "mojito-share",
+          title: "لحظة الموهيتو",
+          tag: "موهيتو",
+          src: "/reels/mojito-share.mp4",
+          poster: "/reels/mojito-share.webp",
+        },
+        {
+          id: "artiva-workshop",
+          title: "ورشة الفسيفساء",
+          tag: "أرشيف",
+          src: "/reels/artiva-workshop.mp4",
+          poster: "/reels/artiva-workshop.webp",
+        },
+        {
+          id: "cafe-hangout",
+          title: "أجواء الصحاب",
+          tag: "ستانلي",
+          src: "/reels/cafe-hangout.mp4",
+          poster: "/reels/cafe-hangout.webp",
+        },
+        {
+          id: "table-shoot",
+          title: "لقطات من الترابيزة",
+          tag: "كواليس البار",
+          src: "/reels/table-shoot.mp4",
+          poster: "/reels/table-shoot.webp",
+        },
+      ],
+    },
+    lookbook: {
+      eyebrow: "معرض صور فاشون · الإسكندرية",
+      title: "أحسن صور في المكان.",
+      subtitle:
+        "لقطات مختارة بأسلوب المجلات من مشروباتنا، إضاءة الكافيه، الكوكيز، وأركان الإسكندرية. اضغط على أي صورة لعرضها كاملة.",
+      marquee:
+        "ألبوم أيوة ✦ إسبريسو ✦ كوكيز ✦ مزاج حلو ✦ ستانلي ✦ سيدي جابر ✦ ",
+      openLabel: "عرض الصورة",
+      closeLabel: "إغلاق العرض",
+      prevLabel: "الصورة السابقة",
+      nextLabel: "الصورة التالية",
+      note: "صور أصلية مقدمة من البراند للمراجعة الخاصة",
+      items: [
+        {
+          id: "lb-dirty",
+          src: "/gallery/dirty-espresso.webp",
+          title: "ديرتي إسبريسو",
+          tag: "Signature",
+          caption: "طبقات لبن بارد مع شوت إسبريسو مركز في كوب أيوة البرتقالي.",
+          span: "5",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-cookies",
+          src: "/gallery/cookies-latte.webp",
+          title: "القهوة والكوكيز",
+          tag: "كوكيز وقهوة",
+          caption: "ترابيزة مشمسة تجمع الكوكيز الطازة جنب فنجان لاتيه آرت.",
+          span: "4",
+          aspect: "tall",
+          parallax: "down",
+        },
+        {
+          id: "lb-mojito",
+          src: "/gallery/mojito-cherry.webp",
+          title: "موهيتو شيري",
+          tag: "البار البارد",
+          caption: "لون الكريز الأحمر مع الليمون والثلج على خلفية الطوب الدافية.",
+          span: "3",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-wall",
+          src: "/gallery/coffee-day-wall.webp",
+          title: "ركن أيوة",
+          tag: "المكان",
+          caption: "لقطة اليوم العالمي للقهوة جنب لوحة «أيوة» المعلقة على الحائط.",
+          span: "4",
+          aspect: "editorial",
+          parallax: "down",
+        },
+        {
+          id: "lb-latte",
+          src: "/gallery/latte-story.webp",
+          title: "كل فنجان له حكاية",
+          tag: "لاتيه آرت",
+          caption: "رغوة ناعمة مرسومة طازة على خشب دافي.",
+          span: "5",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-croissant",
+          src: "/gallery/croissant-layers.webp",
+          title: "طبقات الكرواسون",
+          tag: "مخبوزات",
+          caption: "كرواسون طازة مقرمش بحشوة غنية لفطار سريع.",
+          span: "3",
+          aspect: "portrait",
+          parallax: "down",
+        },
+        {
+          id: "lb-mocha",
+          src: "/gallery/mocha-frappe.webp",
+          title: "موكا فرابيه",
+          tag: "مثلّج",
+          caption: "مزيج شوكولاتة كريمي مع طبقة كريمة على خلفية صفراء حيوية.",
+          span: "3",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-vibes",
+          src: "/gallery/good-drinks-vibes.webp",
+          title: "مشروبات وأجواء",
+          tag: "أجواء",
+          caption: "مشروب فواكه منعش وسط إضاءة الكافيه الذهبية.",
+          span: "5",
+          aspect: "editorial",
+          parallax: "down",
+        },
+        {
+          id: "lb-lemon",
+          src: "/gallery/lemon-mint-table.webp",
+          title: "ليمون بالنعناع",
+          tag: "أيوة فريش",
+          caption: "ليمون فريش مع نعناع طازج متقدم ساقع.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "up",
+        },
+        {
+          id: "lb-focus",
+          src: "/gallery/focus-laptop.webp",
+          title: "أول حاجة قهوة وكوكي",
+          tag: "Focus Zone",
+          caption: "جلسة لابتوب وتركيز مع كوب أيوة وكوكي شوكولاتة.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "down",
+        },
+        {
+          id: "lb-pull",
+          src: "/gallery/espresso-pull.webp",
+          title: "استخلاص الإسبريسو",
+          tag: "حرفية",
+          caption: "كريمة ذهبية نازلة مباشرة من الماكينة.",
+          span: "4",
+          aspect: "tall",
+          parallax: "up",
+        },
+        {
+          id: "lb-refresh",
+          src: "/gallery/refresh-mind.webp",
+          title: "جدّد مزاجك",
+          tag: "حملة",
+          caption: "كوب أيوة البرتقالي المميز على خلفية صفراء خاطفة للعين.",
+          span: "4",
+          aspect: "portrait",
+          parallax: "down",
+        },
+      ],
     },
     branches: {
       eyebrow: "الإسكندرية، مصر",

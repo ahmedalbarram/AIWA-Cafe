@@ -18,6 +18,26 @@ interface MenuCard3DProps {
   onQuickAdd: (product: ProductRecord) => void;
 }
 
+function getCardTone(
+  categoryEn: string,
+): "coffee" | "fresh" | "sweet" | "bakery" {
+  switch (categoryEn) {
+    case "AIWA Fresh":
+    case "Mojito":
+    case "Other Cold Drinks":
+      return "fresh";
+    case "Cookies & Desserts":
+    case "Waffle":
+    case "Extras":
+      return "sweet";
+    case "Light Bites":
+    case "Croafel":
+      return "bakery";
+    default:
+      return "coffee";
+  }
+}
+
 export function MenuCard3D({
   product,
   locale,
@@ -28,6 +48,7 @@ export function MenuCard3D({
   const cardRef = useRef<HTMLElement>(null);
   const copy = commerceCopy[locale].menu;
   const visual = getProductVisual(product);
+  const tone = getCardTone(product.category.en);
   const hasVariants = product.variants.length > 0;
   const bundle = isBundleItem(product);
   const needsDrawer = hasVariants || bundle;
@@ -60,10 +81,12 @@ export function MenuCard3D({
     <article
       ref={cardRef}
       className="cm-card cm-card--3d"
+      data-tone={tone}
       style={{ ["--float-delay" as string]: `${(index % 7) * -0.55}s` }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
+      <div className="cm-card-rim" aria-hidden />
       <div className="cm-card-sheen" aria-hidden />
       <button
         type="button"
@@ -71,6 +94,7 @@ export function MenuCard3D({
         onClick={() => onInspect(product)}
       >
         <div className="cm-card-media cm-card-media--3d">
+          <div className="cm-card-orbit" aria-hidden />
           <div className="cm-card-shadow" aria-hidden />
           <img
             className="cm-card-float-img"

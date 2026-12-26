@@ -94,6 +94,27 @@ Added 3 custom real-time Meshopt GLBs (`public/product/`, **87.1 KB total**) and
 
 See [credits](ASSET-CREDITS.md). Meshopt decoding uses the local Three loader via Drei.
 
+## Homepage Interactive 3D Café Reels (`public/reels/`, user-supplied)
+
+Copied unchanged (never deleted from `videos, images/`) with `450×800` WebP poster frames extracted via Chromium + `sharp` (`preload="none"` so zero video bytes load until hover or tap):
+
+| Runtime MP4 | Source in `videos, images/` | Size | Poster WebP |
+|---|---|---:|---|
+| `espresso-craft.mp4` | `VID_20261226_042326_101.mp4` | 493 KB | `espresso-craft.webp` (13.7 KB) |
+| `aiwa-cup-ring.mp4` | `VID_20261226_042342_024.mp4` | 3.84 MB | `aiwa-cup-ring.webp` (36.6 KB) |
+| `lemon-mint-blend.mp4` | `VID_20261226_042329_157.mp4` | 698 KB | `lemon-mint-blend.webp` (16.1 KB) |
+| `focus-roast.mp4` | `VID_20261226_035409_742.mp4` | 3.78 MB | `focus-roast.webp` (49.1 KB) |
+| `mojito-share.mp4` | `VID_20261226_035237_436.mp4` | 1.40 MB | `mojito-share.webp` (31.1 KB) |
+| `artiva-workshop.mp4` | `VID_20261226_035118_411.mp4` | 2.28 MB | `artiva-workshop.webp` (68.7 KB) |
+| `cafe-hangout.mp4` | `VID_20261226_035333_376.mp4` | 7.37 MB | `cafe-hangout.webp` (32.8 KB) |
+| `table-shoot.mp4` | `VID_20261226_042340_349.mp4` | 999 KB | `table-shoot.webp` (18.7 KB) |
+
+## Clean Brand Photography (`public/gallery/`, 18 unique WebP files, 1.49 MB total)
+
+Optimized from `videos, images/` (originals untouched, duplicate `IMG_20261226_042401_018.jpg` skipped) at max width `960px` WebP quality `84` for the Homepage fashion-editorial **Best Shots from AIWA** Lookbook (`12` featured + Lightbox), **`/about`** (story splits + `9`-card gallery), and **`/experience`** (highlights + `6`-card archive moments):
+
+`dirty-espresso.webp`, `artiva-bedazzling.webp`, `espresso-pull.webp`, `latte-pour.webp`, `cookies-latte.webp`, `focus-laptop.webp`, `mocha-frappe.webp`, `latte-story.webp`, `croissant-layers.webp`, `lemon-mint-glass.webp`, `refresh-mind.webp`, `mojito-cherry.webp`, `mojito-classic.webp`, `lemon-mint-table.webp`, `morning-routine.webp`, `coffee-day-wall.webp`, `glimpse-morning.webp`, `good-drinks-vibes.webp`.
+
 ## Rebuild from the project root
 
 ```powershell

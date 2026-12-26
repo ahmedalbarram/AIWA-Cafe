@@ -2,6 +2,73 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-26 — Homepage 3D & Photography Upgrade (`Coffee & Cookies Since 2020.` + `More Than Coffee.`)
+
+Upgraded both requested Homepage sections with real brand photography, floating Blender 3D props, interactive 3D tilt/pedestal cards, orbital motion graphics, and GSAP parallax/count-up:
+
+- **`Coffee & Cookies Since 2020.` (`src/components/home-story-sections.tsx`, `src/data/site-copy.ts`, `src/app/home-complete.css`):**
+  - Converted `HomeStorySections` to `"use client"` with GSAP `ScrollTrigger` counter-parallax (`--st-y`) on both cards and once-triggered stat count-up (`2020`, `2`, `64` restoring localized digits cleanly).
+  - Layered each `.story-card` stage with real brand photography (`latte-story.webp`, `cookies-latte.webp`), espresso vignette, rotating dashed golden orbital ring, and floating `translateZ(38px)` Blender 3D render (`story-espresso.webp`, `story-cookie-break.webp`).
+  - Added floating circular `2020` heritage emblem (`.story-emblem`), pointer-lit golden rim, diagonal sheen, and physical 3D pedestal base. Fixed `.story-visual-note` mobile spacing after visual inspection so parallax never overlaps the note on `390px`.
+- **`More Than Coffee.` (`src/components/home-story-sections.tsx`, `src/data/site-copy.ts`, `src/app/home-complete.css`):**
+  - Added full-bleed `16/10` real photography to all 3 cards (`focus-laptop.webp`, `dirty-espresso.webp`, `artiva-bedazzling.webp`), floating Blender 3D props popping out of the top-end corner (`badge-focus.webp`, `latte.webp`, `badge-mosaic.webp`), floating golden icon badges, `Past Event` overlay preserved, pointer-lit golden rims, and 3D pedestal lips.
+- **`ScrollCinema` (`src/components/scroll-cinema.tsx`):** Added `.story-card` and `.more-card` to the `isTiltCard` selector so scroll reveals compose seamlessly with hover tilt and parallax. Reduced-motion safe.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `verify-story-more.mjs` PASS (`10/10` images loaded, 0 overflow across `320/390/768/1024/1440` EN & AR), `scroll-cinema.mjs` PASS, and `smoke.mjs` PASS. Visually inspected EN & AR desktop + mobile screenshots.
+- **Uncommitted** on top of `ba37371`.
+
+---
+
+## 2026-12-26 — Editorial 3D Lookbook (`Best Shots from AIWA.`) + Clean Brand Photos on About & Experience
+
+Optimized all 18 unique clean brand photographs from `videos, images/` (originals untouched, duplicate `IMG_20261226_042401_018.jpg` skipped) into `public/gallery/*.webp` (`max 960px`, quality `84`, **1.49 MB total**) and rolled them out across the Homepage, `/about`, and `/experience`:
+
+- **Homepage Fashion-Editorial 3D Lookbook (`src/components/home-lookbook-section.tsx`, `src/data/site-copy.ts`, `src/app/home-complete.css`, `src/components/home-story-sections.tsx`, `src/components/scroll-cinema.tsx`):**
+  - Mounted between `Inside AIWA` (dark reels) and `Find Your AIWA` (cream branches) on a warm toasted-beige / latte-linen studio surface with a kinetic editorial ticker (`.look-ticker`).
+  - 12-column asymmetrical magazine grid (`5 / 4 / 3` spans, varied portrait/tall/editorial aspect ratios) featuring 12 curated photos, GSAP `ScrollTrigger` counter-parallax (`--lb-y`), mouse 3D tilt, pointer-lit golden border rim, diagonal sheen, and physical 3D pedestal lips.
+  - Accessible **Radix Dialog Lightbox** with full-resolution view, EN/AR captions, Previous/Next buttons, and keyboard `ArrowLeft`/`ArrowRight`/`Escape` support.
+  - Composed cleanly with `ScrollCinema` (`.lookbook-grid` & `.look-card` registered) and disabled gracefully under `prefers-reduced-motion: reduce`.
+- **Upgraded `/about` & `/experience` (`src/data/pages-copy.ts`, `src/components/experience-page.tsx`):**
+  - **About:** Coffee Story (`latte-story.webp`), Cookie Story (`cookies-latte.webp`), Alexandria Lifestyle (`good-drinks-vibes.webp` + `focus-laptop.webp`), and **9-card clean brand gallery**.
+  - **Experience:** Focus Zone (`focus-laptop.webp`), Coffee on the Go (`dirty-espresso.webp`, `object-fit: cover`), and **6-card archive moments** (incl. `artiva-bedazzling.webp` & `glimpse-morning.webp` with honest historical labels).
+- **Docs updated:** [ASSET-MANIFEST.md](ASSET-MANIFEST.md) and [ASSET-CREDITS.md](ASSET-CREDITS.md).
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `verify-lookbook.mjs` PASS (`12/12` imgs, Lightbox Next & Escape, 0 overflow across `320/390/768/1024/1440` EN & AR), `milestone5.mjs` PASS (`aboutImages: 17`, `branchHandoff` verified, `piiLeak: false`), `scroll-cinema.mjs` PASS, and `smoke.mjs` PASS. Visually inspected EN desktop (`Lookbook`, `Lightbox`, `About` gallery, `Experience` highlights), AR RTL desktop, and mobile (`390×844`).
+- **Uncommitted** on top of `ba37371`.
+
+---
+
+## 2026-12-26 — Homepage Interactive 3D Café Reels (`Inside AIWA.` / `أجواء أيوة.`)
+
+Added a new dark-espresso 3D Reels section to the Homepage between **More Than Coffee** (`#fff5e4`) and **Find Your AIWA** (`#fff5e4`) using 8 curated vertical `.mp4` videos copied from the user-supplied `videos, images/` folder (originals untouched):
+
+- **Media & posters (`public/reels/`):** Copied 8 `.mp4` reels (`espresso-craft`, `aiwa-cup-ring`, `lemon-mint-blend`, `focus-roast`, `mojito-share`, `artiva-workshop`, `cafe-hangout`, `table-shoot`) and extracted `450×800` WebP poster frames (`13.7–68.7 KB` each) with Chromium + `sharp`. Uses `preload="none"` so zero video bandwidth is consumed until hovered or tapped. Documented in [ASSET-MANIFEST.md](ASSET-MANIFEST.md) and [ASSET-CREDITS.md](ASSET-CREDITS.md).
+- **Single-active 3D choreography (`src/components/home-reels-section.tsx`, `src/data/site-copy.ts`, `src/components/home-story-sections.tsx`, `src/components/scroll-cinema.tsx`, `src/app/home-complete.css`):**
+  - Hovering any reel card starts it automatically and **immediately pauses the previous reel**; mobile/touch & keyboard users tap to toggle.
+  - 3D pointer tilt (`preserve-3d`), golden pedestal base (`0 8px 0 #261b12` → `0 12px 0 #6e4e00` when playing), glowing `.reel-card__rim` border, radial sheen, animated 3-bar golden `.reel-eq` equalizer, subtle dimming on inactive cards, mute/unmute toggle, and full `prefers-reduced-motion` support.
+  - Composed cleanly with `ScrollCinema` (`.reels-grid` added to `GRID_SELECTORS`, `.reel-card` added to tilt selector list).
+  - Fixed a `15px` overflow on `/ar @ 320px` (`.reels-hint` wrapping) and CSS cascade order so mobile renders a spacious **2-column Reels grid**.
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `verify-reels.mjs` PASS (`8/8` posters, hover `#1`→`#2` auto-pause verified, zero overflow at `320/390/768/1024/1440` EN & AR), `scroll-cinema.mjs` PASS, and `smoke.mjs` PASS. Visually inspected EN desktop (`Inside AIWA.`), AR RTL desktop, and mobile (`390×844`).
+- **Uncommitted** on top of `ba37371`.
+
+---
+
+## 2026-12-26 — Menu Editorial Command Deck & Exterior 3D Cards Upgrade
+
+Replaced the horizontal scrollbar category strip on `/[locale]/menu` with a dark-espresso editorial Command Deck and upgraded `MenuCard3D` exterior 3D presentation:
+
+- **Command Deck (`src/components/menu.tsx`, `src/app/commerce.css`):**
+  - Restyled to a warm mid-tone **café-beige / latte gradient** (`#ead5b3 → #dfc194 → #d4ae7a`, golden ambient highlight, top inner bevel, physical `0 8px 0 #b8915c` 3D pedestal base) with high-contrast espresso ink (`#1a110b`), warm-ivory frosted inputs/tabs, and deep espresso active tab with `#ffc400` badge.
+  - Added an interactive pointer-parallax **floating 3D showcase stage** (`.cm-deck-stage`) inside `.cm-deck-head` displaying the active category's Blender 3D render with spring pop-in on switch (`cmDeckPropPop`), gentle float (`cmDeckFloat`), counter-rotating concentric orbital rings, and golden sparkle orbs, plus mouse-tracking sunlight sheen (`.cm-deck-sheen`). Reduced-motion safe.
+  - Top header row displays live active category title, golden-on-espresso item count pill (`aria-live="polite"`), and `Reset filters` chip when filtered. Removed redundant duplicate `.cm-results-bar` underneath so 3D cards sit cleanly right under the deck.
+  - All 12 category tabs (`All` + 11 catalog categories) feature circular `30×30` 3D renders from `/menu-3d/aiwa-*.webp` (`overflowX: 0`, **2 clean rows on desktop**, hidden-scrollbar touch-snap carousel on mobile).
+- **Upgraded exterior 3D cards (`src/components/menu-card-3d.tsx`, `src/app/commerce.css`):**
+  - Layered physical bottom pedestal shadows (`0 6px 0 #e2cfb1` → `0 12px 0 #d4af68` on hover), pointer-lit golden exterior rim (`.cm-card-rim` using mask composite), animated dashed concentric orbital ring (`.cm-card-orbit`), deeper `translateZ` floating product pop-out (`44px`), floating text/footer depth, and 4 tonal category backdrops (`coffee`, `fresh`, `sweet`, `bakery`). Reduced-motion safe.
+- **Filtered grid reveal fix (`src/components/menu.tsx`, `src/components/scroll-cinema.tsx`):**
+  - Dispatches `aiwa:grid-filtered` on category/query/sort change so `ScrollCinema` kills stale `ScrollTrigger` instances on reused DOM cards and smoothly animates all visible filtered cards straight to `opacity: 1` (below-the-fold cards keep scroll-triggered reveal).
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (19/19 static routes), `verify-menu-deck.mjs` PASS (`overflowX: 0`, `rowCount: 2`, `12/12` thumbs, `EN_FRESH_CHECK` visible ops `[1,1,1,1]`), `commerce.mjs` PASS (`COMMERCE_E2E_OK`), `scroll-cinema.mjs` PASS, and `smoke.mjs` PASS. Visually inspected EN desktop (`All`, `Hover`, `AIWA Fresh`), AR RTL desktop, and mobile (`390×844`).
+- **Uncommitted** on top of `ba37371`.
+
+---
+
 ## 2026-12-26 — Branch 02 Concept Map-Cup Graphic + Sticky 5-Chapter `AIWA Bundles` 3D Scroll
 
 Completed both requested upgrades without modifying original research inputs or committing:

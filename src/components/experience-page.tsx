@@ -179,7 +179,6 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
                   <img
                     src={item.imageSrc}
                     alt={item.imageAlt}
-                    className={item.id === "pickup" ? "is-contain" : undefined}
                     loading="lazy"
                   />
                   <figcaption>{item.imageBadge}</figcaption>

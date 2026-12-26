@@ -46,3 +46,11 @@ Ten untouched reference JPEGs (`espresso-open.jpg`, `espresso-morning.jpg`, `coo
 ## Branch 02 Concept Map-Cup Illustration (`public/showcase/sidi-gaber-map-cup.webp`)
 
 AI-generated overhead editorial concept graphic pairing visually with `public/reference/stanley-map-cup.jpg`, depicting a stylized street map of Sidi Gaber Railway Station / Abou Quer Street and a warm-cream AIWA cup with kraft sleeve. Strictly labeled `"Concept map graphic · not an official storefront photo"` — not an official storefront photograph or verified brand artwork. Replace with official branch photography before any public launch.
+
+## User-Supplied Brand Reels (`public/reels/`)
+
+Eight vertical `.mp4` reels (`espresso-craft`, `aiwa-cup-ring`, `lemon-mint-blend`, `focus-roast`, `mojito-share`, `artiva-workshop`, `cafe-hangout`, `table-shoot`) and their derived `450×800` WebP poster frames were supplied directly by the user inside `videos, images/` for this private interactive demo. Obtain explicit publication rights and customer/participant consent before any public or commercial deployment.
+
+## User-Supplied Brand Photography (`public/gallery/`)
+
+Eighteen unique brand photographs converted to WebP (`max 960px`, quality `84`, duplicate `IMG_20261226_042401_018.jpg` skipped) from the user-supplied `videos, images/` folder for the Homepage Lookbook, `/about`, and `/experience`. Strictly for private interactive concept review; obtain publication permissions before any public launch.

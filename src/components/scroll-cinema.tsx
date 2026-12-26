@@ -27,6 +27,8 @@ const GRID_SELECTORS = [
   ".discoverGrid .four",
   ".featured .four",
   ".more-grid",
+  ".reels-grid",
+  ".lookbook-grid",
   ".branches-grid",
   ".pg-branches-grid",
   ".pg-discrepancy-grid",
@@ -46,6 +48,8 @@ const SECTION_ITEM_SELECTORS = [
   ".story-copy",
   ".story-card",
   ".more-section .section-head",
+  ".reels-section .section-head",
+  ".lookbook-section .section-head",
   ".branches-section .section-head",
   ".branches-disclaimer",
   ".final-cta__inner",
@@ -135,6 +139,7 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
     let rafId = 0;
     let obsTimer = 0;
     let observer: MutationObserver | null = null;
+    let isInitialBind = true;
     let heroBound: HTMLElement[] = [];
     const boundItems = new Set<HTMLElement>();
 
@@ -158,12 +163,54 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       side: number,
       startPct: number,
       endPct: number,
+      colIdx = 0,
     ) => {
       boundItems.add(el);
       el.dataset.scBound = "1";
       el.classList.add("sc-item");
 
-      const isTiltCard = el.matches(".cm-card--3d, .pg-tilt");
+      const isTiltCard = el.matches(".cm-card--3d, .pg-tilt, .reel-card, .look-card, .story-card, .more-card");
+      const inViewOnFilter =
+        !isInitialBind && el.getBoundingClientRect().top < window.innerHeight * 0.96;
+
+      if (inViewOnFilter) {
+        if (isTiltCard) {
+          gsap.fromTo(
+            el,
+            {
+              "--sc-y": "26px",
+              "--sc-scale": 0.94,
+              "--sc-rx": "9deg",
+              "--sc-ry": `${side * 0.6}deg`,
+              "--sc-op": 0,
+            },
+            {
+              "--sc-y": "0px",
+              "--sc-scale": 1,
+              "--sc-rx": "0deg",
+              "--sc-ry": "0deg",
+              "--sc-op": 1,
+              duration: 0.36,
+              delay: Math.min(colIdx, 3) * 0.05,
+              ease: "power2.out",
+            },
+          );
+        } else {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 24, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.32,
+              ease: "power2.out",
+            },
+          );
+        }
+        return;
+      }
+
       const scrollTrigger = {
         trigger: el,
         start: `top ${startPct}%`,
@@ -311,7 +358,7 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
               const startPct = 88 - colOffset;
               const endPct = 64 - colOffset;
               const side = colIdx % 2 === 0 ? -5 : 5;
-              animateElement(el, side, startPct, endPct);
+              animateElement(el, side, startPct, endPct, colIdx);
             });
           });
         });
@@ -334,6 +381,7 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       if (disposed) return;
       bindHero();
       bindItems();
+      isInitialBind = false;
       ScrollTrigger.refresh();
 
       const main = document.getElementById("main");
@@ -350,7 +398,84 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       rafId = requestAnimationFrame(init);
     });
 
+    const onGridFiltered = () => {
+      if (disposed) return;
+      const cards = Array.from(
+        document.querySelectorAll<HTMLElement>(".cm-products-grid > article"),
+      );
+      if (!cards.length) {
+        ScrollTrigger.refresh();
+        return;
+      }
+      // Kill old ScrollTriggers tied to any card in the filtered grid
+      ScrollTrigger.getAll().forEach((st) => {
+        const trig = st.trigger;
+        if (trig instanceof HTMLElement && trig.closest(".cm-products-grid")) {
+          st.kill();
+        }
+      });
+      ctx.add(() => {
+        cards.forEach((card, idx) => {
+          boundItems.add(card);
+          card.dataset.scBound = "1";
+          card.classList.add("sc-item");
+          gsap.killTweensOf(card);
+          const rect = card.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.98) {
+            gsap.fromTo(
+              card,
+              {
+                "--sc-y": "24px",
+                "--sc-scale": 0.95,
+                "--sc-rx": "8deg",
+                "--sc-ry": idx % 2 === 0 ? "-3deg" : "3deg",
+                "--sc-op": 0,
+              },
+              {
+                "--sc-y": "0px",
+                "--sc-scale": 1,
+                "--sc-rx": "0deg",
+                "--sc-ry": "0deg",
+                "--sc-op": 1,
+                duration: 0.34,
+                delay: Math.min(idx % 4, 3) * 0.04,
+                ease: "power2.out",
+              },
+            );
+          } else {
+            gsap.fromTo(
+              card,
+              {
+                "--sc-y": "44px",
+                "--sc-scale": 0.94,
+                "--sc-rx": "12deg",
+                "--sc-ry": idx % 2 === 0 ? "-4deg" : "4deg",
+                "--sc-op": 0,
+              },
+              {
+                "--sc-y": "0px",
+                "--sc-scale": 1,
+                "--sc-rx": "0deg",
+                "--sc-ry": "0deg",
+                "--sc-op": 1,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: card,
+                  start: "top 90%",
+                  end: "clamp(top 68%)",
+                  scrub: 0.35,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          }
+        });
+      });
+      ScrollTrigger.refresh();
+    };
+
     document.addEventListener("focusin", onFocusIn);
+    window.addEventListener("aiwa:grid-filtered", onGridFiltered);
 
     const onMotionChange = () => {
       if (motion.matches) {
@@ -366,6 +491,7 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       window.clearTimeout(obsTimer);
       observer?.disconnect();
       document.removeEventListener("focusin", onFocusIn);
+      window.removeEventListener("aiwa:grid-filtered", onGridFiltered);
       motion.removeEventListener("change", onMotionChange);
       heroBound.forEach((el) => {
         el.classList.remove("sc-hero-veil");
