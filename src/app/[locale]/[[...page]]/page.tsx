@@ -9,6 +9,7 @@ import { ExperiencePage } from "@/components/experience-page";
 import { HomeShowcase } from "@/components/home-showcase";
 import { HomeStorySections } from "@/components/home-story-sections";
 import { Menu } from "@/components/menu";
+import { MoodPage } from "@/components/mood-page";
 import { ProductView } from "@/components/product-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -19,6 +20,7 @@ import { siteCopy } from "@/data/site-copy";
 const routes = [
   "",
   "menu",
+  "mood",
   "about",
   "branches",
   "experience",
@@ -67,6 +69,8 @@ export default async function Page({
           >
             <Menu locale={locale} />
           </Suspense>
+        ) : route === "mood" ? (
+          <MoodPage locale={locale} />
         ) : route === "about" ? (
           <AboutPage locale={locale} />
         ) : route === "branches" ? (

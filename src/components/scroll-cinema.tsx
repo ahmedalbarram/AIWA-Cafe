@@ -169,7 +169,7 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       el.dataset.scBound = "1";
       el.classList.add("sc-item");
 
-      const isTiltCard = el.matches(".cm-card--3d, .pg-tilt, .reel-card, .look-card, .story-card, .more-card");
+      const isTiltCard = el.matches(".cm-card--3d, .pg-tilt, .reel-card, .look-card, .story-card, .more-card, .branch-card");
       const inViewOnFilter =
         !isInitialBind && el.getBoundingClientRect().top < window.innerHeight * 0.96;
 

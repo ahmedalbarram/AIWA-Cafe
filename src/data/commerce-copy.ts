@@ -257,6 +257,21 @@ export const commerceCopy = {
       missingDesc:
         "Because this private demo never stores personal checkout data or sends orders to a server, simulated receipts clear on page refresh.",
       startDemo: "Browse menu to try again",
+      ticket: {
+        headerTag: "AIWA PICKUP PASS · DEMO",
+        tiltHint: "3D Tilt Pass",
+        branchLabel: "Branch",
+        pickupLabel: "Pickup window",
+        itemsLabel: "items",
+        totalLabel: "Simulated total",
+        guestLabel: "Guest",
+        qrLabel: "Local demo QR pattern — not scannable for real orders",
+        qrCaption: "Local SVG QR · Demo only",
+        watermark: "DEMO ORDER ONLY · NOT SENT TO AIWA",
+        downloadCta: "Download ticket PNG",
+        downloading: "Rendering PNG…",
+        downloadedToast: "Demo ticket saved as PNG",
+      },
     },
   },
   ar: {
@@ -462,6 +477,21 @@ export const commerceCopy = {
       missingDesc:
         "لأن العرض الخاص ده مش بيحفظ أي بيانات شخصية أو يبعت طلبات لسيرفر، معاينة الإيصال بتتمسح لما تعمل Refresh للصفحة.",
       startDemo: "تصفح القائمة وجرّب تاني",
+      ticket: {
+        headerTag: "تذكرة استلام أيوة · تجريبي",
+        tiltHint: "تذكرة 3D تفاعلية",
+        branchLabel: "الفرع",
+        pickupLabel: "موعد الاستلام",
+        itemsLabel: "أصناف",
+        totalLabel: "الإجمالي التجريبي",
+        guestLabel: "الضيف",
+        qrLabel: "رمز QR تجريبي مولّد محلياً — غير صالح للاستخدام الفعلي",
+        qrCaption: "QR محلي · للعرض فقط",
+        watermark: "طلب تجريبي فقط · لم يُرسل إلى أيوة",
+        downloadCta: "حفظ التذكرة كصورة PNG",
+        downloading: "جاري تجهيز الصورة…",
+        downloadedToast: "تم حفظ تذكرة العرض كصورة PNG",
+      },
     },
   },
 } as const;

@@ -36,6 +36,14 @@ export interface BranchInfo {
   highlights: string[];
   mapsUrl: string;
   directionsLabel: string;
+  mediaSrc: string;
+  mediaAlt: string;
+  mediaBadge: string;
+  videoSrc?: string;
+  videoPoster?: string;
+  videoLabel?: string;
+  videoBackLabel?: string;
+  videoNote?: string;
 }
 
 export interface ExperienceItem {
@@ -142,6 +150,9 @@ export interface SiteCopy {
     title: string;
     subtitle: string;
     disclaimer: string;
+    selectCta: string;
+    selectedBadge: string;
+    selectedToast: (name: string) => string;
     list: BranchInfo[];
     cta: string;
   };
@@ -175,6 +186,24 @@ export interface SiteCopy {
     hoursShortNote: string;
   };
   routeLabels: Record<string, string>;
+  quickSearch: {
+    triggerLabel: string;
+    shortcutHint: string;
+    title: string;
+    placeholder: string;
+    emptyState: string;
+    quickLinksHeading: string;
+    productsHeading: string;
+    resultsHeading: (count: number) => string;
+    fromPrefix: string;
+    addCta: string;
+    customizeCta: string;
+    addedToast: (name: string) => string;
+    cappedToast: string;
+    clearLabel: string;
+    closeLabel: string;
+    escHint: string;
+  };
 }
 
 const sharedBranches = {
@@ -192,6 +221,14 @@ const sharedBranches = {
       highlights: ["Focus Zone", "Takeaway & pickup"],
       mapsUrl: siteLinks.mapsStanley,
       directionsLabel: "Get directions",
+      mediaSrc: "/reference/stanley-map-cup.jpg",
+      mediaAlt: "Public reference graphic showing AIWA Stanley map and iced cup",
+      mediaBadge: "Reference map graphic · not an official storefront photo",
+      videoSrc: "/reels/stanley-storefront.mp4",
+      videoPoster: "/reels/stanley-storefront.webp",
+      videoLabel: "Watch storefront",
+      videoBackLabel: "Back to map",
+      videoNote: "Real Stanley clip · archived promo overlay inside video",
     },
     {
       id: "sidi-gaber",
@@ -207,6 +244,9 @@ const sharedBranches = {
       highlights: ["Commuter takeaway", "Quick coffee stop"],
       mapsUrl: siteLinks.mapsSidiGaber,
       directionsLabel: "Get directions",
+      mediaSrc: "/showcase/sidi-gaber-map-cup.webp",
+      mediaAlt: "Concept map graphic showing Sidi Gaber Railway Station and an AIWA hot cup",
+      mediaBadge: "Concept map graphic · not an official storefront photo",
     },
   ] as BranchInfo[],
   ar: [
@@ -223,6 +263,14 @@ const sharedBranches = {
       highlights: ["Focus Zone", "تيك أواي واستلام"],
       mapsUrl: siteLinks.mapsStanley,
       directionsLabel: "الاتجاهات",
+      mediaSrc: "/reference/stanley-map-cup.jpg",
+      mediaAlt: "جرافيك مرجعي لخريطة أيوة ستانلي مع كوب بارد",
+      mediaBadge: "جرافيك خريطة مرجعي · مش صورة واجهة رسمية",
+      videoSrc: "/reels/stanley-storefront.mp4",
+      videoPoster: "/reels/stanley-storefront.webp",
+      videoLabel: "شاهد الواجهة الحقيقية",
+      videoBackLabel: "رجوع للخريطة",
+      videoNote: "فيديو حقيقي لفرع ستانلي · يحتوي على نص ترويجي قديم",
     },
     {
       id: "sidi-gaber",
@@ -238,6 +286,9 @@ const sharedBranches = {
       highlights: ["تيك أواي للمسافرين", "وقفة قهوة سريعة"],
       mapsUrl: siteLinks.mapsSidiGaber,
       directionsLabel: "الاتجاهات",
+      mediaSrc: "/showcase/sidi-gaber-map-cup.webp",
+      mediaAlt: "جرافيك خريطة توضيحي يوضح موقع محطة سيدي جابر وكوب قهوة أيوة",
+      mediaBadge: "جرافيك خريطة توضيحي · مش صورة واجهة رسمية",
     },
   ] as BranchInfo[],
 };
@@ -256,6 +307,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       items: [
         { route: "", label: "Home" },
         { route: "menu", label: "Menu" },
+        { route: "mood", label: "Mood" },
         { route: "about", label: "About" },
         { route: "branches", label: "Branches" },
         { route: "experience", label: "Experience" },
@@ -546,6 +598,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         "Two reference locations across Alexandria. Listed opening hours and contact details are public snapshots requiring management confirmation.",
       disclaimer:
         "Menu availability and prices shown in this demo use the Sidi Gaber reference snapshot (17 Oct 2026). Stanley availability is unconfirmed.",
+      selectCta: "Select for pickup",
+      selectedBadge: "Selected for pickup",
+      selectedToast: (name) => `${name} selected for simulated pickup`,
       list: sharedBranches.en,
       cta: "View all branches",
     },
@@ -603,12 +658,31 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     routeLabels: {
       "": "Home",
       menu: "Menu",
+      mood: "Find Your Mood",
       about: "About",
       branches: "Branches",
       experience: "Experience",
       cart: "Your bag",
       checkout: "Checkout",
       "order-confirmation": "Demo confirmation",
+    },
+    quickSearch: {
+      triggerLabel: "Search menu",
+      shortcutHint: "Ctrl K",
+      title: "Quick search",
+      placeholder: "Search 64 items — Espresso, Cookie, Lotus…",
+      emptyState: "No matching items found. Try Espresso, Cookie, or Lotus.",
+      quickLinksHeading: "Jump to page",
+      productsHeading: "Popular picks · 3D preview",
+      resultsHeading: (count) => `${count} ${count === 1 ? "result" : "results"}`,
+      fromPrefix: "From ",
+      addCta: "Add",
+      customizeCta: "Options",
+      addedToast: (name) => `Added ${name} to your bag`,
+      cappedToast: "Maximum limit of 99 per selection reached",
+      clearLabel: "Clear search",
+      closeLabel: "Close search",
+      escHint: "ESC",
     },
   },
   ar: {
@@ -624,6 +698,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       items: [
         { route: "", label: "الرئيسية" },
         { route: "menu", label: "القائمة" },
+        { route: "mood", label: "مودك" },
         { route: "about", label: "عن أيوة" },
         { route: "branches", label: "الفروع" },
         { route: "experience", label: "التجربة" },
@@ -914,6 +989,9 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         "فرعان موثقان في الإسكندرية. المواعيد وأرقام التواصل المعروضة مأخوذة من مصادر مرجعية وتحتاج لتأكيد الإدارة.",
       disclaimer:
         "توافر المنتجات والأسعار في هذا العرض يعتمد على لقطة مرجعية لفرع سيدي جابر (١٧ أكتوبر ٢٠٢٦). توافر قائمة ستانلي غير مؤكد.",
+      selectCta: "اختار الفرع للطلب",
+      selectedBadge: "مختار للاستلام التجريبي",
+      selectedToast: (name) => `تم اختيار فرع ${name} للاستلام التجريبي`,
       list: sharedBranches.ar,
       cta: "عرض كل الفروع",
     },
@@ -971,12 +1049,31 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     routeLabels: {
       "": "الرئيسية",
       menu: "القائمة",
+      mood: "اختار مودك",
       about: "عن أيوة",
       branches: "الفروع",
       experience: "التجربة",
       cart: "حقيبتك",
       checkout: "إتمام الطلب",
       "order-confirmation": "تأكيد تجريبي",
+    },
+    quickSearch: {
+      triggerLabel: "ابحث في المنيو",
+      shortcutHint: "Ctrl K",
+      title: "بحث سريع",
+      placeholder: "ابحث في ٦٤ منتج — إسبريسو، كوكي، لوتس…",
+      emptyState: "مفيش نتائج مطابقة. جرّب إسبريسو، كوكي، أو لوتس.",
+      quickLinksHeading: "انتقال سريع",
+      productsHeading: "مختارات سريعة · معاينة 3D",
+      resultsHeading: (count) => `${count} ${count === 1 ? "نتيجة" : "نتائج"}`,
+      fromPrefix: "من ",
+      addCta: "أضف",
+      customizeCta: "خيارات",
+      addedToast: (name) => `تمت إضافة ${name} للحقيبة`,
+      cappedToast: "وصلت للحد الأقصى ٩٩ من الصنف ده",
+      clearLabel: "مسح البحث",
+      closeLabel: "إغلاق البحث",
+      escHint: "ESC",
     },
   },
 };

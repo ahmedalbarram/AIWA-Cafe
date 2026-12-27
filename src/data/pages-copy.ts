@@ -340,6 +340,38 @@ export const pagesCopy = {
           imageBadge: "Supplied brand photo · takeaway cups",
         },
       ],
+      rewards: {
+        eyebrow: "AIWA REWARDS · NIGHT SPOT CONCEPT",
+        title: "Your Night Spot,",
+        titleEm: "Now with Rewards.",
+        subtitle:
+          "Inspired by the real AIWA Night Spot reel featuring the yellow rewards card and tabletop card games. Tilt and flip the metallic 3D concept card — purely visual preview, zero login or live points.",
+        disclosure:
+          "Interactive concept preview only · no account, login, or live points balance",
+        card: {
+          memberTier: "AIWA REWARDS",
+          frontTitle: "NIGHT SPOT",
+          frontSub: "Alexandria · Est. 2020",
+          frontMeta: "CONCEPT · 0000  2020  AIWA  DEMO",
+          flipHint: "Tap to flip 180°",
+          flipBackHint: "Flip to front",
+          backHeading: "Coffee & Cookies Stamps",
+          stampsLabel: "Illustrative preview · 5 of 8 sample stamps",
+          gamesTag: "Tabletop nights · قعدة · أتوبيس كومبليت",
+          conceptBadge: "Concept preview · no live points",
+        },
+        video: {
+          src: "/reels/rewards-night.mp4",
+          poster: "/reels/rewards-night.webp",
+          tag: "Real café reel",
+          title: "Rewards Card & Tabletop Nights",
+          note: "Hover or tap to play · archived text inside clip is from AIWA's reel",
+          playLabel: "Play rewards reel",
+          pauseLabel: "Pause rewards reel",
+          muteLabel: "Mute audio",
+          unmuteLabel: "Unmute audio",
+        },
+      },
       events: {
         eyebrow: "Events & Workshops",
         title: "Workshop Archive.",
@@ -355,6 +387,18 @@ export const pagesCopy = {
         archiveSummary:
           "Archived community workshop advertised on 17 October 2026 with Artiva at the Stanley branch. Historical post noted materials and one drink included via DM reservations. Bookings are closed.",
         archiveCta: "View Archive Details",
+        mosaicClip: {
+          src: "/reels/mosaic-guests.mp4",
+          poster: "/reels/mosaic-guests.webp",
+          badge: "Past Event · Archive Clip",
+          title: "Guests & Finished Mosaic",
+          caption:
+            "Real user-supplied clip from the Artiva workshop inside AIWA. Bookings are closed.",
+          playLabel: "Play archive clip",
+          pauseLabel: "Pause archive clip",
+          muteLabel: "Mute audio",
+          unmuteLabel: "Unmute audio",
+        },
         dialogEyebrow: "Archived Event Record · Past",
         dialogClose: "Close",
         dialogDetails: [
@@ -788,6 +832,38 @@ export const pagesCopy = {
           imageBadge: "صورة أصلية من البراند · أكواب تيك أواي",
         },
       ],
+      rewards: {
+        eyebrow: "مكافآت أيوة · سهرة الليل",
+        title: "مكان سهرتك،",
+        titleEm: "ودلوقتي بمكافآت.",
+        subtitle:
+          "مستوحى من ريل أيوة الحقيقي للكارت الأصفر وألعاب الكوتشينة والسهرة. حرّك الماوس عشان اللمعة الـ 3D واضغط على الكارت عشان يتقلب ١٨٠° — تصور تفاعلي للعرض فقط بدون تسجيل دخول أو نقاط حقيقية.",
+        disclosure:
+          "تصور تجريبي تفاعلي فقط · بدون تسجيل دخول أو حساب أو نقاط حقيقية",
+        card: {
+          memberTier: "AIWA REWARDS",
+          frontTitle: "سهرة أيوة",
+          frontSub: "الإسكندرية · منذ ٢٠٢٠",
+          frontMeta: "CONCEPT · 0000  2020  AIWA  DEMO",
+          flipHint: "اضغط لقلب الكارت ١٨٠°",
+          flipBackHint: "رجوع للوجه الأمامي",
+          backHeading: "كارت أختام القهوة والكوكيز",
+          stampsLabel: "معاينة توضيحية · ٥ من ٨ أختام تجريبية",
+          gamesTag: "ألعاب سهرة · قعدة · أتوبيس كومبليت",
+          conceptBadge: "تصور تجريبي · بدون نقاط حقيقية",
+        },
+        video: {
+          src: "/reels/rewards-night.mp4",
+          poster: "/reels/rewards-night.webp",
+          tag: "ريل حقيقي من الكافيه",
+          title: "كارت المكافآت وألعاب السهرة",
+          note: "مرر أو اضغط للتشغيل · النص الموجود في الفيديو أرشيفي من ريل أيوة",
+          playLabel: "تشغيل فيديو المكافآت",
+          pauseLabel: "إيقاف فيديو المكافآت",
+          muteLabel: "كتم الصوت",
+          unmuteLabel: "تشغيل الصوت",
+        },
+      },
       events: {
         eyebrow: "الفعاليات والورش",
         title: "أرشيف الورش.",
@@ -803,6 +879,18 @@ export const pagesCopy = {
         archiveSummary:
           "ورشة مجتمعية أرشيفية أُعلن عنها يوم ١٧ أكتوبر ٢٠٢٦ بالتعاون مع Artiva في ستانلي. البوست الأصلي ذكر إن الخامات ومشروب واحد شاملين مع الحجز عبر DM. الحجز مغلق.",
         archiveCta: "عرض تفاصيل الأرشيف",
+        mosaicClip: {
+          src: "/reels/mosaic-guests.mp4",
+          poster: "/reels/mosaic-guests.webp",
+          badge: "فعالية سابقة · فيديو أرشيفي",
+          title: "ضيوف الورشة واللوحة اليدوية",
+          caption:
+            "فيديو حقيقي لضيوف ورشة الفسيفساء مع Artiva داخل أيوة. الحجز مغلق.",
+          playLabel: "تشغيل الفيديو الأرشيفي",
+          pauseLabel: "إيقاف الفيديو الأرشيفي",
+          muteLabel: "كتم الصوت",
+          unmuteLabel: "تشغيل الصوت",
+        },
         dialogEyebrow: "سجل فعالية أرشيفي · منتهية",
         dialogClose: "إغلاق",
         dialogDetails: [

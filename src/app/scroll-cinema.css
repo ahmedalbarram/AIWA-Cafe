@@ -80,3 +80,89 @@
     --sc-ry: 0deg !important;
   }
 }
+
+/* --- Feature #6: Site-Wide Micro-Polish --- */
+.sp-progress {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 21;
+  pointer-events: none;
+  background: transparent;
+}
+
+.sp-progress__bar {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, #d89b00 0%, #ffc400 58%, #ffe58a 100%);
+  box-shadow: 0 0 8px rgba(255, 196, 0, 0.55);
+  will-change: transform;
+}
+
+[dir="rtl"] .sp-progress__bar {
+  transform-origin: right center;
+  background: linear-gradient(270deg, #d89b00 0%, #ffc400 58%, #ffe58a 100%);
+}
+
+.sp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 19;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 196, 0, 0.085) 0%,
+    rgba(255, 196, 0, 0.03) 34%,
+    transparent 68%
+  );
+  transition: opacity 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.sp-cursor.is-visible {
+  opacity: 1;
+}
+
+@keyframes spRouteEnter {
+  from {
+    opacity: 0.88;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sp-route-enter {
+  animation: spRouteEnter 0.28s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+@media (max-width: 760px) {
+  .sp-progress {
+    top: 64px;
+  }
+}
+
+@media (pointer: coarse), (hover: none) {
+  .sp-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-cursor {
+    display: none !important;
+  }
+
+  .sp-route-enter {
+    animation: none !important;
+  }
+}

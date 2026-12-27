@@ -7,6 +7,7 @@ import { commerceCopy } from "@/data/commerce-copy";
 import { siteCopy } from "@/data/site-copy";
 import { useDemoOrder } from "@/stores/demo-order";
 import { lineKey, lookup } from "./home-bag";
+import { CoffeeTicket3D } from "./coffee-ticket-3d";
 
 export function ConfirmationPage({ locale }: { locale: Locale }) {
   const copy = commerceCopy[locale].confirmation;
@@ -86,6 +87,18 @@ export function ConfirmationPage({ locale }: { locale: Locale }) {
             <strong dir="ltr">{lastOrder.reference}</strong>
           </div>
         </div>
+
+        <CoffeeTicket3D
+          locale={locale}
+          reference={lastOrder.reference}
+          branchName={branch.name}
+          branchPlusCode={branch.plusCode}
+          pickupLabel={pickup.label}
+          itemCount={lastOrder.lines.reduce((s, l) => s + l.qty, 0)}
+          totalText={money(lastOrder.subtotalPiastres, locale)}
+          guestName={lastOrder.customerName}
+          copy={copy.ticket}
+        />
 
         <div className="cm-confirm-details">
           <div className="cm-review-grid">

@@ -108,6 +108,9 @@ Copied unchanged (never deleted from `videos, images/`) with `450×800` WebP pos
 | `artiva-workshop.mp4` | `VID_20261226_035118_411.mp4` | 2.28 MB | `artiva-workshop.webp` (68.7 KB) |
 | `cafe-hangout.mp4` | `VID_20261226_035333_376.mp4` | 7.37 MB | `cafe-hangout.webp` (32.8 KB) |
 | `table-shoot.mp4` | `VID_20261226_042340_349.mp4` | 999 KB | `table-shoot.webp` (18.7 KB) |
+| `stanley-storefront.mp4` | `VID_20261226_042351_602.mp4` | 3.80 MB | `stanley-storefront.webp` (21.9 KB, archived promo overlay inside clip — used on Homepage Stanley branch card video toggle) |
+| `rewards-night.mp4` | `VID_20261226_035219_889.mp4` | 796 KB | `rewards-night.webp` (22.5 KB, yellow AIWA rewards card + tabletop games reel — used on `/experience` Rewards & Night Spot section) |
+| `mosaic-guests.mp4` | `VID_20261226_035044_177.mp4` | 3.30 MB | `mosaic-guests.webp` (52.0 KB, Artiva Mosaic Workshop guests displaying finished piece — used on `/experience` Workshop Archive section) |
 
 ## Clean Brand Photography (`public/gallery/`, 18 unique WebP files, 1.49 MB total)
 

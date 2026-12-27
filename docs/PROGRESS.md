@@ -2,6 +2,49 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-27 — Luxury Pre-Milestone-7 Upgrades (Features #3, #4, #5, #6) + 100% User Media Complete
+
+Built all 4 remaining luxury pre-Milestone-7 frontend features (strictly zero DB, zero auth/login/signup, zero real payments/orders/bookings, zero PII persisted in storage) on top of the uncommitted `/mood` + `Find Your AIWA.` work:
+
+- **Feature #3 — AIWA Rewards & Night Spot (3D Holographic Flip Card + 2 Remaining User Reels) on `/[locale]/experience`:**
+  - Copied the final 2 user reels from `videos, images/` (originals untouched) to `public/reels/rewards-night.mp4` (`VID_20261226_035219_889.mp4`) and `public/reels/mosaic-guests.mp4` (`VID_20261226_035044_177.mp4`), extracted `450×800` WebP posters via Chromium + `sharp`, visually verified both frames, and updated [ASSET-MANIFEST.md](ASSET-MANIFEST.md) & [ASSET-CREDITS.md](ASSET-CREDITS.md) — **100% of all 30 unique user-supplied media assets are now live.**
+  - Created `src/components/rewards-flip-card.tsx` (metallic brushed-gold/espresso 3D holographic flip card with mouse tilt, foil glare, `180°` click/Enter/Space flip, 8 circular illustrative stamps `5/8`, honest `"Concept preview · no live points"` disclosure).
+  - Mounted the new **AIWA Rewards & Night Spot** section alongside the real `rewards-night.mp4` reel and added the **Artiva Mosaic Workshop Guests** clip (`mosaic-guests.mp4`) to the 3-column Workshop Archive in `src/components/experience-page.tsx`, copy in `src/data/pages-copy.ts`, styles in `src/app/pages.css`.
+- **Feature #4 — Global Quick Search Modal (`Ctrl+K` / `⌘K` + Header Icon):**
+  - Created `src/components/quick-search-modal.tsx` (Radix Dialog dark-glass modal accessible from every route via compact header search trigger or `Ctrl+K` / `⌘K`). Arabic normalization (`أ/إ/آ → ا`, `ة → ه`, `ى → ي`), bilingual 64-item search, quick-jump links, `/menu-3d/<id>.webp` thumbnails, direct `+ Add` to `useBag` for simple items (toast confirmation), and `Options` link for variants/bundles.
+  - Wired into `src/components/site-header.tsx` (compact `40×40` icon on `<= 1220px`, `Ctrl K` badge only on `> 1220px` so `768px` & `320px` stay zero-overflow), copy in `src/data/site-copy.ts`, styles in `src/app/home-complete.css`.
+- **Feature #5 — Interactive 3D Coffee Ticket + Local SVG QR + Download PNG (`/[locale]/order-confirmation`):**
+  - Created `src/components/coffee-ticket-3d.tsx` (3D tilt boarding pass with golden sheen, dead-center punch-out notches in LTR & RTL, deterministic pure-JS `21×21` local SVG QR matrix — zero network calls/packages, `"DEMO ORDER ONLY · NOT SENT TO AIWA"` watermark, and offscreen `960×520` Canvas PNG export).
+  - Mounted in `src/components/confirmation-page.tsx`, copy in `src/data/commerce-copy.ts`, styles in `src/app/commerce.css`.
+- **Feature #6 — Site-Wide Micro-Polish (`src/components/site-polish.tsx`, `src/app/scroll-cinema.css`, `src/app/[locale]/layout.tsx`):**
+  - Thin `2px` golden reading progress bar right beneath `.site-header` (`transform-origin` honors RTL), desktop-only soft golden spotlight cursor (`(pointer: fine)` & reduced-motion guarded, stops `rAF` when idle), and subtle `280ms` pathname fade settle on `<main>`.
+- **Post-QA visual polish applied:** Circular `44×44` back stamps (was stretched ovals), dead-center ticket notches (`inset-inline-end: 201px` w/o `translateX`), singular `"1 item"` / `"1 صنف"` + RTL `flex-start` alignment, and cleaner Quick Search placeholders without mixed BiDi parens.
+- **Verified:** `tsc --noEmit` PASS, `eslint .` PASS (0 warnings), `vitest run` PASS (8/8), `next build` PASS (21/21 static routes), `verify-luxury-features.mjs` PASS (Rewards flip + both reels played, `Ctrl+K` + `"لوتس"` + quick-add, `DEMO-AIWA-2097` + `224` QR rects + PNG download + zero PII in storage, progress bar `scaleX=0.766`, zero overflow across `320/390/768/1024/1440` × 5 routes, 0 console/page errors), `milestone5.mjs` PASS, `scroll-cinema.mjs` PASS, `smoke.mjs` PASS, `commerce.mjs` PASS (`173 / 327 / 352 EGP`, `64` unique images). Visually inspected updated EN/AR desktop & mobile screenshots.
+- **Uncommitted** on top of `48ae9ff` (no commit/push/deploy; Milestone 7 not started).
+
+---
+
+## 2026-12-26 — Dedicated `/mood` 3D Pairing Studio + Upgraded Homepage `Find Your AIWA.` (Map-Cup, 3D Pin & Stanley Video)
+
+Built both requested pre-Milestone-7 interactive upgrades (no DB/login/auth) on top of commit `48ae9ff`:
+
+- **Dedicated `/[locale]/mood` Interactive 3D Pairing Studio (`src/data/mood-copy.ts`, `src/components/mood-stage-3d.tsx`, `src/components/mood-page.tsx`, `src/app/mood.css`):**
+  - Wired into `src/app/[locale]/[[...page]]/page.tsx` (**21 static SSG routes** total), `layout.tsx`, and header navigation (`Mood` / `مودك`).
+  - 3-step interactive 3D tilt card flow (`01 Mood`, `02 Drink`, `03 Treat`) + `Surprise Me` randomizer + `Start Over` reset.
+  - Deterministic `matchMoodPairing(mood, drink, treat)` recommends real `catalog.ts` items (unlocking **official AIWA Bundles** with exact savings badge when Hot Coffee + Cookie is chosen, or pairing iced Spanish Latte / Frappe / Fresh / Mojito + Cookie or Butter Croissant).
+  - Live demand-rendered R3F `<MoodStage3D>` reusing cached Blender GLBs (`cup.glb`, `latte.glb`, `cookie.glb`, `croissant.glb`, `bean.glb`, `studio.hdr`) with GSAP `invalidate()` transitions and static poster fallback.
+  - One-click **Add Pairing to Bag** wired directly into `useBag`, incrementing header bag count live with `sonner` toast + `View Bag` / `Checkout` links.
+- **Homepage `Find Your AIWA.` upgrade (`src/components/home-story-sections.tsx`, `src/data/site-copy.ts`, `src/app/home-complete.css`, `src/components/scroll-cinema.tsx`):**
+  - Added both branch map-cup visuals (`stanley-map-cup.jpg` & `sidi-gaber-map-cup.webp`), floating golden 3D Blender pins (`badge-pin.webp`), `3D tilt` + golden rim/pedestal cards, and honest concept/reference disclosures.
+  - Copied `VID_20261226_042351_602.mp4` → `public/reels/stanley-storefront.mp4` (+ `640×400` WebP poster) for an interactive **Watch storefront / Back to map** video preview inside the Stanley card.
+  - Wired **Select for pickup** button directly to `useDemoOrder` with `.is-selected` golden highlight + toast.
+  - Fixed two responsive edge cases caught during QA: `/ar/mood @ 320px` CTA button wrap + `768px` header nav spacing (`1024px`/`860px` rules). Adjusted iced `latte.glb` scale & camera distance (`z: 7.25`) in `MoodStage3D`.
+- **Docs updated:** [ASSET-MANIFEST.md](ASSET-MANIFEST.md) and [ASSET-CREDITS.md](ASSET-CREDITS.md).
+- **Verified:** `pnpm typecheck` PASS, `pnpm lint` PASS (0 warnings), `pnpm test` PASS (8/8), `pnpm build` PASS (21/21 static routes), `verify-mood-branches.mjs` PASS (`4/4` branch imgs, Stanley video playing, `Spanish Latte (Cold) + Lotus Cookie = EGP 183`, bag count `2`, 0 overflow across `320/390/768/1024/1440` EN & AR), `scroll-cinema.mjs` PASS, `milestone5.mjs` PASS, and `smoke.mjs` PASS. Visually inspected EN/AR desktop + mobile screenshots.
+- **Uncommitted** on top of `48ae9ff`.
+
+---
+
 ## 2026-12-26 — Homepage 3D & Photography Upgrade (`Coffee & Cookies Since 2020.` + `More Than Coffee.`)
 
 Upgraded both requested Homepage sections with real brand photography, floating Blender 3D props, interactive 3D tilt/pedestal cards, orbital motion graphics, and GSAP parallax/count-up:

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -13,9 +13,13 @@ import {
   CheckCircle2,
   Coffee,
   Laptop,
+  Pause,
+  Play,
   RotateCcw,
   ShieldAlert,
   Sparkles,
+  Volume2,
+  VolumeX,
   X,
 } from "lucide-react";
 import type { Locale } from "@/data/catalog";
@@ -23,7 +27,116 @@ import { pagesCopy } from "@/data/pages-copy";
 import { generateDemoReference } from "@/stores/demo-order";
 import { Page3DHero } from "./page-3d-hero";
 import { PageMarquee, PageMotion } from "./page-motion";
+import { RewardsFlipCard } from "./rewards-flip-card";
 import { TiltCard3D } from "./tilt-card-3d";
+
+interface ExpReelProps {
+  src: string;
+  poster: string;
+  badge: string;
+  title: string;
+  caption: string;
+  playLabel: string;
+  pauseLabel: string;
+  muteLabel: string;
+  unmuteLabel: string;
+  compact?: boolean;
+}
+
+function ExpReelCard({
+  src,
+  poster,
+  badge,
+  title,
+  caption,
+  playLabel,
+  pauseLabel,
+  muteLabel,
+  unmuteLabel,
+  compact = false,
+}: ExpReelProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  function startPlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    const p = v.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+    } else {
+      setPlaying(true);
+    }
+  }
+
+  function stopPlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    setPlaying(false);
+  }
+
+  function togglePlay() {
+    if (playing) stopPlay();
+    else startPlay();
+  }
+
+  function toggleMute(e: React.MouseEvent) {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !muted;
+    v.muted = next;
+    setMuted(next);
+  }
+
+  return (
+    <div
+      className={`pg-exp-reel${compact ? " pg-exp-reel--compact" : ""}${playing ? " is-playing" : ""}`}
+      onMouseEnter={startPlay}
+      onMouseLeave={stopPlay}
+    >
+      <div className="pg-exp-reel__frame">
+        <video
+          ref={videoRef}
+          src={src}
+          poster={poster}
+          muted={muted}
+          loop
+          playsInline
+          preload="none"
+          aria-label={title}
+        />
+        <span className="pg-exp-reel__badge">{badge}</span>
+        <div className="pg-exp-reel__controls">
+          <button
+            type="button"
+            className="pg-exp-reel__btn"
+            aria-label={playing ? pauseLabel : playLabel}
+            aria-pressed={playing}
+            onClick={togglePlay}
+          >
+            {playing ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
+          </button>
+          <button
+            type="button"
+            className="pg-exp-reel__btn"
+            aria-label={muted ? unmuteLabel : muteLabel}
+            aria-pressed={!muted}
+            onClick={toggleMute}
+          >
+            {muted ? <VolumeX size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />}
+          </button>
+        </div>
+        <div className="pg-exp-reel__cap">
+          <strong>{title}</strong>
+          <span>{caption}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 interface BookingFormValues {
   experienceType: "workshop" | "focus";
@@ -202,6 +315,46 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* AIWA Rewards & Night Spot — 3D Holographic Flip Card + Real Reel */}
+      <section
+        id="exp-rewards"
+        className="pg-section pg-section--rewards"
+        aria-labelledby="exp-rewards-h2"
+      >
+        <div className="section-inner pg-rewards-grid">
+          <div className="pg-rewards-copy pg-reveal">
+            <span className="pg-eyebrow pg-eyebrow--yellow">
+              <Sparkles size={14} aria-hidden />
+              {copy.rewards.eyebrow}
+            </span>
+            <h2 id="exp-rewards-h2" className="pg-h2 pg-rewards-title">
+              {copy.rewards.title}{" "}
+              <em>{copy.rewards.titleEm}</em>
+            </h2>
+            <p className="pg-body pg-rewards-sub">{copy.rewards.subtitle}</p>
+            <p className="pg-rewards-pill">
+              <ShieldAlert size={15} aria-hidden />
+              <span>{copy.rewards.disclosure}</span>
+            </p>
+            <RewardsFlipCard ar={ar} copy={copy.rewards.card} />
+          </div>
+
+          <div className="pg-rewards-media pg-reveal">
+            <ExpReelCard
+              src={copy.rewards.video.src}
+              poster={copy.rewards.video.poster}
+              badge={copy.rewards.video.tag}
+              title={copy.rewards.video.title}
+              caption={copy.rewards.video.note}
+              playLabel={copy.rewards.video.playLabel}
+              pauseLabel={copy.rewards.video.pauseLabel}
+              muteLabel={copy.rewards.video.muteLabel}
+              unmuteLabel={copy.rewards.video.unmuteLabel}
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Events & Workshops Archive (Dark) */}
       <section className="pg-section pg-section--dark" aria-labelledby="exp-events-h2">
         <div className="section-inner">
@@ -215,7 +368,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
             <p className="pg-body">{copy.events.subtitle}</p>
           </div>
 
-          <div className="pg-events-grid">
+          <div className="pg-events-grid pg-events-grid--three">
             {/* Calm Upcoming Status Card */}
             <TiltCard3D sheenDark className="pg-reveal pg-tilt--fill">
               <article className="pg-dark-card pg-upcoming-card pg-card-fill">
@@ -288,6 +441,22 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
                 </Dialog.Root>
               </article>
             </TiltCard3D>
+
+            {/* Real Mosaic Workshop Guests Archive Clip */}
+            <div className="pg-reveal pg-archive-reel-wrap">
+              <ExpReelCard
+                compact
+                src={copy.events.mosaicClip.src}
+                poster={copy.events.mosaicClip.poster}
+                badge={copy.events.mosaicClip.badge}
+                title={copy.events.mosaicClip.title}
+                caption={copy.events.mosaicClip.caption}
+                playLabel={copy.events.mosaicClip.playLabel}
+                pauseLabel={copy.events.mosaicClip.pauseLabel}
+                muteLabel={copy.events.mosaicClip.muteLabel}
+                unmuteLabel={copy.events.mosaicClip.unmuteLabel}
+              />
+            </div>
           </div>
         </div>
       </section>

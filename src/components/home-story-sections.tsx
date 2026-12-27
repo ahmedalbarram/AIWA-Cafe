@@ -1,20 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowUpRight,
   CalendarClock,
+  Check,
   Clock,
   Coffee,
   Laptop,
   MapPin,
+  Play,
   Sparkles,
 } from "lucide-react";
+import { toast } from "sonner";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";
+import { useDemoOrder } from "@/stores/demo-order";
 import { HomeReelsSection } from "./home-reels-section";
 import { HomeLookbookSection } from "./home-lookbook-section";
 
@@ -25,6 +29,8 @@ const STORY_TARGETS = [2020, 2, 64];
 export function HomeStorySections({ locale }: { locale: Locale }) {
   const copy = siteCopy[locale];
   const rootRef = useRef<HTMLDivElement>(null);
+  const { preferredBranch, setPreferredBranch } = useDemoOrder();
+  const [showStanleyVideo, setShowStanleyVideo] = useState(false);
   const url = (r: string) => (r ? `/${locale}/${r}` : `/${locale}`);
 
   useEffect(() => {
@@ -341,47 +347,149 @@ export function HomeStorySections({ locale }: { locale: Locale }) {
           </div>
 
           <div className="branches-grid">
-            {copy.branches.list.map((branch) => (
-              <article key={branch.id} className="branch-card">
-                <div className="branch-card__head">
-                  <span className="branch-card__tag">{branch.areaTag}</span>
-                  <MapPin size={22} aria-hidden className="branch-card__pin" />
-                </div>
-
-                <h3>{branch.name}</h3>
-                <p className="branch-card__address">{branch.address}</p>
-                <p className="branch-card__plus">
-                  <bdi dir="ltr">{branch.plusCode}</bdi> · {branch.areaDetail}
-                </p>
-
-                <div className="branch-card__hours">
-                  <Clock size={18} aria-hidden />
-                  <div>
-                    <strong>
-                      {branch.hoursLabel} ·{" "}
-                      <bdi dir="ltr">{branch.hoursRange}</bdi>
-                    </strong>
-                    <span>{branch.hoursNote}</span>
-                  </div>
-                </div>
-
-                <ul className="branch-card__tags">
-                  {branch.highlights.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-
-                <a
-                  className="pill branch-card__directions"
-                  href={branch.mapsUrl}
-                  target="_blank"
-                  rel="noreferrer"
+            {copy.branches.list.map((branch, idx) => {
+              const selected = preferredBranch === branch.id;
+              const showingVideo = Boolean(branch.videoSrc && showStanleyVideo);
+              return (
+                <article
+                  key={branch.id}
+                  className={`branch-card${selected ? " is-selected" : ""}`}
+                  style={{ ["--branch-delay" as string]: `${idx * -1.1}s` }}
+                  onPointerMove={handleCardMove}
+                  onPointerLeave={handleCardLeave}
                 >
-                  <span>{branch.directionsLabel}</span>
-                  <ArrowUpRight size={16} aria-hidden />
-                </a>
-              </article>
-            ))}
+                  <span className="branch-card__rim" aria-hidden />
+                  <span className="branch-card__sheen" aria-hidden />
+                  <span className="branch-card__float-pin" aria-hidden>
+                    <img
+                      src="/showcase/badge-pin.webp"
+                      alt=""
+                      width={76}
+                      height={76}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                  </span>
+
+                  <div className="branch-card__media">
+                    {showingVideo ? (
+                      <video
+                        src={branch.videoSrc}
+                        poster={branch.videoPoster}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                      />
+                    ) : (
+                      <img
+                        src={branch.mediaSrc}
+                        alt={branch.mediaAlt}
+                        width={640}
+                        height={400}
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    )}
+                    <span className="branch-card__media-badge">
+                      {showingVideo ? branch.videoNote : branch.mediaBadge}
+                    </span>
+                    {branch.videoSrc && (
+                      <button
+                        type="button"
+                        className="branch-card__video-toggle"
+                        aria-pressed={showingVideo}
+                        onClick={() => setShowStanleyVideo((prev) => !prev)}
+                      >
+                        {showingVideo ? (
+                          <MapPin size={14} aria-hidden />
+                        ) : (
+                          <Play size={14} aria-hidden />
+                        )}
+                        <span>
+                          {showingVideo
+                            ? branch.videoBackLabel
+                            : branch.videoLabel}
+                        </span>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="branch-card__body">
+                    <div className="branch-card__head">
+                      <span className="branch-card__tag">{branch.areaTag}</span>
+                      {selected ? (
+                        <span className="branch-card__selected-pill">
+                          <Check size={13} strokeWidth={3} aria-hidden />
+                          <span>{copy.branches.selectedBadge}</span>
+                        </span>
+                      ) : (
+                        <MapPin
+                          size={20}
+                          aria-hidden
+                          className="branch-card__pin"
+                        />
+                      )}
+                    </div>
+
+                    <h3>{branch.name}</h3>
+                    <p className="branch-card__address">{branch.address}</p>
+                    <p className="branch-card__plus">
+                      <bdi dir="ltr">{branch.plusCode}</bdi> ·{" "}
+                      {branch.areaDetail}
+                    </p>
+
+                    <div className="branch-card__hours">
+                      <Clock size={18} aria-hidden />
+                      <div>
+                        <strong>
+                          {branch.hoursLabel} ·{" "}
+                          <bdi dir="ltr">{branch.hoursRange}</bdi>
+                        </strong>
+                        <span>{branch.hoursNote}</span>
+                      </div>
+                    </div>
+
+                    <ul className="branch-card__tags">
+                      {branch.highlights.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+
+                    <div className="branch-card__actions">
+                      <button
+                        type="button"
+                        aria-pressed={selected}
+                        className={`pill branch-card__select${selected ? " is-active" : ""}`}
+                        onClick={() => {
+                          setPreferredBranch(branch.id);
+                          toast.success(
+                            copy.branches.selectedToast(branch.name),
+                          );
+                        }}
+                      >
+                        {selected && <Check size={15} aria-hidden />}
+                        <span>
+                          {selected
+                            ? copy.branches.selectedBadge
+                            : copy.branches.selectCta}
+                        </span>
+                      </button>
+
+                      <a
+                        className="pill branch-card__directions"
+                        href={branch.mapsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <span>{branch.directionsLabel}</span>
+                        <ArrowUpRight size={16} aria-hidden />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <p className="branches-disclaimer">{copy.branches.disclaimer}</p>

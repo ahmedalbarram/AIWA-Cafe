@@ -51,6 +51,10 @@ AI-generated overhead editorial concept graphic pairing visually with `public/re
 
 Eight vertical `.mp4` reels (`espresso-craft`, `aiwa-cup-ring`, `lemon-mint-blend`, `focus-roast`, `mojito-share`, `artiva-workshop`, `cafe-hangout`, `table-shoot`) and their derived `450×800` WebP poster frames were supplied directly by the user inside `videos, images/` for this private interactive demo. Obtain explicit publication rights and customer/participant consent before any public or commercial deployment.
 
+`stanley-storefront.mp4` (`VID_20261226_042351_602.mp4`) and its derived `640×400` WebP poster (`stanley-storefront.webp`) are likewise user-supplied from `videos, images/` for the Homepage Stanley branch preview toggle; archived promo text visible inside the clip is not an active offer.
+
+`rewards-night.mp4` (`VID_20261226_035219_889.mp4`, poster `rewards-night.webp`) and `mosaic-guests.mp4` (`VID_20261226_035044_177.mp4`, poster `mosaic-guests.webp`) complete 100% of all 30 unique user-supplied media assets from `videos, images/` for `/experience` (AIWA Rewards & Night Spot concept section and Workshop Archive clip). Obtain publication rights and participant consent before any public launch.
+
 ## User-Supplied Brand Photography (`public/gallery/`)
 
 Eighteen unique brand photographs converted to WebP (`max 960px`, quality `84`, duplicate `IMG_20261226_042401_018.jpg` skipped) from the user-supplied `videos, images/` folder for the Homepage Lookbook, `/about`, and `/experience`. Strictly for private interactive concept review; obtain publication permissions before any public launch.

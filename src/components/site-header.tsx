@@ -7,6 +7,7 @@ import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";
 import { useBag } from "./home-bag";
+import { QuickSearchModal } from "./quick-search-modal";
 
 interface SiteHeaderProps {
   locale: Locale;
@@ -58,6 +59,8 @@ export function SiteHeader({ locale, route }: SiteHeaderProps) {
         </nav>
 
         <div className="site-header__actions">
+          <QuickSearchModal locale={locale} />
+
           <Link
             className="site-header__lang"
             href={switchHref}
