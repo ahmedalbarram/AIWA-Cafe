@@ -1,34 +1,48 @@
-Current checkpoint is [Stage 3](STAGE-3.md). See [product review](ASSET-MANIFEST.md) for decisions superseding the initial audit below.
+# Implementation Ledger — Milestone 0 → Milestone 7
 
-# Implementation ledger
+Private, unofficial interactive frontend demo following `AIWA-Complete-Master-Prompt.md` v1.1. Zero backend, zero auth/login, zero real payments, zero PII persistence, zero public deployment.
 
-The complete Version 1.1 Master Prompt and supplied research dossier were read during preflight. Original archives and downloads remain unchanged. This is a private, unofficial frontend demonstration. No deployment is authorized.
+## Completed Milestones
 
-## Stage 0 — preflight
+| Milestone | Scope | Status | Key Commits / Artifacts |
+|---|---|---|---|
+| **0 — Preflight & Audit** | Tooling check (Node `v26.13.1`, pnpm `11.25.0`, Git `2.54.0`, Blender `5.3.1`), research pack review, 3D model audit | **Done** | `docs/geometry-audit.json`, `docs/reference-contact-sheet.jpg` |
+| **1 — Foundation** | Next.js 16.5.3 App Router, React 19, TypeScript strict, EN/AR RTL routing, design tokens, Fontsource local fonts, canonical 64-item catalog (`11` categories, integer piastres) | **Done** | `src/data/catalog.json`, `src/data/catalog.ts`, `scripts/catalog.mjs` |
+| **2 — 3D Asset Pipeline** | Blender 5.3.1 concept cup, corrugated sleeve, iced latte splashes, fractured cookie, bean normalization, CC0 HDRI compression, Meshopt GLBs | **Done** | `public/product/*.glb`, `scripts/product.py`, `scripts/chapters.py` |
+| **3 — 5-Scene Hero & Homepage** | Single-canvas R3F + GSAP `ScrollTrigger` 5-chapter hero, marquee, featured shelf, sticky 3D AIWA Bundles, Story, More Than Coffee, Find Your AIWA, Final CTA, Footer | **Done** | `c1e31b3`, `cf07b88`, `ba37371` |
+| **4 — Menu, Cart & Simulated Checkout** | 64 unique Blender Cycles renders (`public/menu-3d/`), 4-chapter 3D Menu Hero, interactive Product Drawer 3D viewer, `aiwa-bag` v2 store, bundle modifiers (`+25 EGP`), 4-step checkout, in-memory confirmation | **Done** | `128854e`, `ed5a59f`, `1251d93` |
+| **5 — About, Branches & Experience** | Bespoke Blender 3D heroes (`portafilter.glb`, `pin.glb`, `mosaic.glb`), authentic reference photography, past Artiva Mosaic Workshop archive, simulated booking preview (React memory only) | **Done** | `f20356f`, `3b3c4dc`, `249c5f3` |
+| **6 — Cross-Engine QA & Visual Polish** | Café-beige Menu Command Deck, `Inside AIWA` 3D Reels, `Best Shots` 3D Lookbook, upgraded Story/More sections, Firefox BiDi fix, Menu CLS fix (`0.89 → 0.0001`), Chromium + Firefox verification | **Done** | `48ae9ff`, `docs/QA.md` |
+| **Pre-M7 Luxury Upgrades** | Dedicated `/mood` 3D Pairing Studio (60 combos), Stanley storefront video & Sidi Gaber map-cup, **AIWA Rewards 3D Holographic Flip Card** + last 2 user reels (100% of 30 media assets live), **`Ctrl+K` Quick Search Modal**, **3D Coffee Ticket** (local SVG QR + PNG export), `SitePolish` (2px golden bar, desktop cursor, fade) | **Done** | `aef32a0` |
+| **7 — Private Review Delivery & Final Audit** | `tests/mood.test.ts` (60/60 pairings), 18-route EN/AR QA audit (`qa-milestone6.mjs` → `docs/qa-report.json`), `public/` hygiene & security scan, full `README.md` + `docs/QA.md` + `docs/IMPLEMENTATION.md` + `docs/PROGRESS.md` handoff | **Done** | Uncommitted docs/tests update on top of `aef32a0` |
 
-- Windows x64 / PowerShell 7; workspace initially contained only the prompt, research archive, and downloaded assets. No Git repository or AGENTS.md found.
-- Node on PATH: 26.13.1; bundled pnpm invokes Node 24.24.0. pnpm 11.25.0, Git 2.54.0, Blender 5.3.1 available. About 23 GB free at audit.
-- pnpm required a writable TEMP/TMP directory under `.tools/tmp`. npm registry requests failed with EACCES in restricted execution; installation retried through the approved elevated execution mechanism.
-- Research extracted under inputs/research without altering the archive; all 15 images reviewed using docs/reference-contact-sheet.jpg.
-- Both nested model archives extracted. Blender imported all four models in background mode; geometry, dimensions, UVs and image dependencies recorded in geometry-audit.json. Blender reported a denied user extension-cache write but completed imports and report generation.
+## Key Technical & Architecture Decisions
 
-## Asset decisions
+- **Static SSG shell:** `generateStaticParams` emits **21 static paths** (`/`, `/_not-found`, `9` routes × `2` locales). Heavy R3F `<Canvas>` stages are dynamically imported strictly on client boundaries with static WebP posters and reduced-motion fallbacks.
+- **On-demand rendering & zero initial video bytes:** R3F scenes cap DPR and render cleanly without blocking initial HTML paint (`canvasCount: 0` on initial throttled mobile load). All 11 `.mp4` reels use `preload="none"`, confirmed at **`0 KB` video transfer** on initial cold load across every measured route.
+- **Single source of truth pricing:** `src/data/catalog.json` stores integer piastres; `lookup()` in `src/components/home-bag.ts` strictly validates product IDs, required variants, bundle-only modifiers (`extra-shot`, single `extra-flavor:*`), and quantities (`1–99`). Corrupted storage lines are sanitized cleanly.
+- **Zero-PII & Security Posture:**
+  - `localStorage` stores only `aiwa-bag` (catalog IDs, option IDs, addon IDs, integer quantities).
+  - Simulated checkout (`useDemoOrder`) and booking preview (React state) live strictly in transient memory and vanish on reload.
+  - Static source scan confirmed **zero** `dangerouslySetInnerHTML`, `eval()`, `innerHTML`, card number fields, or CVV inputs (only explicit disclaimer copy stating no card/CVV fields exist).
+  - `public/` contains zero `.blend`, `.exr`, `.zip`, `.rar`, `.fbx`, or `.psd` source files.
+- **All 30 user-supplied media files active:** 18 unique WebP photos (`public/gallery/`, `1.49 MB`) + 11 MP4 reels with WebP posters (`public/reels/`, `preload="none"`) — originals in `videos, images/` remain untouched and git-ignored.
 
-Prefer texturecan cookie (14,048 triangles) over vnouk alternative (32,710 triangles), subject to source license verification and material reconstruction. Texturecan FBX has UVs but no connected images on import. Bean has 1,200 triangles and UVs; reconnect supplied maps and normalize scale. Ice has 36,360 triangles, excessive for repeated small instances; use an original beveled cube or reduce after visual comparison. Ice references a texture path not present beside the imported FBX. Vnouk GLB has three embedded 2048px images and one mesh. The 18.5 MB 4K EXR needs offline reduction; do not ship the original.
+## Asset Folder Footprint (`public/`)
 
-No hot cup, iced cup, split cookie, splashes, .blend source or hero poster supplied. These need original production. Cup packaging is a concept until reference matching is reviewed. No model license text was included: verify the exact source asset/license and preserve attribution before runtime distribution.
+| Folder | Files | Total Size |
+|---|---:|---:|
+| `public/branding/` | 1 | 47.8 KB |
+| `public/gallery/` | 18 | 1,492.2 KB |
+| `public/menu-3d/` | 64 | 558.2 KB |
+| `public/product/` | 19 | 2,881.8 KB |
+| `public/reels/` | 22 | 29,186.6 KB *(11 MP4 + 11 WebP posters; `0 KB` loaded until hover/tap)* |
+| `public/reference/` | 10 | 747.4 KB |
+| `public/showcase/` | 21 | 503.0 KB |
 
-## Stage 1 — foundation
+## Next Steps (Post-Approval Only)
 
-Implemented localized direct route foundations for all eight paths, shared identity/header/footer/demo notice, palette and responsive layout; reference menu search across both languages, category filtering and price sorting. All 64 canonical records / 11 categories generated from the Master Prompt, integer piastres, stable IDs, source/date, bilingual names and supported variants. No fabricated product imagery. Bundle modifiers, product drawers, cart and ordering are subsequent work, not complete.
-
-Foundation intentionally labels its hero as in production. It is not a completed cinematic hero or a fallback substitute for one. Typeface assets, native document-level localized metadata, full next-intl integration, Radix mobile menu, focus management and polished responsive review remain to do.
-
-## Next checkpoints
-
-2. Verify licenses, prepare materials and original concept cups; render a product-view review, export and optimize GLB; implement one real-time vertical slice with fallback and benchmark. Obtain product-view approval before expensive hero effects if assets remain inadequate.
-3. Five chapter single-canvas timeline and ten homepage sections.
-4. Product options, versioned validated cart, simulated checkout/confirmation and meaningful flow tests.
-5. Complete About, Branches, Experience and both locales.
-6. Cross-browser/RTL/accessibility/performance review and optimization.
-7. Private review handoff; publication requires explicit approval and asset rights confirmation.
+1. Obtain management sign-off on brand identity (vector logo), publication rights for photos/reels/references, opening hours, phone assignments, and live menu pricing.
+2. Test Safari/WebKit directly on macOS/iOS devices.
+3. Optional private Vercel preview behind Deployment Protection (only when explicitly authorized).
+4. Optional backend roadmap (DB, Auth, live ordering, payments, loyalty points) only after client commercial approval.

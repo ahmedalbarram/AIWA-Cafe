@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-26T00:23:01.033Z",
+  "timestamp": "2026-12-27T01:24:25.372Z",
   "engines": {
     "chromium": {
       "status": "PASS",
-      "routesChecked": 16,
+      "routesChecked": 18,
       "arabicSearch": true,
       "cart173Egp": true,
       "localeSwitchCartPreserved": true,
@@ -12,7 +12,7 @@
     },
     "firefox": {
       "status": "PASS",
-      "routesChecked": 16,
+      "routesChecked": 18,
       "arabicSearch": true,
       "cart173Egp": true,
       "localeSwitchCartPreserved": true,
@@ -29,171 +29,214 @@
     "altIssues": [],
     "brokenImgs": [],
     "tabReachedHeader": true,
-    "escapeClosesAllDialogs": true
+    "escapeClosesAllDialogs": true,
+    "ctrlKQuickSearchVerified": true
   },
   "performance": {
     "desktop": {
       "/en": {
-        "lcpMs": 304,
-        "cls": 0.1013,
-        "domContentLoadedMs": 51,
-        "loadMs": 315,
-        "requests": 52,
+        "lcpMs": 1048,
+        "cls": 0.1159,
+        "domContentLoadedMs": 1016,
+        "loadMs": 1045,
+        "requests": 48,
         "kb": {
-          "js": 591,
-          "css": 20,
-          "img": 783,
-          "model3d": 1731,
+          "js": 614,
+          "css": 34,
+          "img": 870,
+          "model3d": 0,
+          "video": 0,
           "font": 98,
-          "other": 33
+          "other": 1
         }
       },
       "/en/menu": {
-        "lcpMs": 0,
-        "cls": 0.0003,
-        "domContentLoadedMs": 520,
-        "loadMs": 1326,
+        "lcpMs": 1468,
+        "cls": 0.0001,
+        "domContentLoadedMs": 657,
+        "loadMs": 695,
+        "requests": 79,
+        "kb": {
+          "js": 612,
+          "css": 34,
+          "img": 792,
+          "model3d": 2035,
+          "video": 0,
+          "font": 98,
+          "other": 31
+        }
+      },
+      "/en/mood": {
+        "lcpMs": 1596,
+        "cls": 0.0012,
+        "domContentLoadedMs": 609,
+        "loadMs": 1546,
         "requests": 44,
         "kb": {
-          "js": 590,
-          "css": 20,
-          "img": 275,
+          "js": 321,
+          "css": 34,
+          "img": 182,
           "model3d": 0,
+          "video": 0,
           "font": 98,
-          "other": 0
+          "other": 31
         }
       },
       "/en/about": {
-        "lcpMs": 256,
-        "cls": 0.0087,
-        "domContentLoadedMs": 197,
-        "loadMs": 307,
-        "requests": 50,
+        "lcpMs": 688,
+        "cls": 0.0017,
+        "domContentLoadedMs": 558,
+        "loadMs": 895,
+        "requests": 55,
         "kb": {
-          "js": 591,
-          "css": 20,
-          "img": 1113,
+          "js": 613,
+          "css": 34,
+          "img": 1300,
           "model3d": 1712,
+          "video": 0,
           "font": 98,
-          "other": 33
+          "other": 34
         }
       },
       "/en/branches": {
-        "lcpMs": 0,
-        "cls": 0.0036,
-        "domContentLoadedMs": 1953,
-        "loadMs": 2016,
-        "requests": 20,
+        "lcpMs": 9816,
+        "cls": 0.0079,
+        "domContentLoadedMs": 9683,
+        "loadMs": 9839,
+        "requests": 44,
         "kb": {
-          "js": 350,
-          "css": 20,
-          "img": 223,
-          "model3d": 0,
+          "js": 613,
+          "css": 34,
+          "img": 420,
+          "model3d": 1638,
+          "video": 0,
           "font": 98,
-          "other": 0
+          "other": 31
         }
       },
       "/en/experience": {
-        "lcpMs": 260,
-        "cls": 0.0037,
-        "domContentLoadedMs": 219,
-        "loadMs": 279,
-        "requests": 45,
+        "lcpMs": 11432,
+        "cls": 0.0007,
+        "domContentLoadedMs": 10945,
+        "loadMs": 11800,
+        "requests": 52,
         "kb": {
-          "js": 591,
-          "css": 20,
-          "img": 572,
+          "js": 613,
+          "css": 34,
+          "img": 770,
           "model3d": 1794,
+          "video": 0,
           "font": 98,
-          "other": 30
+          "other": 31
         }
       }
     },
     "mobile": {
       "/en": {
-        "lcpMs": 0,
-        "cls": 0.079,
-        "domContentLoadedMs": 2284,
-        "loadMs": 2413,
-        "requests": 25,
+        "lcpMs": 10540,
+        "cls": 0.1455,
+        "domContentLoadedMs": 8800,
+        "loadMs": 12520,
+        "requests": 64,
         "kb": {
-          "js": 303,
-          "css": 20,
-          "img": 251,
-          "model3d": 0,
+          "js": 614,
+          "css": 34,
+          "img": 1353,
+          "model3d": 1731,
+          "video": 0,
           "font": 98,
-          "other": 0
+          "other": 15
         }
       },
       "/en/menu": {
-        "lcpMs": 540,
-        "cls": 0.0003,
-        "domContentLoadedMs": 188,
-        "loadMs": 236,
-        "requests": 53,
+        "lcpMs": 6984,
+        "cls": 0.0002,
+        "domContentLoadedMs": 1322,
+        "loadMs": 3413,
+        "requests": 67,
         "kb": {
-          "js": 590,
-          "css": 20,
-          "img": 644,
+          "js": 612,
+          "css": 34,
+          "img": 749,
           "model3d": 2035,
+          "video": 0,
+          "font": 98,
+          "other": 11
+        }
+      },
+      "/en/mood": {
+        "lcpMs": 3068,
+        "cls": 0.0082,
+        "domContentLoadedMs": 1237,
+        "loadMs": 3885,
+        "requests": 38,
+        "kb": {
+          "js": 321,
+          "css": 34,
+          "img": 182,
+          "model3d": 0,
+          "video": 0,
+          "font": 98,
+          "other": 11
+        }
+      },
+      "/en/about": {
+        "lcpMs": 676,
+        "cls": 0.006,
+        "domContentLoadedMs": 634,
+        "loadMs": 909,
+        "requests": 43,
+        "kb": {
+          "js": 613,
+          "css": 34,
+          "img": 920,
+          "model3d": 1712,
+          "video": 0,
           "font": 98,
           "other": 14
         }
       },
-      "/en/about": {
-        "lcpMs": 1168,
-        "cls": 0.0055,
-        "domContentLoadedMs": 718,
-        "loadMs": 736,
-        "requests": 40,
-        "kb": {
-          "js": 591,
-          "css": 20,
-          "img": 822,
-          "model3d": 1712,
-          "font": 98,
-          "other": 17
-        }
-      },
       "/en/branches": {
-        "lcpMs": 1248,
-        "cls": 0.004,
-        "domContentLoadedMs": 1527,
-        "loadMs": 2108,
-        "requests": 19,
+        "lcpMs": 7732,
+        "cls": 0.0035,
+        "domContentLoadedMs": 5279,
+        "loadMs": 7877,
+        "requests": 38,
         "kb": {
-          "js": 302,
-          "css": 20,
-          "img": 223,
-          "model3d": 0,
+          "js": 613,
+          "css": 34,
+          "img": 420,
+          "model3d": 1638,
+          "video": 0,
           "font": 98,
-          "other": 0
+          "other": 11
         }
       },
       "/en/experience": {
-        "lcpMs": 224,
-        "cls": 0.1079,
-        "domContentLoadedMs": 211,
-        "loadMs": 301,
-        "requests": 42,
+        "lcpMs": 5488,
+        "cls": 0.1104,
+        "domContentLoadedMs": 5507,
+        "loadMs": 5633,
+        "requests": 48,
         "kb": {
-          "js": 591,
-          "css": 20,
-          "img": 572,
+          "js": 613,
+          "css": 34,
+          "img": 770,
           "model3d": 1794,
+          "video": 0,
           "font": 98,
-          "other": 17
+          "other": 15
         }
       }
     }
   },
   "throttledMobile": {
     "/en": {
-      "lcpMs": 4460,
+      "lcpMs": 4784,
       "canvasCount": 0
     },
     "/en/menu": {
-      "lcpMs": 1412,
+      "lcpMs": 1476,
       "canvasCount": 0
     }
   },

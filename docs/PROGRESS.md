@@ -2,6 +2,25 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-27 — Milestone 7: Private Review Delivery & Final QA Sign-Off
+
+Completed Milestone 7 handoff & acceptance audit (no commit, no push, no deployment):
+
+- **New unit tests (`tests/mood.test.ts`):** Added 3 tests verifying all **60** `mood × drink × treat` combinations in `matchMoodPairing()` resolve to valid catalog items via `lookup()`, match exact integer piastre totals, and unlock official **AIWA Bundles** on Hot Coffee + Cookie (`11/11` unit tests pass across 3 files).
+- **Upgraded QA suite (`scripts/qa-milestone6.mjs` → `docs/qa-report.json`):** Expanded to all **18 localized routes** (`9` × EN/AR incl. `/mood`), added `video` transfer bucket confirming **`0 KB` video bytes loaded on cold paint**, and added `Ctrl+K` Quick Search open/Escape check.
+  - **Chromium:** `18/18` PASS (`0` errors, `0` overflows across `320/390/1440`).
+  - **Firefox:** `18/18` PASS (`0` errors, `0` overflows across `320/390/1440`).
+  - **WebKit:** Honestly recorded `BLOCKED` (`browserType.launch: spawn UNKNOWN` on Windows host).
+  - **A11y:** `0` landmark issues, `0` missing `alt`, `0` broken images across all 18 routes; `Ctrl+K` & `Escape` verified.
+  - **Security & `public/` hygiene:** `0` forbidden source files (`.blend`, `.exr`, `.zip`, `.rar`, `.fbx`, `.psd`) in `public/`; `0` unsafe DOM/eval/card code patterns in `src/`.
+- **Delivery documentation overhauled:**
+  - [README.md](../README.md) — complete setup, 21-path route map, test/QA commands, 4-minute private demo walkthrough, private Vercel preview guide, limitations & pending confirmations.
+  - [IMPLEMENTATION.md](IMPLEMENTATION.md) — full Milestone 0 → 7 architecture ledger, zero-PII posture, and `public/` asset footprint table.
+  - [QA.md](QA.md) — fresh Milestone 7 measured metrics + full Master Prompt Section 12 Acceptance Checklist.
+- **Uncommitted** docs/test updates on top of commit `aef32a0`.
+
+---
+
 ## 2026-12-27 — Luxury Pre-Milestone-7 Upgrades (Features #3, #4, #5, #6) + 100% User Media Complete
 
 Built all 4 remaining luxury pre-Milestone-7 frontend features (strictly zero DB, zero auth/login/signup, zero real payments/orders/bookings, zero PII persisted in storage) on top of the uncommitted `/mood` + `Find Your AIWA.` work:

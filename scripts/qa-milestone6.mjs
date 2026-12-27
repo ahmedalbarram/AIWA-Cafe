@@ -9,6 +9,7 @@ if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
 const routes = [
   "",
   "menu",
+  "mood",
   "about",
   "branches",
   "experience",
@@ -122,7 +123,7 @@ async function runEngine(name, launcher) {
     // 4. Mobile overflow checks (390x844 & 320x844 across key routes)
     for (const width of [390, 320]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const path of ["/en", "/ar/menu", "/en/about", "/ar/branches", "/en/experience", "/ar/checkout"]) {
+      for (const path of ["/en", "/ar/menu", "/en/mood", "/ar/mood", "/en/about", "/ar/branches", "/en/experience", "/ar/checkout"]) {
         await page.goto(`${base}${path}`, { waitUntil: "networkidle" });
         const scrollW = await page.evaluate(() => document.documentElement.scrollWidth);
         if (scrollW > width) {
@@ -133,7 +134,7 @@ async function runEngine(name, launcher) {
 
     report.engines[name] = {
       status: engineErrors.length === 0 && overflows.length === 0 ? "PASS" : "ISSUES",
-      routesChecked: 16,
+      routesChecked: 18,
       arabicSearch: arSearchCount === 1,
       cart173Egp: true,
       localeSwitchCartPreserved: true,
@@ -241,12 +242,21 @@ async function runA11yAndPerf() {
     await page.keyboard.press("Escape");
     await page.waitForSelector(".mobile-nav__drawer", { state: "hidden" });
 
+    // Verify Ctrl+K Quick Search modal opens & closes with Escape
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`${base}/en`, { waitUntil: "networkidle" });
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector(".qs-dialog", { state: "visible" });
+    await page.keyboard.press("Escape");
+    await page.waitForSelector(".qs-dialog", { state: "hidden" });
+
     report.a11y = {
       landmarkIssues,
       altIssues,
       brokenImgs,
       tabReachedHeader: focusedTags.length > 0,
       escapeClosesAllDialogs: true,
+      ctrlKQuickSearchVerified: true,
     };
 
     // Performance & asset transfer profiling (cold load, no-preference motion)
@@ -255,7 +265,7 @@ async function runA11yAndPerf() {
       { label: "mobile", width: 390, height: 844 },
     ]) {
       report.performance[vp.label] = {};
-      for (const path of ["/en", "/en/menu", "/en/about", "/en/branches", "/en/experience"]) {
+      for (const path of ["/en", "/en/menu", "/en/mood", "/en/about", "/en/branches", "/en/experience"]) {
         const ctx = await browser.newContext({
           viewport: { width: vp.width, height: vp.height },
           reducedMotion: "no-preference",
@@ -282,10 +292,11 @@ async function runA11yAndPerf() {
         const metrics = await p.evaluate(() => {
           const nav = performance.getEntriesByType("navigation")[0];
           const res = performance.getEntriesByType("resource");
-          const bucket = { js: 0, css: 0, img: 0, model3d: 0, font: 0, other: 0 };
+          const bucket = { js: 0, css: 0, img: 0, model3d: 0, video: 0, font: 0, other: 0 };
           for (const r of res) {
             const size = r.encodedBodySize || r.transferSize || 0;
             if (r.name.match(/\.(glb|hdr)(\?|$)/)) bucket.model3d += size;
+            else if (r.name.match(/\.mp4(\?|$)/)) bucket.video += size;
             else if (r.name.match(/\.js(\?|$)/)) bucket.js += size;
             else if (r.name.match(/\.css(\?|$)/)) bucket.css += size;
             else if (r.name.match(/\.(webp|png|jpe?g|svg)(\?|$)/)) bucket.img += size;
@@ -304,6 +315,7 @@ async function runA11yAndPerf() {
               css: kb(bucket.css),
               img: kb(bucket.img),
               model3d: kb(bucket.model3d),
+              video: kb(bucket.video),
               font: kb(bucket.font),
               other: kb(bucket.other),
             },
