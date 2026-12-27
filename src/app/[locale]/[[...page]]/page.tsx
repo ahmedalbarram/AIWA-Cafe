@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { AboutPage } from "@/components/about-page";
 import { BranchesPage } from "@/components/branches-page";
+import { BuilderPage } from "@/components/builder-page";
 import { CartPage } from "@/components/cart-page";
 import { CheckoutPage } from "@/components/checkout-page";
 import { ConfirmationPage } from "@/components/confirmation-page";
 import { ExperiencePage } from "@/components/experience-page";
+import { GiftsPage } from "@/components/gifts-page";
 import { HomeShowcase } from "@/components/home-showcase";
 import { HomeStorySections } from "@/components/home-story-sections";
 import { Menu } from "@/components/menu";
@@ -21,6 +23,8 @@ const routes = [
   "",
   "menu",
   "mood",
+  "builder",
+  "gifts",
   "about",
   "branches",
   "experience",
@@ -71,6 +75,10 @@ export default async function Page({
           </Suspense>
         ) : route === "mood" ? (
           <MoodPage locale={locale} />
+        ) : route === "builder" ? (
+          <BuilderPage locale={locale} />
+        ) : route === "gifts" ? (
+          <GiftsPage locale={locale} />
         ) : route === "about" ? (
           <AboutPage locale={locale} />
         ) : route === "branches" ? (

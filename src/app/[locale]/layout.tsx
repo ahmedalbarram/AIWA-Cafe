@@ -10,7 +10,11 @@ import "../home-complete.css";
 import "../commerce.css";
 import "../pages.css";
 import "../mood.css";
+import "../builder.css";
+import "../gifts.css";
+import "../mood-wheel.css";
 import "../scroll-cinema.css";
+import { MoodWheelModal } from "@/components/mood-wheel-modal";
 import { ScrollCinema } from "@/components/scroll-cinema";
 import { SitePolish } from "@/components/site-polish";
 import { ToastProvider } from "@/components/toast-provider";
@@ -53,6 +57,7 @@ export default async function LocaleLayout({
       <body>
         {children}
         <ScrollCinema locale={locale} />
+        <MoodWheelModal locale={locale} />
         <SitePolish />
         <ToastProvider dir={dir} />
       </body>

@@ -40,6 +40,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 </li>
               ))}
               <li>
+                <Link href={url("builder")}>{copy.routeLabels.builder}</Link>
+              </li>
+              <li>
+                <Link href={url("gifts")}>{copy.routeLabels.gifts}</Link>
+              </li>
+              <li>
                 <Link href={url("cart")}>{copy.routeLabels.cart}</Link>
               </li>
             </ul>

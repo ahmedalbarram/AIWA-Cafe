@@ -511,6 +511,18 @@ export function MoodPage({ locale }: { locale: Locale }) {
               </div>
 
               <p className="mood-disclosure">{copy.disclosure}</p>
+              <Link
+                href={`/${locale}/builder`}
+                className="pill mood-link-outline"
+                style={{ alignSelf: "flex-start", marginTop: 6 }}
+              >
+                <span>
+                  {ar
+                    ? "عايز تعدّل الكوب 3D بنفسك؟ صمّم كوبك"
+                    : "Want full 3D control? Build Your Own Cup"}
+                </span>
+                <ArrowUpRight size={15} aria-hidden />
+              </Link>
             </div>
           </div>
         </div>

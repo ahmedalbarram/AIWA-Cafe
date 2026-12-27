@@ -18,6 +18,7 @@ import { useDemoOrder } from "@/stores/demo-order";
 import { Page3DHero } from "./page-3d-hero";
 import { PageMarquee, PageMotion } from "./page-motion";
 import { TiltCard3D } from "./tilt-card-3d";
+import { BranchLocatorCompare } from "./branch-locator-compare";
 
 export function BranchesPage({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
@@ -199,6 +200,9 @@ export function BranchesPage({ locale }: { locale: Locale }) {
           </div>
         </div>
       </section>
+
+      {/* Nearest Branch Finder & Stanley vs Sidi Gaber Comparison */}
+      <BranchLocatorCompare locale={locale} />
 
       {/* Dark Reference Contact & Hours Discrepancy Panel */}
       <section className="pg-section pg-section--dark" aria-labelledby="discrepancy-h2">

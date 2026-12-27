@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, CupSoda, Gift, Menu, ShoppingBag, X } from "lucide-react";
 import type { Locale } from "@/data/catalog";
 import { siteCopy } from "@/data/site-copy";
 import { useBag } from "./home-bag";
+import { AmbientSoundStudio } from "./ambient-sound-studio";
 import { QuickSearchModal } from "./quick-search-modal";
 
 interface SiteHeaderProps {
@@ -59,6 +60,30 @@ export function SiteHeader({ locale, route }: SiteHeaderProps) {
         </nav>
 
         <div className="site-header__actions">
+          <Link
+            className="site-header__icon-link"
+            href={url("builder")}
+            aria-label={siteCopy[locale].routeLabels.builder}
+            title={siteCopy[locale].routeLabels.builder}
+            aria-current={route === "builder" ? "page" : undefined}
+          >
+            <CupSoda size={17} aria-hidden />
+            <span className="site-header__icon-tip">{ar ? "كوبك" : "Cup"}</span>
+          </Link>
+
+          <Link
+            className="site-header__icon-link site-header__icon-link--gift"
+            href={url("gifts")}
+            aria-label={siteCopy[locale].routeLabels.gifts}
+            title={siteCopy[locale].routeLabels.gifts}
+            aria-current={route === "gifts" ? "page" : undefined}
+          >
+            <Gift size={17} aria-hidden />
+            <span className="site-header__icon-tip">{ar ? "هدايا" : "Gifts"}</span>
+          </Link>
+
+          <AmbientSoundStudio locale={locale} />
+
           <QuickSearchModal locale={locale} />
 
           <Link
@@ -138,6 +163,22 @@ export function SiteHeader({ locale, route }: SiteHeaderProps) {
                       <ArrowUpRight size={18} aria-hidden />
                     </Link>
                   ))}
+                  <Link
+                    href={url("builder")}
+                    aria-current={route === "builder" ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span>{siteCopy[locale].routeLabels.builder}</span>
+                    <ArrowUpRight size={18} aria-hidden />
+                  </Link>
+                  <Link
+                    href={url("gifts")}
+                    aria-current={route === "gifts" ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span>{siteCopy[locale].routeLabels.gifts}</span>
+                    <ArrowUpRight size={18} aria-hidden />
+                  </Link>
                   <Link
                     href={url("cart")}
                     aria-current={route === "cart" ? "page" : undefined}

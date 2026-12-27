@@ -337,6 +337,13 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
               <span>{copy.rewards.disclosure}</span>
             </p>
             <RewardsFlipCard ar={ar} copy={copy.rewards.card} />
+            <Link
+              href={`/${locale}/gifts`}
+              className="pill yellow pg-rewards-cta-link"
+            >
+              <span>{ar ? "صمّم كارت هدية 3D" : "Design a 3D Gift Card"}</span>
+              <ArrowUpRight size={16} aria-hidden />
+            </Link>
           </div>
 
           <div className="pg-rewards-media pg-reveal">

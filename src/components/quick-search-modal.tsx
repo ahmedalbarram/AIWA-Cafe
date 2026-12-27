@@ -161,8 +161,24 @@ export function QuickSearchModal({ locale }: { locale: Locale }) {
                     </Link>
                   ))}
                   <Link
-                    href={routeUrl("cart")}
+                    href={routeUrl("builder")}
                     className="qs-chip qs-chip--gold"
+                    onClick={() => handleOpenChange(false)}
+                  >
+                    <span>{siteCopy[locale].routeLabels.builder}</span>
+                    <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                  <Link
+                    href={routeUrl("gifts")}
+                    className="qs-chip qs-chip--gold"
+                    onClick={() => handleOpenChange(false)}
+                  >
+                    <span>{siteCopy[locale].routeLabels.gifts}</span>
+                    <ArrowUpRight size={14} aria-hidden />
+                  </Link>
+                  <Link
+                    href={routeUrl("cart")}
+                    className="qs-chip"
                     onClick={() => handleOpenChange(false)}
                   >
                     <span>{siteCopy[locale].nav.bagLabel}</span>

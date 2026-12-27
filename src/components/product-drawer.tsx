@@ -16,6 +16,7 @@ import {
   isBundleItem,
   type CartLineInput,
 } from "./home-bag";
+import { FlavorRadarCard } from "./flavor-radar-card";
 import { Guard } from "./product-view";
 
 const Drawer3DPreview = dynamic(() => import("./drawer-3d-preview"), {
@@ -209,6 +210,14 @@ function ProductDrawerInner({
       <Dialog.Description className="cm-drawer-desc">
         {copy.referenceNotice}
       </Dialog.Description>
+
+      <FlavorRadarCard
+        locale={locale}
+        product={product}
+        option={option}
+        hasShot={bundle && hasShot}
+        hasFlavor={bundle && hasFlavor}
+      />
 
       {needsVariant && (
         <fieldset className="cm-fieldset">
