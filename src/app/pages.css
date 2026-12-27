@@ -2525,9 +2525,9 @@
 
 .pg-exp-reel--compact .pg-exp-reel__frame {
   height: 100%;
-  min-height: 360px;
-  max-height: 440px;
-  aspect-ratio: 9 / 13;
+  min-height: 440px;
+  max-height: none;
+  aspect-ratio: auto;
 }
 
 .pg-exp-reel:hover .pg-exp-reel__frame,
@@ -2620,8 +2620,116 @@
   color: #dfd4c7;
 }
 
+/* Inline hover-playable video preview inside Workshop Archive cards */
+.pg-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0c0a09;
+  border: 1px solid rgba(255, 196, 0, 0.28);
+  margin-bottom: 4px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pg-card-media:hover,
+.pg-card-media.is-playing {
+  border-color: var(--yellow);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.44), 0 0 0 1px rgba(255, 196, 0, 0.25);
+}
+
+.pg-card-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.pg-card-media:hover video,
+.pg-card-media.is-playing video {
+  transform: scale(1.04);
+}
+
+.pg-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 9, 7, 0.52) 0%,
+    transparent 45%,
+    rgba(12, 9, 7, 0.28) 100%
+  );
+  pointer-events: none;
+}
+
+.pg-card-media__badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 3;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.8);
+  border: 1px solid rgba(255, 196, 0, 0.48);
+  color: var(--yellow);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  backdrop-filter: blur(8px);
+}
+
+.pg-card-media__controls {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+}
+
+.pg-card-media__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 245, 228, 0.42);
+  background: rgba(17, 17, 17, 0.78);
+  color: var(--cream);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pg-card-media__btn:hover,
+.pg-card-media__btn[aria-pressed="true"] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.pg-upcoming-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pg-upcoming-head .pg-status-icon {
+  flex-shrink: 0;
+}
+
+.pg-upcoming-head h3 {
+  margin: 0;
+}
+
 .pg-events-grid--three {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(240px, 0.78fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
 }
 
@@ -2643,6 +2751,12 @@
 
   .pg-exp-reel--compact {
     max-width: 340px;
+  }
+
+  .pg-exp-reel--compact .pg-exp-reel__frame {
+    aspect-ratio: 9 / 13;
+    min-height: 360px;
+    max-height: 460px;
   }
 }
 
@@ -2713,7 +2827,9 @@
 @media (prefers-reduced-motion: reduce) {
   .rw-tilt,
   .rw-card,
-  .pg-exp-reel__frame {
+  .pg-exp-reel__frame,
+  .pg-card-media,
+  .pg-card-media video {
     transition: none !important;
   }
 

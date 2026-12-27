@@ -138,6 +138,111 @@ function ExpReelCard({
   );
 }
 
+interface CardMediaPreviewProps {
+  src: string;
+  poster: string;
+  badge: string;
+  title: string;
+  playLabel: string;
+  pauseLabel: string;
+  muteLabel: string;
+  unmuteLabel: string;
+}
+
+function CardMediaPreview({
+  src,
+  poster,
+  badge,
+  title,
+  playLabel,
+  pauseLabel,
+  muteLabel,
+  unmuteLabel,
+}: CardMediaPreviewProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+
+  function startPlay(isHover = false) {
+    if (
+      isHover &&
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const v = videoRef.current;
+    if (!v) return;
+    const p = v.play();
+    if (p && typeof p.then === "function") {
+      p.then(() => setPlaying(true)).catch(() => setPlaying(false));
+    } else {
+      setPlaying(true);
+    }
+  }
+
+  function stopPlay() {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    setPlaying(false);
+  }
+
+  function togglePlay() {
+    if (playing) stopPlay();
+    else startPlay(false);
+  }
+
+  function toggleMute(e: React.MouseEvent) {
+    e.stopPropagation();
+    const v = videoRef.current;
+    if (!v) return;
+    const next = !muted;
+    v.muted = next;
+    setMuted(next);
+  }
+
+  return (
+    <div
+      className={`pg-card-media${playing ? " is-playing" : ""}`}
+      onMouseEnter={() => startPlay(true)}
+      onMouseLeave={stopPlay}
+    >
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        muted={muted}
+        loop
+        playsInline
+        preload="none"
+        aria-label={title}
+      />
+      <span className="pg-card-media__badge">{badge}</span>
+      <div className="pg-card-media__controls">
+        <button
+          type="button"
+          className="pg-card-media__btn"
+          aria-label={playing ? pauseLabel : playLabel}
+          aria-pressed={playing}
+          onClick={togglePlay}
+        >
+          {playing ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />}
+        </button>
+        <button
+          type="button"
+          className="pg-card-media__btn"
+          aria-label={muted ? unmuteLabel : muteLabel}
+          aria-pressed={!muted}
+          onClick={toggleMute}
+        >
+          {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 interface BookingFormValues {
   experienceType: "workshop" | "focus";
   seats: number;
@@ -379,10 +484,13 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
             {/* Calm Upcoming Status Card */}
             <TiltCard3D sheenDark className="pg-reveal pg-tilt--fill">
               <article className="pg-dark-card pg-upcoming-card pg-card-fill">
-                <span className="pg-status-icon">
-                  <CalendarClock size={24} aria-hidden />
-                </span>
-                <h3>{copy.events.upcomingTitle}</h3>
+                <CardMediaPreview {...copy.events.upcomingClip} />
+                <div className="pg-upcoming-head">
+                  <span className="pg-status-icon">
+                    <CalendarClock size={22} aria-hidden />
+                  </span>
+                  <h3>{copy.events.upcomingTitle}</h3>
+                </div>
                 <p>{copy.events.upcomingBody}</p>
                 <a className="pill pg-btn-outline-light" href="#demo-booking">
                   <span>{copy.events.upcomingCta}</span>
@@ -399,6 +507,7 @@ export function ExperiencePage({ locale }: { locale: Locale }) {
               floatDelay={0.35}
             >
               <article className="pg-dark-card pg-archive-card pg-card-fill">
+                <CardMediaPreview {...copy.events.workshopClip} />
                 <div className="pg-archive-card__top">
                   <span className="pg-past-badge">{copy.events.archiveBadge}</span>
                   <span className="pg-archive-date">{copy.events.archiveMeta}</span>
