@@ -2,6 +2,16 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-27 — Live Deployment on Cloudflare Pages (`https://aiwa-cafe.pages.dev`)
+
+Configured static export and deployed the full **AIWA Café** interactive 3D demo to **Cloudflare Pages** (free tier, unlimited bandwidth, zero credit card required):
+
+- **Config (`cd16689`):** Enabled `output: "export"` in [next.config.ts](file:///c:/AIWA-Project/next.config.ts), added `out/` to [.gitignore](file:///c:/AIWA-Project/.gitignore), created [public/_redirects](file:///c:/AIWA-Project/public/_redirects) (`/` → `/en` `302`), and created [public/_headers](file:///c:/AIWA-Project/public/_headers) (`X-Robots-Tag: noindex, nofollow`).
+- **Build check:** `tsc --noEmit` PASS, `eslint .` PASS (`0` warnings), `vitest run` PASS (**`6` files, `23/23` tests**), `next build` PASS (**`25/25` static routes**, `295` files / `39.12 MB`, max file `7.19 MB`).
+- **Cloudflare Pages Direct Upload:** Created project `aiwa-cafe` (account `albarramahmed8@gmail.com`), uploaded `292/292` unique assets, finalized production deployment `8a2dbb6a-d176-440e-99d2-b4fb673a08bd` (`status: success`, including `24` zero-byte manifest alias entries fixing Next.js 16 `[[...page]]` dot-vs-slash RSC prefetch paths).
+- **Live URL:** `https://aiwa-cafe.pages.dev` (EN `/en`, AR `/ar`, `/ar/menu`, `/ar/mood`, `/ar/builder`, `/ar/gifts`, `/ar/branches`).
+- **Verified live:** `/` `302 → /en`, `/en` & `/ar` & key sub-routes `HTTP 200`, `X-Robots-Tag: noindex, nofollow`, `/product/cup.glb` (`model/gltf-binary`), `/reels/cafe-hangout.mp4` (`video/mp4`), and Playwright live check PASS (**`FAILED_URLS: []`, `ERRORS_COUNT: 0`, `overflow: false`** on `/en` and `/ar`).
+
 ## 2026-12-27 — Post-M7 Upgrades: 3D Cup Builder (`/builder`), 3D Gift Card Studio (`/gifts`) & Smart Nearest Branch (`/branches`)
 
 Built the 3 chosen interactive frontend upgrades on top of commit `d42cffc` (strictly zero DB, zero auth/login, zero real payments, zero PII persisted in storage, zero location transmitted):
