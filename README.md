@@ -112,8 +112,8 @@ Original `.blend`, `.exr`, research archives (`inputs/`), downloaded raw models 
 
 The repository builds directly to `out/` (`output: "export"`, `294` files, `39.11 MB`, max file `7.19 MB`) with [public/_redirects](public/_redirects) and [public/_headers](public/_headers).
 
-- **Existing deployed baseline:** `https://aiwa-cafe.pages.dev` (pre-Stage-8 deployment `d2aa95d0-2ce4-4223-aeb7-d2ec32851b91`).
-- **Stage 8 status:** Verified **locally only** (`pnpm preview`). **Not yet re-deployed** to Cloudflare Pages pending explicit approval.
+- **Existing deployed build:** `https://aiwa-cafe.pages.dev` (**Stage 8** commit `b56907b`, deployment `1296019b-331f-4325-9482-9f9fcd61e403`, `status: success`).
+- **Live verification:** `/` → `302 /en`, `/en` & `/ar` → `200`, all 5 security headers active, `studioHdrRequests: 0`, `heroOpacity: 1` across `/en`, `/ar`, `/en/menu`, `/ar/builder`, `/en/experience`, `failedUrls: []`, `errors: []`, `overflow: false`.
 - **Next.js 16 static RSC note:** Optional catch-all prefetch files are written at `/__next.$d$locale/$oc$page/__PAGE__.txt` (slashes) while clients request dots. `scripts/serve-out.mjs` handles this locally; Cloudflare Pages direct uploads include the 24 manifest dot-aliases so live prefetch requests return `200` with zero 404s.
 
 ---

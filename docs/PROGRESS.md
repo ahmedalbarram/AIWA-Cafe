@@ -4,7 +4,9 @@ Hand-off file. Update after each completed step. Newest entry first.
 
 ## 2026-12-28 — Stage 8: Final QA, Optimization & Client Demo Readiness
 
-Completed Stage 8 autonomous QA, critical fixes, performance/a11y optimization, regression verification, and documentation synchronization (local commit only — **NOT deployed to Cloudflare Pages and NOT pushed to GitHub**, awaiting explicit approval):
+Completed Stage 8 autonomous QA, critical fixes, performance/a11y optimization, regression verification, documentation synchronization, GitHub push (`b56907b` + tag `stage-8-checkpoint`), and live Cloudflare Pages deployment:
+
+- **Live Stage 8 Cloudflare Pages deployment:** `1296019b-331f-4325-9482-9f9fcd61e403` (`status: success`, `316` manifest entries = `292` files + `24` RSC dot-aliases, `110` changed hashes uploaded / `2.64 MB` delta). Verified live on `https://aiwa-cafe.pages.dev`: `/` `302 → /en`, `/en` & `/ar` `200`, all 5 security headers live (`X-Robots-Tag`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`), `studioHdrRequests: 0`, `heroOpacity: 1` on `/en`, `/ar`, `/en/menu`, `/ar/builder`, `/en/experience`, `failedUrls: []`, `errors: []`, `overflow: false`.
 
 - **Safety checkpoint:** Tagged `stage-8-checkpoint` at `862b9c7` before any Stage 8 edits.
 - **Tooling & local preview:** Added `@axe-core/playwright@4.14.1` (`devDependencies`), created [serve-out.mjs](file:///c:/AIWA-Project/scripts/serve-out.mjs) (`pnpm preview`, mirrors Cloudflare clean URLs, `/` → `302 /en`, Next.js 16 RSC dot-aliases, video Range requests, MIME types, and `public/_headers`), and added [stage8-qa.mjs](file:///c:/AIWA-Project/scripts/stage8-qa.mjs) + [stage8-regressions.test.ts](file:///c:/AIWA-Project/tests/stage8-regressions.test.ts).
@@ -16,7 +18,7 @@ Completed Stage 8 autonomous QA, critical fixes, performance/a11y optimization, 
 - **Fix #6 — Security Headers, A11y Contrast & 320px Wrap:** Upgraded [public/_headers](file:///c:/AIWA-Project/public/_headers) (`X-Robots-Tag`, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, static cache rules); fixed `color-contrast` on inactive bundle buttons in [showcase.css](file:///c:/AIWA-Project/src/app/showcase.css); fixed `/ar/mood@320` 36px overflow in [mood.css](file:///c:/AIWA-Project/src/app/mood.css).
 - **Verified results:** `pnpm install --frozen-lockfile` PASS, `tsc --noEmit` PASS, `eslint .` PASS (`0` errors, `0` warnings), `vitest run` PASS (**`7` files, `26/26` tests**), `next build` PASS (**`25/25` static paths**, `294` files / `39.11 MB`), `pnpm audit --prod` PASS (`0` vulnerabilities), `smoke.mjs` / `scroll-cinema.mjs` / `milestone5.mjs` / `commerce.mjs` ALL PASS, `0/100` overflows (`320–1920px` × 10 routes), `0` axe-core WCAG 2.2 AA violations (10 routes), **Chromium / Chrome / Edge / Firefox PASS** (WebKit `BLOCKED` on Windows `exitCode=3236495362`), **`studio.hdr: 0 KB` runtime**, **`video: 0 KB` cold**, flat **`43 MB` JS heap** across 7 routes, and `19` verified screenshots in [final-qa-screenshots/](final-qa-screenshots/).
 - **Deliverables:** [FINAL-QA-REPORT.md](FINAL-QA-REPORT.md), [CLIENT-DEMO-CHECKLIST.md](CLIENT-DEMO-CHECKLIST.md), [FINAL-QA-RESULTS.json](FINAL-QA-RESULTS.json), and synchronized `README.md`, `IMPLEMENTATION.md`, `QA.md`, `ASSET-MANIFEST.md`, `ASSET-CREDITS.md`.
-- **Verdict:** **CONDITIONALLY READY** for private client demo (pending approval to re-deploy Stage 8 to Cloudflare Pages, macOS/iOS Safari/WebKit testing outside Windows, and management rights/data sign-off before public launch).
+- **Verdict:** **CONDITIONALLY READY** for private client demo (Stage 8 is live on `https://aiwa-cafe.pages.dev`; macOS/iOS Safari/WebKit testing outside Windows and management rights/data sign-off remain pending before public launch).
 
 ## 2026-12-27 — Live Deployment on Cloudflare Pages (`https://aiwa-cafe.pages.dev`)
 

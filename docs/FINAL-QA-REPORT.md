@@ -4,7 +4,8 @@
 **Project:** AIWA Café — Unofficial Private Interactive 3D Web Demo  
 **Safety Checkpoint:** Git tag `stage-8-checkpoint` (`862b9c7`)  
 **Local Production Export Audited:** `out/` via `node scripts/serve-out.mjs --port 3001` (**25 static paths**, `294` files, `39.11 MB`)  
-**Live Pre-Stage-8 Baseline:** `https://aiwa-cafe.pages.dev` (deployment `d2aa95d0-2ce4-4223-aeb7-d2ec32851b91`)  
+**Live Stage 8 Production Deployment:** `https://aiwa-cafe.pages.dev` (deployment `1296019b-331f-4325-9482-9f9fcd61e403`, `status: success`, commit `b56907b`)  
+**Previous Pre-Stage-8 Baseline:** `d2aa95d0-2ce4-4223-aeb7-d2ec32851b91` (`862b9c7`)  
 **Machine-Readable Results:** [FINAL-QA-RESULTS.json](FINAL-QA-RESULTS.json)  
 **Verified Screenshots (`19` PNGs):** [final-qa-screenshots/](final-qa-screenshots/)  
 **Demo Playbook:** [CLIENT-DEMO-CHECKLIST.md](CLIENT-DEMO-CHECKLIST.md)
@@ -19,9 +20,9 @@ All critical runtime, visibility, 3D stability, checkout transition, floating-bu
 
 - **Why ready for a private demo:** `0` console/page errors, `0` stuck blank sections, `0` crashes in `/en/builder` & `/ar/builder` under rapid stress toggling, `0` `EGP 0` checkout flashes, `0/100` horizontal overflows (`320–1920px` × 10 routes), `0` WCAG 2.2 AA `axe-core` violations across 10 EN/AR routes, **`0` production dependency vulnerabilities**, and **`-1.57 MB`** runtime HDR download eliminated via procedural `<StudioEnvironment>`.
 - **Conditions before calling it fully live/public-ready:**
-  1. **Approve Cloudflare Pages re-deployment** — the public URL (`https://aiwa-cafe.pages.dev`) still serves the pre-Stage-8 build (`862b9c7`) until approved.
-  2. **Test Safari / WebKit on Apple hardware** — Playwright WebKit crashes on launch on this Windows host (`exitCode=3236495362` / `0xC0E90002`); physical iOS/Android devices were not available here.
-  3. **Management sign-off & publication-rights clearance** — required for AIWA logo, reference/gallery/reel media, branch hours, phone assignments, and live menu pricing prior to any public release.
+  1. **Test Safari / WebKit on Apple hardware** — Playwright WebKit crashes on launch on this Windows host (`exitCode=3236495362` / `0xC0E90002`); physical iOS/Android devices were not available here.
+  2. **Management sign-off & publication-rights clearance** — required for AIWA logo, reference/gallery/reel media, branch hours, phone assignments, and live menu pricing prior to any public release.
+  3. **Access control if confidentiality is required** — `X-Robots-Tag: noindex, nofollow` does not make `https://aiwa-cafe.pages.dev` private; enable Cloudflare Access if restricting external access.
 
 ---
 
@@ -144,7 +145,7 @@ Measured via Playwright on local production export (`127.0.0.1:3001`, headless C
 - **Static export compatibility:** `output: "export"` builds cleanly to `out/` (`294` files, `39.11 MB`, max file `cafe-hangout.mp4` `7.19 MB` — well under Cloudflare Pages' `25 MB` per-file cap).
 - **Redirects & headers:** `public/_redirects` handles `/` → `/en` (`302`); `public/_headers` enforces security & cache headers.
 - **Next.js 16 RSC dot-alias parity:** Verified via `scripts/serve-out.mjs` locally; live Cloudflare Pages direct upload requires the 24 manifest dot-aliases so optional catch-all RSC prefetches return `200` with zero 404s.
-- **Deployment status:** Stage 8 changes are **verified locally only** and have **NOT** been deployed to `https://aiwa-cafe.pages.dev` yet (pending explicit user approval).
+- **Deployment status:** Stage 8 commit `b56907b` has been **deployed and verified live** on `https://aiwa-cafe.pages.dev` (deployment `1296019b-331f-4325-9482-9f9fcd61e403`, `status: success`, `316` manifest entries including `24` RSC dot-aliases). Live verification confirmed `/` → `302 /en`, `/en` & `/ar` → `200`, all 5 security headers active, `studioHdrRequests: 0`, `heroOpacity: 1` across `/en`, `/ar`, `/en/menu`, `/ar/builder`, and `/en/experience`, `failedUrls: []`, `errors: []`, and `overflow: false`.
 
 ---
 
