@@ -1,11 +1,11 @@
 "use client";
 import { Canvas, useThree } from "@react-three/fiber";
 import {
-  Environment,
   OrbitControls,
   useGLTF,
   useTexture,
 } from "@react-three/drei";
+import { StudioEnvironment } from "./studio-env";
 import { Group, Mesh, SRGBColorSpace, NeutralToneMapping } from "three";
 import gsap from "gsap";
 import { Suspense, useMemo, useEffect, useRef } from "react";
@@ -279,6 +279,7 @@ export default function Pair(props: Props) {
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 6.9], fov: 29 }}
       gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
+      fallback={<span />}
       onCreated={({ gl }) =>
         gl.domElement.addEventListener("webglcontextlost", props.fail, {
           once: true,
@@ -286,7 +287,7 @@ export default function Pair(props: Props) {
       }
     >
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.65} />
+        <StudioEnvironment intensity={0.72} />
         <directionalLight position={[-3, 5, 4]} intensity={2.6} />
         <directionalLight position={[3, 2, -3]} intensity={3.2} color="#ffe6ac" />
         <Models {...props} />

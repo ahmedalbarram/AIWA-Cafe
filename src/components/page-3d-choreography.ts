@@ -52,9 +52,9 @@ export function directPage(
       el.hidden = i !== index;
       if (i === index) {
         const d = Math.min(p - STARTS[i], ENDS[i] - p);
-        const alpha = i === 0 && p < 0.1 ? intro.value : clamp(d / 0.055);
-        el.style.opacity = String(0.12 + 0.88 * alpha);
-        el.style.transform = `translateY(${((1 - alpha) * 16).toFixed(2)}px)`;
+        const alpha = i === 0 && p < 0.1 ? Math.max(0.88, intro.value) : clamp(d / 0.055);
+        el.style.opacity = String(0.2 + 0.8 * alpha);
+        el.style.transform = `translateY(${((1 - alpha) * 14).toFixed(2)}px)`;
       }
     });
 

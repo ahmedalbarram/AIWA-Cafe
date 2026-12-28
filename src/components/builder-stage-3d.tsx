@@ -1,16 +1,12 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import {
-  Environment,
-  OrbitControls,
-  useGLTF,
-  useTexture,
-} from "@react-three/drei";
+import { OrbitControls, useGLTF, useTexture } from "@react-three/drei";
 import { Group, Mesh, NeutralToneMapping, SRGBColorSpace } from "three";
 import gsap from "gsap";
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import type { CupStyleId, ExtraFlavorChoice, SleeveThemeId } from "@/data/builder-copy";
+import { StudioEnvironment } from "./studio-env";
 
 export interface BuilderStage3DProps {
   style: CupStyleId;
@@ -198,7 +194,8 @@ function BuilderModels({
         ) : (
           <group scale={1.06}>
             {["Paper", "Lip", "Lid", "Sleeve"].map((name) => {
-              const m = cup.nodes[name] as Mesh;
+              const m = cup.nodes[name] as Mesh | undefined;
+              if (!m?.geometry) return null;
               const isLid = name === "Lid";
               const isSleeve = name === "Sleeve";
               return (
@@ -250,7 +247,7 @@ function BuilderModels({
       </group>
 
       {/* Optional Cookie Companion */}
-      {hasCookie && (
+      {hasCookie && (cookie.nodes.cookie as Mesh | undefined)?.geometry && (
         <group ref={cookieRef} position={[0.72, -0.46, 0.54]}>
           <group scale={0.76} rotation={[-1.1, 0.25, 0.2]}>
             <mesh geometry={(cookie.nodes.cookie as Mesh).geometry}>
@@ -281,6 +278,7 @@ function BuilderModels({
       )}
 
       {/* Orbiting Coffee Beans (+ extra pair when Extra Espresso Shot active) */}
+      {(bean.nodes.bean as Mesh | undefined)?.geometry && (
       <group ref={orbitRef}>
         {[
           [-1.36, -0.88, 0.18],
@@ -304,29 +302,37 @@ function BuilderModels({
           </mesh>
         ))}
       </group>
+      )}
     </group>
   );
 }
 
 export default function BuilderStage3D(props: BuilderStage3DProps) {
+  const cleanupRef = useRef<(() => void) | null>(null);
+  useEffect(() => () => cleanupRef.current?.(), []);
+
   return (
     <Canvas
       frameloop="demand"
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 7.85], fov: 29 }}
       gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
+      fallback={<span />}
       onCreated={({ gl }) => {
-        gl.domElement.addEventListener("webglcontextlost", (e) => {
+        const el = gl.domElement;
+        const onLost = (e: Event) => {
           e.preventDefault();
           props.fail();
-        });
+        };
+        el.addEventListener("webglcontextlost", onLost, { once: true });
+        cleanupRef.current = () => el.removeEventListener("webglcontextlost", onLost);
       }}
     >
       <ambientLight intensity={0.62} />
       <directionalLight position={[4, 6, 5]} intensity={1.38} color="#fff4df" />
       <directionalLight position={[-4, 2, -3]} intensity={0.78} color="#ffc400" />
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.75} />
+        <StudioEnvironment intensity={0.78} />
         <BuilderModels
           style={props.style}
           brewColor={props.brewColor}

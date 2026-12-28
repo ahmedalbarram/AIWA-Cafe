@@ -59,9 +59,9 @@ export function directMenu(
       el.hidden = i !== index;
       if (i === index) {
         const d = Math.min(p - CHAPTER_STARTS[i], CHAPTER_ENDS[i] - p);
-        const alpha = i === 0 && p < 0.08 ? intro.value : clamp(d / 0.045);
-        el.style.opacity = String(0.1 + 0.9 * alpha);
-        el.style.transform = `translateY(${((1 - alpha) * 18).toFixed(2)}px)`;
+        const alpha = i === 0 && p < 0.08 ? Math.max(0.88, intro.value) : clamp(d / 0.045);
+        el.style.opacity = String(0.2 + 0.8 * alpha);
+        el.style.transform = `translateY(${((1 - alpha) * 14).toFixed(2)}px)`;
       }
     });
 

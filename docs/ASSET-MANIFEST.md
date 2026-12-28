@@ -13,7 +13,7 @@ Review [hero film (EN)](en-film.png), [Scene 1 — sleeve cup](en-scene-1.png), 
 | `split.glb` | texturecan bisected (`scripts/chapters.py`) | 564.1 → 143.6 KB | `Left`/`Right` with subdivided craggy 3D fracture seam + irregular beveled `Chunk` node |
 
 Total runtime hero GLBs (`cup`, `split`, `bean`, `latte`): **255.9 KB** compressed (all 5 GLBs: **330.4 KB**).
-`studio.hdr` (CC0 Poly Haven `studio_small_09`, downsized 4K EXR → 1024×512 HDR) accounts for ~1.61 MB. On-demand R3F renderer caps DPR at `1.65` (`13` draw calls on initial frame). `public/product/poster.webp` regenerated from the upgraded live 3D scene via `node scripts/review.mjs --poster`.
+> **Stage 8 lighting update:** At runtime, all 7 interactive 3D stages now use the **0 KB procedural `<StudioEnvironment>`** (`src/components/studio-env.tsx`, Drei `<Environment resolution={128} frames={1}>` + warm `<Lightformer>` softboxes), eliminating the `1.57 MB` external `/product/studio.hdr` download across every route. `public/product/studio.hdr` (CC0 Poly Haven `studio_small_09`, 1024×512 HDR) is retained strictly as an offline/Blender reference file (`0 KB` runtime transfer verified). On-demand R3F renderer caps DPR at `1.65`. `public/product/poster.webp` regenerated from the upgraded live 3D scene via `node scripts/review.mjs --poster`.
 
 ## Blender Cycles renders (`public/showcase/`)
 

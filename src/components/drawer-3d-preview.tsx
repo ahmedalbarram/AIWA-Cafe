@@ -2,11 +2,11 @@
 
 import { Canvas } from "@react-three/fiber";
 import {
-  Environment,
   OrbitControls,
   useGLTF,
   useTexture,
 } from "@react-three/drei";
+import { StudioEnvironment } from "./studio-env";
 import { Suspense, useEffect, useMemo } from "react";
 import { DoubleSide, Mesh, NeutralToneMapping, SRGBColorSpace } from "three";
 
@@ -433,6 +433,7 @@ export default function Drawer3DPreview({
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 7.2], fov: 28 }}
       gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
+      fallback={<span />}
       onCreated={({ gl }) =>
         gl.domElement.addEventListener(
           "webglcontextlost",
@@ -445,7 +446,7 @@ export default function Drawer3DPreview({
       }
     >
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.62} />
+        <StudioEnvironment intensity={0.68} />
         <directionalLight position={[-3, 5, 4]} intensity={2.4} color="#fff6e6" />
         <directionalLight position={[3, 2, -3]} intensity={3.2} color="#ffc964" />
         {mode === "hot" && <HotCupScene ready={ready} />}

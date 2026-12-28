@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowDown } from "lucide-react";
 import type { PageHeroVariant } from "./page-3d-choreography";
 import { Guard } from "./product-view";
+import { hasWebGL2 } from "@/lib/webgl";
 
 const Page3DStage = dynamic(() => import("./page-3d-stage"), { ssr: false });
 
@@ -61,7 +62,7 @@ export function Page3DHero({
       if (motion.matches) {
         setActive(false);
         setLive(false);
-      } else if (document.createElement("canvas").getContext("webgl2")) {
+      } else if (hasWebGL2()) {
         setActive(true);
       } else {
         setActive(false);

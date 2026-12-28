@@ -21,6 +21,20 @@ export interface MoodWheelSlice {
   readonly lines: readonly MoodWheelLine[];
 }
 
+/**
+ * Hide the floating Mood Wheel FAB on transactional routes where it could
+ * obstruct checkout forms, cart summaries, or the pickup ticket.
+ */
+const HIDDEN_FAB_SUFFIXES = ["/cart", "/checkout", "/order-confirmation"];
+
+export function shouldShowMoodWheelFab(pathname: string): boolean {
+  if (!pathname) return true;
+  const clean = pathname.endsWith("/") && pathname.length > 1
+    ? pathname.slice(0, -1)
+    : pathname;
+  return !HIDDEN_FAB_SUFFIXES.some((suffix) => clean.endsWith(suffix));
+}
+
 export const MOOD_WHEEL_SLICES: readonly MoodWheelSlice[] = [
   {
     id: "flat-white-choc",

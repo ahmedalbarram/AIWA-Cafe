@@ -2,21 +2,27 @@
 
 > **Unofficial Private Interactive Concept** built for review only, following `AIWA-Complete-Master-Prompt.md` v1.1.
 > - **No live orders, no real payments, no booking transmission, no database, no auth/login, and no PII persisted to browser storage.**
-> - Served with `robots: { index: false, follow: false }` (`noindex, nofollow`).
-> - Do **not** deploy publicly, claim official AIWA ownership, or use commercial/third-party reference imagery without explicit brand approval and rights clearance.
+> - Served with `robots: { index: false, follow: false }` and `X-Robots-Tag: noindex, nofollow`. **Note:** `noindex` does *not* make a publicly reachable `*.pages.dev` URL private — use private staging or Cloudflare Access if strict access control is required.
+> - Do **not** treat this as the official AIWA website or reuse brand/third-party reference imagery commercially without explicit management approval and publication-rights clearance.
 
 ---
 
-## Key Features (Milestones 0 → 7)
+## Key Features (Stages 0 → 8 + Post-M7 Upgrades)
 
-- **Bilingual EN / AR RTL architecture** (`/` → `/en`, `/ar`, all 18 localized routes + root + 404 = **21 static SSG paths**). Local Fontsource variable typography (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Alexandria`).
-- **5-scene real-time 3D Hero (`/`):** Single R3F Canvas + GSAP `ScrollTrigger` timeline (`cup.glb`, `latte.glb`, `split.glb`, `bean.glb`, `studio.hdr`) transitioning cleanly across espresso cup, yellow takeover, iced latte splash explosion, fractured cookie halves, and final pairing CTA. Static poster fallback + reduced-motion support.
-- **64-item Reference Menu (`/menu`):** Canonical bilingual catalog across 11 categories (17 Oct 2026 Sidi Gaber snapshot, integer piastres), 4-chapter scroll-driven 3D Menu Hero, **café-beige Editorial Command Deck**, 64 unique Blender 5.3.1 Cycles renders (`public/menu-3d/`), `MenuCard3D` tilt/pedestal cards, bilingual search (EN/AR), price sorting, and interactive Product Drawer with live 3D viewer (`croissant.glb`, `cake.glb`, etc.).
+- **Bilingual EN / AR RTL architecture** (`/` → `/en`, `/ar`, **22 localized routes** across 11 pages × EN/AR + `/` + `/_not-found` + `404` = **25 static export paths**). Local Fontsource variable typography (`Bricolage Grotesque`, `Plus Jakarta Sans`, `Alexandria`).
+- **5-scene real-time 3D Hero (`/`):** Single R3F `<Canvas>` + GSAP `ScrollTrigger` timeline (`cup.glb`, `latte.glb`, `split.glb`, `bean.glb`) lit by a **0 KB procedural `<StudioEnvironment>`** (replacing the 1.57 MB external `studio.hdr` runtime download). Immediate Scene 1 visibility (`opacity: 1` failsafe), static poster fallback, and `prefers-reduced-motion` safety.
+- **64-item Reference Menu (`/menu`):** Canonical bilingual catalog across 11 categories (17 Oct 2026 Sidi Gaber snapshot, integer piastres), 4-chapter scroll-driven 3D Menu Hero, **café-beige Editorial Command Deck**, 64 unique Blender 5.3.1 Cycles renders (`public/menu-3d/`), `MenuCard3D` tilt/pedestal cards, bilingual search (EN/AR), price sorting, and interactive Product Drawer with live 3D viewer (`croissant.glb`, `cake.glb`, etc.) and **warm café-beige Flavor Radar & Compare**.
 - **Find Your Mood — 3D Pairing Studio (`/mood`):** 3-step interactive 3D card flow (`Mood` → `Drink` → `Treat`) + `Surprise Me`, deterministic `matchMoodPairing` engine covering all **60 combinations** (unlocking official **AIWA Bundles** with exact savings on Hot Coffee + Cookie), live demand-rendered R3F `<MoodStage3D>`, and one-click add to bag.
-- **Global Quick Search (`Ctrl+K` / `⌘K`):** Accessible dark-glass Radix Dialog modal in the header across every page with Arabic normalization (`أ/إ/آ→ا`, `ة→ه`, `ى→ي`), 3D thumbnails, quick `+ Add` for simple items, and `Options` links.
-- **Simulated Cart, Checkout & 3D Coffee Ticket (`/cart`, `/checkout`, `/order-confirmation`):** Versioned `aiwa-bag` localStorage cart (IDs/options/qty only — zero PII), variant & bundle modifier validation (`+25 EGP` shot/flavor on bundles only), 4-step simulated checkout with in-memory receipt (`DEMO-AIWA-XXXX`), interactive **3D Tilt Pickup Ticket** with deterministic local `21×21` SVG QR (zero network calls), and **Download Ticket PNG** (`960×520` Canvas export).
-- **About, Branches & Experience (`/about`, `/branches`, `/experience`):** 3-chapter bespoke Blender 3D heroes (`portafilter.glb`, `pin.glb`, `mosaic.glb`), Focus Zone, Coffee on the Go, archived Artiva Mosaic Workshop (`Past Event`), simulated booking preview (React memory only), **AIWA Rewards & Night Spot** metallic 3D holographic flip card (`180°` flip, concept preview disclaimer), and **100% of all 30 user-supplied café photos & reels** (`public/gallery/` 18 WebPs + `public/reels/` 11 MP4s w/ `preload="none"`).
-- **Site-Wide Motion & Polish:** Sequential 3D scroll reveals (`ScrollCinema`), 2px golden scroll progress bar (`SitePolish`, RTL-aware), desktop-only golden spotlight cursor, and subtle route-transition fade. Full `prefers-reduced-motion: reduce` safety.
+- **Build Your Own Cup — 3D Cup Studio (`/builder`):** Interactive R3F studio switching `cup.glb` (hot, sleeve tints) ↔ `latte.glb` (iced, brew/milk/splash tints) with optional `cookie.glb` companion (`15` bases × `6` cookies = **90 verified combinations**), auto bundle unlocking, `+25 EGP` extras, `<Canvas3DGuard>` error boundary, WebGL2 probe safety, and `Retry 3D preview` recovery.
+- **Collector's Metal Gift Card Studio (`/gifts`):** Metallic `180°` flip card with 3 satin editions, demo values (`150 / 250 / 500 / 750 EGP`), transient fields (zero PII persisted), deterministic local `21×21` SVG QR preview, and `960×560` Canvas **Download Gift Card PNG**.
+- **Smart Nearest Branch & Comparison (`/branches`):** Click-only local browser Geolocation (zero network transmission) + 4 Alexandria quick-test landmarks, Haversine distance/ETA ranking, and a 6-row **Stanley vs Sidi Gaber** comparison table alongside map-cup visuals and `pin.glb` 3D hero.
+- **Experience, Rewards & Archive (`/experience`):** `mosaic.glb` 3D hero, Focus Zone, **AIWA Rewards & Night Spot** metallic 3D flip card (`180°`, concept preview disclaimer) + reel, **Workshop Archive** with hover-playable video previews (`cafe-hangout.mp4`, `artiva-workshop.mp4`, `mosaic-guests.mp4`), and simulated booking preview (React memory only).
+- **Global Quick Search (`Ctrl+K` / `⌘K`), Ambient Sound Studio & 3D Mood Wheel:**
+  - Dark-glass Radix Dialog quick search in header with Arabic normalization (`أ/إ/آ→ا`, `ة→ه`, `ى→ي`) and direct `+ Add`.
+  - **Ambient Sound Studio** (100% local Web Audio API procedural *Corniche Rain*, *Café Ambience*, *Espresso Bar* — muted by default).
+  - **Spin the Mood Wheel** 3D Easter egg FAB (route-aware: hidden on `/cart`, `/checkout`, `/order-confirmation`; auto-hides over footer; lifts above mobile bag bar).
+- **Simulated Cart, Zero-Flash Checkout & 3D Coffee Ticket (`/cart`, `/checkout`, `/order-confirmation`):** Versioned `aiwa-bag` localStorage cart (IDs/options/qty only — zero PII), 4-step simulated checkout preserving submitted summary until confirmation mounts (no `EGP 0` flash), in-memory receipt (`DEMO-AIWA-XXXX`), interactive **3D Tilt Pickup Ticket** with local `21×21` SVG QR, and `960×520` PNG download.
+- **Site-Wide Motion & Polish:** Non-blocking `ScrollCinema` 3D reveals (hero visible at `scrollY = 0` with `850ms` failsafe, `once: true` section reveals + `IntersectionObserver` watchdog), `2px` golden RTL-aware reading bar, desktop spotlight cursor, and subtle route fades.
 
 ---
 
@@ -28,60 +34,66 @@
 - **Optional 3D pipeline:** Blender `5.3.1` (`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`)
 
 ```powershell
-$env:TEMP='C:\AIWA-Project\.tools\tmp'
-$env:TMP=$env:TEMP
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-For a local production build (matches QA measurements):
+For a **local production static preview** matching Cloudflare Pages (clean URLs, `/` → `302 /en`, Next.js 16 RSC dot-aliases, video Range requests, and `public/_headers` security headers):
 
 ```powershell
-$env:TEMP='C:\AIWA-Project\.tools\tmp'
-$env:TMP=$env:TEMP
 pnpm build
-pnpm start
+pnpm preview
 ```
 
-Server binds strictly to loopback (`http://127.0.0.1:3000`).
+Preview binds strictly to loopback (`http://127.0.0.1:3000`, redirects `/` → `/en`).
 
 ---
 
-## Route Map (21 Static SSG Paths)
+## Route Map (25 Static Export Paths)
 
 | Route | EN / AR | Purpose |
 |---|---|---|
-| `/` | Static | Root redirect/entry |
-| `/[locale]` | `/en`, `/ar` | 5-scene 3D hero, marquee, featured shelf, sticky 3D Bundles, Story, More Than Coffee, **Inside AIWA** 3D Reels, **Best Shots** 3D Lookbook, upgraded **Find Your AIWA.** (map-cup + 3D pin + Stanley clip), CTA & footer |
-| `/[locale]/menu` | `/en/menu`, `/ar/menu` | 4-chapter 3D Menu Hero, Command Deck, 64 unique 3D product cards, Product Drawer |
+| `/` | Static | Redirects `302` → `/en` |
+| `/[locale]` | `/en`, `/ar` | 5-scene 3D hero, marquee, featured shelf, sticky 3D Bundles, Story, More Than Coffee, **Inside AIWA** 3D Reels, **Best Shots** 3D Lookbook, upgraded **Find Your AIWA.**, CTA & footer |
+| `/[locale]/menu` | `/en/menu`, `/ar/menu` | 4-chapter 3D Menu Hero, Command Deck, 64 unique 3D product cards, Product Drawer + Flavor Radar |
 | `/[locale]/mood` | `/en/mood`, `/ar/mood` | Interactive 3D Pairing Studio (60 combinations, live `<MoodStage3D>`, one-click bag add) |
+| `/[locale]/builder` | `/en/builder`, `/ar/builder` | Interactive 3D Cup Studio (90 combinations, sleeve/brew customization, auto bundle match) |
+| `/[locale]/gifts` | `/en/gifts`, `/ar/gifts` | Collector's Metal 3D Gift Card Studio (3 finishes, local SVG QR, PNG export) |
 | `/[locale]/about` | `/en/about`, `/ar/about` | Brand story (`Since 2020`), `portafilter.glb` hero, 9-card clean brand gallery |
-| `/[locale]/branches` | `/en/branches`, `/ar/branches` | Stanley & Sidi Gaber locations, `pin.glb` hero, map-cup visuals, pickup selector |
-| `/[locale]/experience` | `/en/experience`, `/ar/experience` | `mosaic.glb` hero, Focus Zone, **AIWA Rewards 3D Flip Card** + reel, Workshop Archive + guests clip, simulated booking |
+| `/[locale]/branches` | `/en/branches`, `/ar/branches` | Stanley & Sidi Gaber locations, `pin.glb` hero, Nearest Branch calculator, comparison table |
+| `/[locale]/experience` | `/en/experience`, `/ar/experience` | `mosaic.glb` hero, Focus Zone, **AIWA Rewards 3D Flip Card**, Workshop Archive video previews, simulated booking |
 | `/[locale]/cart` | `/en/cart`, `/ar/cart` | Persistent local bag (`aiwa-bag`), edit options, qty & subtotal |
-| `/[locale]/checkout` | `/en/checkout`, `/ar/checkout` | 4-step simulated pickup checkout (fictitious data only, never persisted) |
+| `/[locale]/checkout` | `/en/checkout`, `/ar/checkout` | 4-step simulated pickup checkout (fictitious data only, never persisted, zero-flash handoff) |
 | `/[locale]/order-confirmation` | `/en/order-confirmation`, `/ar/order-confirmation` | In-memory receipt + **3D Coffee Ticket** (local SVG QR + PNG download) |
-| `/_not-found` | Static | Fallback 404 |
+| `/_not-found` / `404` | Static | Fallback 404 |
 
 ---
 
 ## Tests, QA & Asset Rebuild Commands
 
 ```powershell
-pnpm typecheck                  # TypeScript strict check
-pnpm lint                       # ESLint 9 (0 warnings)
-pnpm test                       # Vitest (3 files, 11 tests: catalog, bag, 60 mood combos)
-pnpm build                      # Next.js 16.5.3 production build (21/21 static)
+pnpm install --frozen-lockfile  # Verify lockfile integrity
+pnpm typecheck                  # TypeScript strict check (0 errors)
+pnpm lint                       # ESLint 9 (0 errors, 0 warnings)
+pnpm test                       # Vitest (7 files, 26/26 tests)
+pnpm build                      # Next.js 16.5.3 static export (25 paths -> out/)
+pnpm audit --prod --audit-level=moderate  # Production dependency audit (0 vulns)
 
-# Playwright browser suites (start production server on :3001 first)
-node scripts/qa-milestone6.mjs  # 18-route EN/AR Chromium + Firefox + A11y + Perf + Ctrl+K
+# Playwright browser suites (start `node scripts/serve-out.mjs --port 3001` first)
+node scripts/stage8-qa.mjs      # Stage 8 QA: visibility, builder stress, FAB, checkout, 10 widths, 5 browsers, axe-core, perf
 node scripts/commerce.mjs       # Menu 3D + 173/327/352 EGP + checkout + zero PII
 node scripts/milestone5.mjs     # About/Branches/Experience + branch handoff + booking
-node scripts/scroll-cinema.mjs  # Sequential 3D scroll reveals + reduced motion
+node scripts/scroll-cinema.mjs  # Immediate hero visibility + zero stuck items + reduced motion
 node scripts/smoke.mjs          # Fast route + Arabic search + 5-width overflow check
 ```
 
-Latest verified QA results (2026-12-27): **18/18 EN/AR routes PASS** on Chromium & Firefox (`0` console/page errors, `0` overflows across `320–1440px`, `0` landmark/alt/broken-image issues, `0 KB` video loaded on initial paint). See [docs/QA.md](docs/QA.md) and raw [docs/qa-report.json](docs/qa-report.json).
+Latest verified Stage 8 QA (2026-12-28): **0 console/page errors**, **0/100 horizontal overflows** (`320–1920px` × 10 routes), **0 WCAG 2.2 AA axe-core violations** across 10 EN/AR routes, **Chromium / Chrome / Edge / Firefox PASS** (WebKit blocked on Windows), **`studio.hdr`: `0 KB` runtime transfer**, **`video`: `0 KB` on cold paint**. See:
+
+- [Stage 8 Final QA Report](docs/FINAL-QA-REPORT.md)
+- [Client Demo Checklist](docs/CLIENT-DEMO-CHECKLIST.md)
+- [Machine-Readable Stage 8 Results](docs/FINAL-QA-RESULTS.json)
+- [Verified Screenshots (`19` PNGs)](docs/final-qa-screenshots/)
+- [Historical QA Ledger](docs/QA.md)
 
 ### Asset Pipeline & Provenance
 
@@ -90,37 +102,27 @@ Latest verified QA results (2026-12-27): **18/18 EN/AR routes PASS** on Chromium
 - Optimize GLBs: `node_modules\.bin\gltf-transform.cmd meshopt <in.glb> <out.glb>`
 - Full file manifest & sizes: [docs/ASSET-MANIFEST.md](docs/ASSET-MANIFEST.md)
 - Full attribution, licenses & rights caveats: [docs/ASSET-CREDITS.md](docs/ASSET-CREDITS.md)
-- Architecture & Milestone 0→7 history: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) and [docs/PROGRESS.md](docs/PROGRESS.md)
+- Architecture & Stage 0→8 history: [docs/IMPLEMENTATION.md](docs/IMPLEMENTATION.md) and [docs/PROGRESS.md](docs/PROGRESS.md)
 
 Original `.blend`, `.exr`, research archives (`inputs/`), downloaded raw models (`downloaded-3d/`), and raw user reels (`videos, images/`) are kept **strictly outside `public/`**.
 
 ---
 
-## 4-Minute Private Demo Presentation Walkthrough
+## Cloudflare Pages Static Export Workflow
 
-1. **Homepage (`/en`):** Scroll smoothly through the 5-scene 3D hero → featured shelf → sticky 3D AIWA Bundles → **Story** & **More Than Coffee** → hover **Inside AIWA** reels (one plays at a time) → open a photo in the **Best Shots** 3D Lookbook → click **Watch storefront** on the Stanley branch card.
-2. **Switch to Arabic (`/ar`):** Highlight full RTL mirroring, Alexandria Arabic typography, and right-to-left golden reading progress bar.
-3. **Quick Search (`Ctrl+K`):** Type `لوتس` (Lotus) to show instant Arabic normalization, 3D thumbnails, and direct `+ Add` to bag.
-4. **Menu & 3D Stage (`/en/menu`):** Scroll the 4-chapter 3D hero → filter via the café-beige Command Deck → open **Spanish Latte** to demonstrate interactive 3D drawer & live option pricing.
-5. **Find Your Mood (`/en/mood`):** Run a 3-tap pairing (e.g., *Focus & Work → Hot Coffee → Lotus*) to unlock an official AIWA Bundle with savings and add to bag.
-6. **Simulated Checkout & 3D Ticket (`/cart` → `/checkout` → `/order-confirmation`):** Click *Fill sample test data* → submit → tilt the **3D Coffee Ticket**, show the local SVG QR, and click **Download ticket PNG**.
-7. **Experience & Rewards (`/en/experience`):** Flip the metallic **AIWA Rewards 3D card** `180°` beside the Night Spot reel, view the archived Artiva Mosaic Workshop clip, and note the honest *Past Event* & *Concept Preview* labels.
+The repository builds directly to `out/` (`output: "export"`, `294` files, `39.11 MB`, max file `7.19 MB`) with [public/_redirects](public/_redirects) and [public/_headers](public/_headers).
 
----
-
-## Suggested Private Preview Workflow (NOT Deployed Now)
-
-1. Push to a **private** GitHub repository (keep `videos, images/` and raw inputs ignored).
-2. Connect the private repo to **Vercel** with **Deployment Protection / Password Protection** enabled so only authorized reviewers can access it.
-3. Keep `robots: { index: false, follow: false }` enabled during review.
-4. Obtain signed rights clearance, official vector logo, confirmed branch hours/phone assignments, and current menu prices from AIWA management before any public release or live commerce backend integration.
+- **Existing deployed baseline:** `https://aiwa-cafe.pages.dev` (pre-Stage-8 deployment `d2aa95d0-2ce4-4223-aeb7-d2ec32851b91`).
+- **Stage 8 status:** Verified **locally only** (`pnpm preview`). **Not yet re-deployed** to Cloudflare Pages pending explicit approval.
+- **Next.js 16 static RSC note:** Optional catch-all prefetch files are written at `/__next.$d$locale/$oc$page/__PAGE__.txt` (slashes) while clients request dots. `scripts/serve-out.mjs` handles this locally; Cloudflare Pages direct uploads include the 24 manifest dot-aliases so live prefetch requests return `200` with zero 404s.
 
 ---
 
 ## Known Limitations & Pending Confirmations
 
-- **WebKit Playwright on Windows:** `browserType.launch` throws `spawn UNKNOWN` on this Windows host; Chromium and Firefox passed 18/18 routes cleanly. Test on macOS/iOS Safari before public launch.
-- **Asset rights & brand inputs:** Raster logo (`200px`) is a reference PNG (replace with vector SVG/master). All `public/reference/`, `public/gallery/`, `public/reels/`, and `sidi-gaber-map-cup.webp` assets require publication permission / official photography replacement before public launch.
-- **Menu & branch confirmations:** Prices reflect the 17 Oct 2026 Sidi Gaber snapshot; Stanley menu availability, opening hours, and phone assignments require management confirmation.
-- **Headless 3D cold-load variance:** On CPU-bound software WebGL, initial 3D chunk loading (`studio.hdr` ~1.61 MB shared across routes) can raise cold-load LCP on 3D hero routes. Videos strictly load `0 KB` until interaction.
-- **No backend:** Cart persists locally (`aiwa-bag`); orders, bookings, and rewards card are purely client-side simulations. Future production integrations (e.g., Supabase/PostgreSQL, Paymob, WhatsApp Business, auth) are intentionally deferred until after approval.
+- **WebKit Playwright on Windows:** `webkit` crashes on launch (`exitCode=3236495362` / `0xC0E90002`) on this Windows host; **Chromium, Chrome, Edge, and Firefox all PASS**. Test Safari/iOS on actual Apple hardware before public launch.
+- **Physical mobile devices:** Viewport emulation (`320–1920px`) passed cleanly, but real iOS Safari and Android Chrome devices were not tested inside this environment.
+- **Public URL vs privacy:** `noindex, nofollow` prevents indexing, **not** direct access. Add Cloudflare Access or move to private staging if strict confidentiality is required.
+- **Asset rights & brand inputs:** Raster logo (`200px`), `public/reference/`, `public/gallery/`, `public/reels/`, and `sidi-gaber-map-cup.webp` require publication permission or official replacements before public launch.
+- **Menu & branch confirmations:** Prices reflect the 17 Oct 2026 Sidi Gaber snapshot; Stanley availability, opening hours, and phone assignments require management confirmation.
+- **No backend:** Orders, bookings, gift cards, and loyalty stamps are purely client-side simulations.

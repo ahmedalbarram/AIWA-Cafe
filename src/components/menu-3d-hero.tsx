@@ -6,6 +6,7 @@ import { Rotate3D, ArrowDown } from "lucide-react";
 import type { Locale } from "@/data/catalog";
 import { commerceCopy } from "@/data/commerce-copy";
 import { Guard } from "./product-view";
+import { hasWebGL2 } from "@/lib/webgl";
 
 const Menu3DStage = dynamic(() => import("./menu-3d-stage"), { ssr: false });
 
@@ -41,7 +42,7 @@ export function Menu3DHero({
       if (motion.matches) {
         setActive(false);
         setLive(false);
-      } else if (document.createElement("canvas").getContext("webgl2")) {
+      } else if (hasWebGL2()) {
         setActive(true);
       } else {
         setActive(false);

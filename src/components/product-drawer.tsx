@@ -18,6 +18,7 @@ import {
 } from "./home-bag";
 import { FlavorRadarCard } from "./flavor-radar-card";
 import { Guard } from "./product-view";
+import { hasWebGL2 } from "@/lib/webgl";
 
 const Drawer3DPreview = dynamic(() => import("./drawer-3d-preview"), {
   ssr: false,
@@ -88,9 +89,7 @@ function ProductDrawerInner({
         setShow3D(false);
         setLive3D(false);
       } else {
-        const ok = Boolean(
-          document.createElement("canvas").getContext("webgl2"),
-        );
+        const ok = hasWebGL2();
         setCan3D(ok);
         if (ok && mode3D) setShow3D(true);
       }

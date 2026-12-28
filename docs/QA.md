@@ -1,85 +1,61 @@
-# Milestone 7 — Final Private Delivery QA & Acceptance Report
+# QA History & Latest Stage 8 Verification Summary
 
-Date: **2026-12-27**. Measured on local production build (`next start --hostname 127.0.0.1 --port 3001`, Next.js `16.5.3`). Full raw JSON saved in [qa-report.json](qa-report.json).
-
-## 1. Cross-Engine Matrix (`scripts/qa-milestone6.mjs` — 18 Localized Routes)
-
-| Engine | Status | Routes (EN/AR) | Bilingual Search | 173 EGP Cart + Locale Switch | Overflows (`320 / 390 / 1440`) | Errors |
-|---|---|---:|---|---|---:|---:|
-| Chromium (Playwright) | **PASS** | **18/18** (`200`) | PASS | PASS | **0** | **0** |
-| Firefox | **PASS** | **18/18** (`200`) | PASS | PASS | **0** | **0** |
-| WebKit | **BLOCKED** | — | — | — | — | `browserType.launch: spawn UNKNOWN` on this Windows host |
-
-Routes verified in both EN and AR: `/`, `/menu`, `/mood`, `/about`, `/branches`, `/experience`, `/cart`, `/checkout`, `/order-confirmation`.
-
-## 2. Accessibility, Keyboard & Media Audit (Chromium)
-
-- **Landmarks & headings:** **0 issues** across all 18 EN/AR routes (single `<h1>`, `<header>`, `<nav>`, `<main id="main">`, `<footer>`).
-- **Images:** **0 missing `alt` attributes**, **0 broken images** across all 18 routes after scrolling lazy images into view.
-- **Keyboard & Focus:** `Tab` navigates header controls; **`Ctrl+K`** opens Quick Search modal (`.qs-dialog`); **`Escape`** closes Quick Search, Product Drawer, Cart Drawer, Experience Archive Dialog, and Mobile Nav Drawer (`390px`).
-- **Security & `public/` Hygiene Scan:**
-  - Forbidden source extensions (`.blend`, `.exr`, `.zip`, `.rar`, `.fbx`, `.psd`) inside `public/`: **0 found**.
-  - Unsafe DOM/eval/card patterns (`dangerouslySetInnerHTML`, `eval(`, `innerHTML`, `cc-number`, `cvv`) across `src/`: **0 code occurrences** (only honest disclaimer copy in `src/data/commerce-copy.ts` stating no card/CVV fields exist).
-
-## 3. Cold-Load Performance & Transfer Profile (`docs/qa-report.json`)
-
-| Route — Desktop (`1440×900`) | LCP (ms) | CLS | DCL (ms) | Load (ms) | JS (KB) | CSS (KB) | Img (KB) | 3D (KB) | Video (KB) | Font (KB) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/en` | 1048 | 0.1159 | 1016 | 1045 | 614 | 34 | 870 | 0* | **0** | 98 |
-| `/en/menu` | 1468 | **0.0001** | 657 | 695 | 612 | 34 | 792 | 2035 | **0** | 98 |
-| `/en/mood` | 1596 | **0.0012** | 609 | 1546 | 321 | 34 | 182 | 0* | **0** | 98 |
-| `/en/about` | 688 | **0.0017** | 558 | 895 | 613 | 34 | 1300 | 1712 | **0** | 98 |
-| `/en/branches` | 9816† | **0.0079** | 9683 | 9839 | 613 | 34 | 420 | 1638 | **0** | 98 |
-| `/en/experience` | 11432† | **0.0007** | 10945 | 11800 | 613 | 34 | 770 | 1794 | **0** | 98 |
-
-| Route — Mobile (`390×844`) | LCP (ms) | CLS | DCL (ms) | Load (ms) | JS (KB) | CSS (KB) | Img (KB) | 3D (KB) | Video (KB) | Font (KB) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `/en` | 10540† | 0.1455 | 8800 | 12520 | 614 | 34 | 1353 | 1731 | **0** | 98 |
-| `/en/menu` | 6984† | **0.0002** | 1322 | 3413 | 612 | 34 | 749 | 2035 | **0** | 98 |
-| `/en/mood` | 3068 | **0.0082** | 1237 | 3885 | 321 | 34 | 182 | 0* | **0** | 98 |
-| `/en/about` | 676 | **0.0060** | 634 | 909 | 613 | 34 | 920 | 1712 | **0** | 98 |
-| `/en/branches` | 7732† | **0.0035** | 5279 | 7877 | 613 | 34 | 420 | 1638 | **0** | 98 |
-| `/en/experience` | 5488† | 0.1104 | 5507 | 5633 | 613 | 34 | 770 | 1794 | **0** | 98 |
-
-- *`0*` indicates lazy 3D chunk had not yet fired within the `800ms` post-`networkidle` capture window.*
-- *`†` reflects sequential single-machine headless software-WebGL (SwiftShader) CPU contention on this Windows run; `studio.hdr` (~1.61 MB) is shared and browser-cached across routes.*
-- **Video transfer (`preload="none"`): strictly `0 KB` on every measured cold load.**
-- **Throttled mobile sample (`1.6 Mbps / 150ms RTT / 4× CPU`):**
-  - `/en`: `lcpMs: 4784`, `canvasCount: 0` (non-blocking HTML first paint)
-  - `/en/menu`: `lcpMs: 1476`, `canvasCount: 0` (non-blocking HTML first paint)
-
-## 4. Automated Test & Build Results
-
-- `pnpm typecheck` (`tsc --noEmit`): **PASS**
-- `pnpm lint` (`eslint .`): **PASS** (0 errors / 0 warnings)
-- `pnpm test` (`vitest run`): **PASS** — **3 files, 11/11 tests** (`catalog.test.ts` 3, `bag.test.ts` 5, `mood.test.ts` 3 covering all **60** Mood × Drink × Treat pairings)
-- `pnpm build` (`next build`): **PASS** — **21/21 static SSG routes**
-- `verify-luxury-features.mjs` (post-polish run): **PASS** (Rewards flip + 2 reels played, `Ctrl+K` + Arabic `لوتس` + quick add, 3D Coffee Ticket `DEMO-AIWA-2097` + `224` QR rects + PNG export + zero PII, progress bar `scaleX=0.766`, 0 overflows across `320/390/768/1024/1440`)
-- Regression suites (verified on current codebase prior to final docs/test edits): `milestone5.mjs` **PASS**, `scroll-cinema.mjs` **PASS**, `smoke.mjs` **PASS**, `commerce.mjs` **PASS** (`173 / 327 / 352 EGP`, `64` unique images). *(One earlier run of `commerce.mjs` hit a transient `scene 2` vs `3` ScrollTrigger timing flake at `0.63`; re-run passed cleanly.)*
-
-## 5. Master Prompt Section 12 — Acceptance Checklist
-
-- [x] Tooling, dependencies, lockfile (`pnpm-lock.yaml`), Blender pipeline, and reproducible setup docs verified.
-- [x] All routes load directly in English and Arabic (`18/18` localized routes + `/`, `/_not-found`); localized navigation; cart retained across language switches.
-- [x] All 64 canonical records & 11 categories verified; variant prices and bundle-only modifiers (`+25 EGP`) match snapshot.
-- [x] Main homepage sections in order + CTA visible; 3D loading never blocks HTML navigation (`canvasCount: 0` on throttled initial paint).
-- [x] Five-chapter real-time 3D hero verified with forward/back scroll and fallback poster.
-- [x] Hero poster/fallback, reduced motion, mobile adaptation, graceful loading & context-loss handling.
-- [x] Bilingual search (menu + global `Ctrl+K`), Arabic normalization, filters, price sorting, empty states, drawer option/qty validation.
-- [x] Cart quick-add/customize/edit/remove, qty limits (`1–99`), subtotal, empty state, persistence (`aiwa-bag`), corrupted storage sanitization.
-- [x] Multi-step checkout validation, branch selection, simulated pickup/payment, in-memory receipt + **3D Coffee Ticket** (local SVG QR + PNG download). **Zero PII persisted or transmitted.**
-- [x] Historic Artiva Mosaic Workshop (`Past Event`), zero fabricated upcoming events, simulated booking preview only.
-- [x] Branch directions match verified references; unconfirmed hours/phones flagged; concept/reference graphics honestly labeled.
-- [x] Accessible Radix dialogs, keyboard/Tab/`Ctrl+K`/`Escape`, single `<h1>` & landmarks (`0` issues), AR/EN RTL, `44px+` tap targets, reduced motion.
-- [x] Build, typecheck, lint, unit tests (`11/11`), Chromium + Firefox E2E (`18/18`), and reference cart `173 EGP` verified.
-- [x] `320–1440px` layouts verified with `0` horizontal overflows; real cold-load & throttled transfer sizes reported honestly. *(Caveat: WebKit blocked on Windows host — test on macOS/iOS before launch; software-WebGL LCP variances noted above.)*
-- [x] Documentation, attribution, rights records, `public/` hygiene, and security scan complete. Zero secrets, zero live integrations, zero dead UI.
-- [x] Private demo clearly distinguished from official website (`noindex, nofollow`). **Not deployed or published.**
+> **Latest authoritative Stage 8 QA report:** See [FINAL-QA-REPORT.md](FINAL-QA-REPORT.md), [CLIENT-DEMO-CHECKLIST.md](CLIENT-DEMO-CHECKLIST.md), machine-readable [FINAL-QA-RESULTS.json](FINAL-QA-RESULTS.json), and `19` verified screenshots in [final-qa-screenshots/](final-qa-screenshots/).
 
 ---
 
-## Historical Notes — Milestone 6 (2026-12-26)
+## Stage 8 — Final QA & Optimization (2026-12-28)
 
-Bugs fixed during Milestone 6 and retained in current codebase:
-1. Arabic BiDi status label inside `dir="ltr"` 3D hero control bars fixed (`dir={ar ? "rtl" : "ltr"}`).
-2. Menu cold-load CLS reduced from `0.89` → **`0.0001`** via `100svh` `<Suspense>` fallback and hero height reservation.
+Verified against local Cloudflare-mirror production export (`node scripts/serve-out.mjs --port 3001`, serving `out/`, **25 static paths**, `294` files, `39.11 MB`).
+
+### 1. Automated Builds & Regression Suites
+
+| Check | Result |
+|---|---|
+| `pnpm install --frozen-lockfile` | **PASS** (`Already up to date`, `pnpm v11.25.0`) |
+| `pnpm typecheck` (`tsc --noEmit`) | **PASS** (`0` errors) |
+| `pnpm lint` (`eslint .`) | **PASS** (`0` errors, `0` warnings) |
+| `pnpm test` (`vitest run`) | **PASS** — **7 files, 26/26 tests** (incl. `tests/stage8-regressions.test.ts`) |
+| `pnpm build` (`next build`) | **PASS** — **25/25 static export paths** (`22` localized routes + `/` + `/_not-found` + `404`) |
+| `pnpm audit --prod --audit-level=moderate` | **PASS** (`0` known vulnerabilities) |
+| `scripts/smoke.mjs` | **PASS** (`SMOKE=0`, 16 routes, bilingual search, 5 widths) |
+| `scripts/scroll-cinema.mjs` | **PASS** (`SCROLL_CINEMA=0`, immediate hero visibility `opacity >= 0.95`, `0` stuck items, reduced motion) |
+| `scripts/milestone5.mjs` | **PASS** (`M5=0`, About/Branches/Experience, branch handoff, `DEMO-EXP-1694`, `piiLeak: false`) |
+| `scripts/commerce.mjs` | **PASS** (`COMMERCE_E2E_OK`, `173 / 327 / 352 EGP`, `64` unique images, `DEMO-AIWA-8288`, `piiLeak: false`) |
+| `scripts/stage8-qa.mjs` (+ post-fix re-checks) | **PASS** (see breakdown below) |
+
+### 2. Cross-Browser Matrix (`scripts/stage8-qa.mjs`)
+
+| Engine | Version | `/en` | `/ar/builder` | Console / Page Errors | Status |
+|---|---|---|---|---:|---|
+| Chromium (Playwright) | `161.0.8219.4` | OK | OK | `0` | **PASS** |
+| Google Chrome | `159.0.8154.113` | OK | OK | `0` | **PASS** |
+| Microsoft Edge | `159.0.4402.78` | OK | OK | `0` | **PASS** |
+| Firefox | `162.0.1` | OK | OK | `0` | **PASS** |
+| WebKit | `2413` | — | — | Exit `0xC0E90002` (`3236495362`) | **BLOCKED** (Windows Playwright launch crash) |
+
+### 3. Responsive, Accessibility & Key Stage 8 Audits
+
+- **Visibility:** `enHome.copyOpacity = 1`, `arHome.copyOpacity = 1`, `enMenu.heroOpacity = 1`, `enHomeStuckItems = 0` *(vs live pre-Stage-8 baseline: `heroOpacityBeforeStage8 = 0` on `/en`, `/ar`, `/en/menu`, `/en/experience`)*.
+- **3D Cup Studio stress (`/en/builder` & `/ar/builder`):** 10 rapid hot↔iced toggles + Surprise Me + Reset → **`errors: []`**, bundle unlocked on reset (`EGP 129` / `١٢٩ ج.م.`).
+- **Checkout transition:** `zeroFlashes: []`, confirmation total `EGP 173`, bag cleared once on mount, `hasPii: false`.
+- **Mood Wheel FAB overlap:** `homeFooterHidden: true`, `menuFabLifted: true`, `cartFabHidden: true`, `checkoutFabHidden: true`, `confirmFabHidden: true`.
+- **Responsive matrix (10 widths × 10 routes = 100 checks):** `320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920` → **`0/100` overflows** *(initial `/ar/mood@320` 36px overflow fixed in `src/app/mood.css` and re-verified `320 <= 320`)*.
+- **WCAG 2.2 AA (`@axe-core/playwright` 4.14.1 across 10 EN/AR routes):** **`0` violations** *(initial 2 `color-contrast` violations on inactive bundle buttons on `/en` & `/ar` fixed in `src/app/showcase.css` and re-verified `0/0`)*.
+- **Performance highlights (`FINAL-QA-RESULTS.json`):**
+  - `studio.hdr`: **`0 KB`** runtime transfer on all routes *(eliminated `1.57 MB` external HDR download vs `studioHdrRequested: true` on live baseline)*.
+  - `video`: **`0 KB`** on cold paint across all routes (`preload="none"`).
+  - Cold LCP (desktop headless): `/en` `436 ms`, `/en/menu` `752 ms`, `/en/mood` `508 ms`, `/ar/builder` `436 ms`, `/en/about` `376 ms`, `/en/branches` `280 ms`, `/en/experience` `368 ms`.
+  - Warm LCP: `/en` `400 ms`, `/en/menu` `324 ms`, `/en/mood` `244 ms`, `/ar/builder` `416 ms`, `/en/about` `308 ms`, `/en/branches` `144 ms`, `/en/experience` `504 ms`.
+  - Throttled mobile (`4× CPU / 1.6 Mbps`): `/en` LCP `5340 ms` / CLS `0.0707` / `canvasCount: 0`; `/en/menu` LCP `1340 ms` / CLS `0.0106` / `canvasCount: 0`.
+  - JS Heap across 7 consecutive route hops: flat **`43 MB`**.
+
+---
+
+## Historical Snapshot — Milestone 7 (2026-12-27, Pre-Stage-8)
+
+Previous 18-route Milestone 7 results are preserved in [qa-report.json](qa-report.json) for historical comparison (`21` static paths, `11/11` unit tests, `studio.hdr` `1.61 MB` shared download, Chromium + Firefox `18/18` PASS, WebKit blocked on Windows).
+
+Key historical fixes retained in Stage 8:
+1. Arabic BiDi status label inside `dir="ltr"` 3D hero bars (`dir={ar ? "rtl" : "ltr"}`).
+2. Menu cold-load CLS reduction (`0.89` → `0.0001` via `100svh` `<Suspense>` fallback).

@@ -295,11 +295,11 @@
     transform 0.35s ease;
 }
 .sets-film[data-scroll="true"] .pairList button[data-state="upcoming"] {
-  opacity: 0.35;
-  transform: translateY(8px);
+  opacity: 0.78;
+  transform: translateY(6px);
 }
 .sets-film[data-scroll="true"] .pairList button[data-state="past"] {
-  opacity: 0.72;
+  opacity: 0.88;
   transform: translateY(0);
 }
 .sets-film[data-scroll="true"] .pairList button[data-state="active"] {

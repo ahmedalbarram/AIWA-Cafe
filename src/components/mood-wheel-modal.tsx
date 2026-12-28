@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, RotateCw, ShoppingBag, Sparkles, X } from "lucide-react";
 import { toast } from "sonner";
@@ -10,6 +11,7 @@ import {
   MOOD_WHEEL_SLICES,
   computeLandingRotation,
   moodWheelCopy,
+  shouldShowMoodWheelFab,
   type MoodWheelSlice,
 } from "@/data/mood-wheel";
 
@@ -83,11 +85,32 @@ function MiniWheelIcon() {
 }
 
 export function MoodWheelModal({ locale }: { locale: Locale }) {
+  const pathname = usePathname() || "";
   const copy = moodWheelCopy[locale];
   const isAr = locale === "ar";
   const addToBag = useBag((s) => s.add);
+  const bagCount = useBag((s) => s.lines.reduce((sum, l) => sum + l.qty, 0));
+
+  const showForRoute = shouldShowMoodWheelFab(pathname);
+  const isMenuRoute = pathname.endsWith("/menu") || pathname.endsWith("/menu/");
+  const [footerInView, setFooterInView] = useState(false);
 
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!showForRoute) return;
+    const footer = document.querySelector("footer.site-footer");
+    if (!footer) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => setFooterInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.05 },
+    );
+    obs.observe(footer);
+    return () => {
+      obs.disconnect();
+      setFooterInView(false);
+    };
+  }, [pathname, showForRoute]);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [winner, setWinner] = useState<MoodWheelSlice | null>(null);
@@ -282,13 +305,25 @@ export function MoodWheelModal({ locale }: { locale: Locale }) {
     [clearTimers],
   );
 
+  if (!showForRoute) return null;
+
+  const fabClasses = [
+    "mw-fab",
+    isMenuRoute && bagCount > 0 ? "mw-fab--lifted" : "",
+    footerInView && !open ? "mw-fab--hidden" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="mw-fab"
+          className={fabClasses}
           aria-label={copy.fabAria}
+          aria-hidden={footerInView && !open ? true : undefined}
+          tabIndex={footerInView && !open ? -1 : undefined}
         >
           <span className="mw-fab__icon" aria-hidden="true">
             <MiniWheelIcon />

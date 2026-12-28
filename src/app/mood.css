@@ -662,6 +662,11 @@
   background: transparent;
   color: var(--cream);
   border-color: rgba(255, 245, 228, 0.35);
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+  padding-block: 10px;
 }
 
 .mood-link-cream {

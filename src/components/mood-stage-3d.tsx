@@ -2,11 +2,11 @@
 
 import { Canvas, useThree } from "@react-three/fiber";
 import {
-  Environment,
   OrbitControls,
   useGLTF,
   useTexture,
 } from "@react-three/drei";
+import { StudioEnvironment } from "./studio-env";
 import { Group, Mesh, NeutralToneMapping, SRGBColorSpace } from "three";
 import gsap from "gsap";
 import { Suspense, useEffect, useMemo, useRef } from "react";
@@ -257,6 +257,7 @@ export default function MoodStage3D(props: MoodStage3DProps) {
       dpr={[1, 1.5]}
       camera={{ position: [0, 0, 7.25], fov: 29 }}
       gl={{ alpha: true, antialias: true, toneMapping: NeutralToneMapping }}
+      fallback={<span />}
       onCreated={({ gl }) =>
         gl.domElement.addEventListener("webglcontextlost", props.fail, {
           once: true,
@@ -264,7 +265,7 @@ export default function MoodStage3D(props: MoodStage3DProps) {
       }
     >
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.68} />
+        <StudioEnvironment intensity={0.74} />
         <directionalLight position={[-3, 5, 4]} intensity={2.6} />
         <directionalLight position={[3, 2, -3]} intensity={3.2} color="#ffe6ac" />
         <MoodModels

@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
   ArrowUpRight,
@@ -26,6 +26,8 @@ import {
   type SleeveThemeId,
 } from "@/data/builder-copy";
 import { useBag } from "./home-bag";
+import { Canvas3DGuard } from "./canvas-3d-guard";
+import { hasWebGL2 } from "@/lib/webgl";
 
 const BuilderStage3D = dynamic(() => import("./builder-stage-3d"), {
   ssr: false,
@@ -43,11 +45,31 @@ export function BuilderPage({ locale }: { locale: Locale }) {
   const [sleeve, setSleeve] = useState<SleeveThemeId>("kraft");
   const [extraShot, setExtraShot] = useState(false);
   const [extraFlavor, setExtraFlavor] = useState<ExtraFlavorChoice>("");
+  const [can3d, setCan3d] = useState(false);
   const [ready3d, setReady3d] = useState(false);
   const [failed3d, setFailed3d] = useState(false);
+  const [retrySeed, setRetrySeed] = useState(0);
 
   const onReady = useCallback(() => setReady3d(true), []);
-  const onFail = useCallback(() => setFailed3d(true), []);
+  const onFail = useCallback(() => {
+    setFailed3d(true);
+    setReady3d(false);
+  }, []);
+
+  useEffect(() => {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const check = () => {
+      if (motion.matches) {
+        setCan3d(false);
+        setReady3d(false);
+      } else {
+        setCan3d(hasWebGL2());
+      }
+    };
+    check();
+    motion.addEventListener("change", check);
+    return () => motion.removeEventListener("change", check);
+  }, []);
 
   const basesForStyle = useMemo(
     () => BUILDER_BASES.filter((b) => b.style === style),
@@ -191,7 +213,7 @@ export function BuilderPage({ locale }: { locale: Locale }) {
               </div>
 
               <div className="bld-canvas-wrap">
-                {(!ready3d || failed3d) && (
+                {(!ready3d || failed3d || !can3d) && (
                   <img
                     className="bld-poster"
                     src={posterSrc}
@@ -200,21 +222,42 @@ export function BuilderPage({ locale }: { locale: Locale }) {
                     height={320}
                   />
                 )}
-                {!failed3d && (
+                {can3d && !failed3d && (
                   <div className={`bld-canvas${ready3d ? " is-ready" : ""}`}>
-                    <BuilderStage3D
-                      style={style}
-                      brewColor={activeBase.brewColor}
-                      milkColor={activeBase.milkColor}
-                      splashColor={activeBase.splashColor}
-                      sleeve={sleeve}
-                      cookieIndex={cookieDef.cookieIndex}
-                      extraShot={resolved.isOfficialBundle && extraShot}
-                      extraFlavor={resolved.isOfficialBundle ? extraFlavor : ""}
-                      ready={onReady}
+                    <Canvas3DGuard
+                      resetKey={`${retrySeed}-${style}`}
                       fail={onFail}
-                    />
+                    >
+                      <BuilderStage3D
+                        key={`stage-${retrySeed}`}
+                        style={style}
+                        brewColor={activeBase.brewColor}
+                        milkColor={activeBase.milkColor}
+                        splashColor={activeBase.splashColor}
+                        sleeve={sleeve}
+                        cookieIndex={cookieDef.cookieIndex}
+                        extraShot={resolved.isOfficialBundle && extraShot}
+                        extraFlavor={resolved.isOfficialBundle ? extraFlavor : ""}
+                        ready={onReady}
+                        fail={onFail}
+                      />
+                    </Canvas3DGuard>
                   </div>
+                )}
+                {failed3d && can3d && (
+                  <button
+                    type="button"
+                    className="pill bld-util-outline"
+                    style={{ position: "relative", zIndex: 4, marginTop: 8 }}
+                    onClick={() => {
+                      setFailed3d(false);
+                      setReady3d(false);
+                      setRetrySeed((s) => s + 1);
+                    }}
+                  >
+                    <RotateCcw size={14} aria-hidden />
+                    <span>{ar ? "إعادة تشغيل 3D" : "Retry 3D preview"}</span>
+                  </button>
                 )}
               </div>
 

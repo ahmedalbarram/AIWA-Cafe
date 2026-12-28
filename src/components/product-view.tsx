@@ -1,31 +1,12 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import {
-  Component,
-  useState,
-  useEffect,
-  useCallback,
-  useRef,
-  type ReactNode,
-} from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { Canvas3DGuard } from "./canvas-3d-guard";
+import { hasWebGL2 } from "@/lib/webgl";
 const Studio = dynamic(() => import("./studio"), { ssr: false });
-export class Guard extends Component<{
-  children: ReactNode;
-  fail: () => void;
-}> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch() {
-    this.props.fail();
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
+export { Canvas3DGuard as Guard };
 export function ProductView({ ar }: { ar: boolean }) {
   const [active, setActive] = useState(false),
     [live, setLive] = useState(false),
@@ -42,8 +23,7 @@ export function ProductView({ ar }: { ar: boolean }) {
       if (motion.matches) {
         setActive(false);
         setLive(false);
-      } else if (document.createElement("canvas").getContext("webgl2"))
-        setActive(true);
+      } else if (hasWebGL2()) setActive(true);
       else fail();
     };
     check();
@@ -144,9 +124,9 @@ export function ProductView({ ar }: { ar: boolean }) {
               fetchPriority="high"
             />
             {active && (
-              <Guard fail={fail}>
+              <Canvas3DGuard fail={fail}>
                 <Studio angle={angle} ready={ready} fail={fail} />
-              </Guard>
+              </Canvas3DGuard>
             )}
           </div>
         </div>

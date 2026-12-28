@@ -24,6 +24,7 @@ import { siteCopy } from "@/data/site-copy";
 import {
   generateDemoReference,
   useDemoOrder,
+  type DemoReceipt,
   type PaymentMethod,
   type PickupSlot,
 } from "@/stores/demo-order";
@@ -51,12 +52,13 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
     () => true,
     () => false,
   );
-  const { lines, clear } = useBag();
+  const { lines } = useBag();
   const preferredBranch = useDemoOrder((s) => s.preferredBranch);
   const setLastOrder = useDemoOrder((s) => s.setLastOrder);
 
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [submittedOrder, setSubmittedOrder] = useState<DemoReceipt | null>(null);
 
   useEffect(() => {
     void useBag.persist.rehydrate();
@@ -154,7 +156,7 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
-    setLastOrder({
+    const receipt: DemoReceipt = {
       reference: generateDemoReference(),
       createdAt: new Date().toISOString(),
       branchId: data.branchId,
@@ -165,9 +167,12 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
       notes: data.notes ?? "",
       lines: receiptLines,
       subtotalPiastres: receiptLines.reduce((sum, l) => sum + l.lineTotal, 0),
-    });
+    };
 
-    clear();
+    // Snapshot summary locally so the checkout sidebar NEVER flashes EGP 0
+    // during navigation. The bag clears only after Confirmation mounts.
+    setSubmittedOrder(receipt);
+    setLastOrder(receipt);
     router.push(`/${locale}/order-confirmation`);
   }
 
@@ -193,6 +198,9 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
       </div>
     );
   }
+
+  const summaryLines = submittedOrder ? submittedOrder.lines : lines;
+  const summarySubtotal = submittedOrder ? submittedOrder.subtotalPiastres : subtotal;
 
   const selectedBranch =
     branches.find((b) => b.id === values.branchId) ?? branches[0];
@@ -524,7 +532,7 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
         <aside className="cm-summary-card" aria-label={copy.summaryTitle}>
           <h2>{copy.summaryTitle}</h2>
           <ul className="cm-mini-lines">
-            {lines.map((line) => {
+            {summaryLines.map((line) => {
               const found = lookup(line);
               if (!found) return null;
               return (
@@ -553,13 +561,13 @@ export function CheckoutPage({ locale }: { locale: Locale }) {
             <div>
               <dt>{copy.subtotal}</dt>
               <dd>
-                <bdi>{money(subtotal, locale)}</bdi>
+                <bdi>{money(summarySubtotal, locale)}</bdi>
               </dd>
             </div>
             <div className="cm-summary-total">
               <dt>{copy.simulatedTotal}</dt>
               <dd>
-                <bdi>{money(subtotal, locale)}</bdi>
+                <bdi>{money(summarySubtotal, locale)}</bdi>
               </dd>
             </div>
           </dl>

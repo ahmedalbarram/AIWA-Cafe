@@ -27,7 +27,9 @@ interface DemoOrderState {
   preferredBranch: BranchId;
   setPreferredBranch: (branchId: BranchId) => void;
   lastOrder: DemoReceipt | null;
+  clearedRef: string | null;
   setLastOrder: (order: DemoReceipt) => void;
+  markBagCleared: (reference: string) => void;
   clearLastOrder: () => void;
 }
 
@@ -37,8 +39,10 @@ export const useDemoOrder = create<DemoOrderState>((set) => ({
   preferredBranch: "stanley",
   setPreferredBranch: (preferredBranch) => set({ preferredBranch }),
   lastOrder: null,
-  setLastOrder: (order) => set({ lastOrder: order }),
-  clearLastOrder: () => set({ lastOrder: null }),
+  clearedRef: null,
+  setLastOrder: (order) => set({ lastOrder: order, clearedRef: null }),
+  markBagCleared: (reference) => set({ clearedRef: reference }),
+  clearLastOrder: () => set({ lastOrder: null, clearedRef: null }),
 }));
 
 export function generateDemoReference(prefix = "DEMO-AIWA"): string {

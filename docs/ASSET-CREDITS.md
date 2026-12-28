@@ -10,7 +10,7 @@ Sketchfab API metadata saved as docs/<model-id>.json. All four listings explicit
 - [Cookie with Chocolate Chips by texturecan](https://sketchfab.com/3d-models/cookie-with-chocolate-chips-e1d57f68aa7941889cc4afdb3f24a5d8) — normalized, recompressed and retextured for this study.
 - [Chocolate chip cookie by vnouk](https://sketchfab.com/3d-models/chocolate-chip-cookie-3ae99c97ea2a42f68c735c13d5a3b34c) — archived, unused.
 - [Ice Cube by dabori](https://sketchfab.com/3d-models/ice-cube-9843aff0343c45ad9aa2ba671b8feda6) — archived, unused.
-- [Studio Small 09 by Sergej Majboroda](https://polyhaven.com/a/studio_small_09) under [CC0](https://polyhaven.com/license), reduced from the supplied 4K EXR to a 1024×512 Radiance map.
+- [Studio Small 09 by Sergej Majboroda](https://polyhaven.com/a/studio_small_09) under [CC0](https://polyhaven.com/license), reduced from the supplied 4K EXR to a 1024×512 Radiance map (`public/product/studio.hdr`). Used for offline Blender Cycles renders and archived as a reference; runtime WebGL stages switched in Stage 8 to procedural `<StudioEnvironment>` softboxes (`0 KB` runtime transfer).
 - Original concept cup with a curved decal using the supplied raster with circular alpha mask. The header uses the unchanged reference. No official packaging claimed.
 - Fontsource variable Bricolage Grotesque, Plus Jakarta Sans and Alexandria are locally bundled under OFL. See installed package licenses.
 

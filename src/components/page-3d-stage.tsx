@@ -1,7 +1,8 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { Environment, useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
+import { StudioEnvironment } from "./studio-env";
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from "react";
 import {
   DirectionalLight,
@@ -361,7 +362,7 @@ export default function Page3DStage(props: StageProps) {
       fallback={<span />}
     >
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.74} />
+        <StudioEnvironment intensity={0.76} />
         <directionalLight position={[-4, 5, 4]} intensity={2.45} color="#fff6e6" />
         <directionalLight
           name="rim"

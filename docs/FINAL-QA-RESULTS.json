@@ -1,0 +1,624 @@
+{
+  "generatedAt": "2026-12-28T00:09:46.083Z",
+  "target": "http://127.0.0.1:3001",
+  "liveBaselineUrl": "https://aiwa-cafe.pages.dev",
+  "visibilityAudit": {
+    "enHome": {
+      "copyOpacity": 1,
+      "ctaVisible": true,
+      "canvasCount": 1
+    },
+    "enHomeStuckItems": 0,
+    "arHome": {
+      "copyOpacity": 1,
+      "dir": "rtl"
+    },
+    "enMenu": {
+      "heroOpacity": 1
+    }
+  },
+  "builderStress": {
+    "en": {
+      "h1": "Build Your Own Cup.",
+      "resetTotal": "EGP 129",
+      "bundleUnlockedOnReset": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    },
+    "ar": {
+      "h1": "صمّم كوبك بنفسك.",
+      "resetTotal": "‏١٢٩ ج.م.‏",
+      "bundleUnlockedOnReset": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    }
+  },
+  "checkoutTransition": {
+    "zeroFlashes": [],
+    "confirmTotal": "EGP 173",
+    "bagAfterClear": "{\"state\":{\"lines\":[]},\"version\":2}",
+    "hasRef": true,
+    "hasPii": false
+  },
+  "fabOverlapAudit": {
+    "homeFooterHidden": true,
+    "menuFabLifted": true,
+    "cartFabHidden": true,
+    "checkoutFabHidden": true,
+    "confirmFabHidden": true
+  },
+  "responsiveMatrix": {
+    "widths": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "routesChecked": 10,
+    "overflows": [],
+    "initialOverflowFixed": "/ar/mood@320 (356px -> 320px via wrapping .mood-link-outline in src/app/mood.css)",
+    "checked": 100
+  },
+  "crossBrowser": {
+    "chromium": {
+      "status": "PASS",
+      "version": "161.0.8219.4",
+      "enOk": true,
+      "arBuilderOk": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    },
+    "chrome": {
+      "status": "PASS",
+      "version": "159.0.8154.113",
+      "enOk": true,
+      "arBuilderOk": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    },
+    "msedge": {
+      "status": "PASS",
+      "version": "159.0.4402.78",
+      "enOk": true,
+      "arBuilderOk": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    },
+    "firefox": {
+      "status": "PASS",
+      "version": "162.0.1",
+      "enOk": true,
+      "arBuilderOk": true,
+      "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+    },
+    "webkit": {
+      "status": "BLOCKED",
+      "error": "browserType.launch: Target page, context or browser has been closed"
+    }
+  },
+  "accessibility": {
+    "standard": "WCAG 2.2 AA (axe-core/playwright 4.14.1)",
+    "routes": [
+      {
+        "route": "/en",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/ar",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/en/menu",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/ar/menu",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/en/mood",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/ar/builder",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/ar/gifts",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/en/branches",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/en/experience",
+        "violations": 0,
+        "ids": []
+      },
+      {
+        "route": "/en/cart",
+        "violations": 0,
+        "ids": []
+      }
+    ],
+    "totalViolations": 0,
+    "criticalOrSerious": [],
+    "initialViolationsFixed": [
+      "/en: color-contrast on inactive bundle buttons (opacity raised 0.35 -> 0.78 / past 0.88 in src/app/showcase.css)",
+      "/ar: color-contrast on inactive bundle buttons (opacity raised 0.35 -> 0.78 / past 0.88 in src/app/showcase.css)"
+    ]
+  },
+  "regressionSuites": {
+    "pnpmInstallFrozenLockfile": "PASS (Already up to date, pnpm v11.25.0)",
+    "typecheck": "PASS (tsc --noEmit, 0 errors)",
+    "eslint": "PASS (eslint ., 0 errors, 0 warnings)",
+    "vitest": "PASS (7 files, 26/26 tests)",
+    "nextBuild": "PASS (25 static paths exported to out/, 294 files, 39.11 MB)",
+    "pnpmAuditProd": "PASS (0 vulnerabilities, --audit-level=moderate)",
+    "smoke": "PASS (SMOKE=0, 16 routes, bilingual search, 5 widths)",
+    "scrollCinema": "PASS (SCROLL_CINEMA=0, immediate hero visibility, 0 stuck items, reduced motion)",
+    "milestone5": "PASS (M5=0, About/Branches/Experience, branch handoff, DEMO-EXP-1694, piiLeak: false)",
+    "commerce": "PASS (COMMERCE_E2E_OK, 173/327/352 EGP, 64 unique images, DEMO-AIWA-8288, piiLeak: false)"
+  },
+  "performance": {
+    "cold": [
+      {
+        "url": "http://127.0.0.1:3001/en",
+        "fcpMs": 436,
+        "lcpMs": 436,
+        "cls": 0.1916,
+        "tbtMs": 6271,
+        "dclMs": 459,
+        "loadMs": 540,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2226,
+          "css": 222,
+          "img": 1353,
+          "glb": 256,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 443
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/menu",
+        "fcpMs": 188,
+        "lcpMs": 752,
+        "cls": 0.0288,
+        "tbtMs": 6310,
+        "dclMs": 179,
+        "loadMs": 267,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2223,
+          "css": 222,
+          "img": 1054,
+          "glb": 568,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 390
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/mood",
+        "fcpMs": 508,
+        "lcpMs": 508,
+        "cls": 0.0016,
+        "tbtMs": 41,
+        "dclMs": 470,
+        "loadMs": 523,
+        "canvasCount": 0,
+        "transferKB": {
+          "js": 1154,
+          "css": 222,
+          "img": 182,
+          "glb": 0,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 403
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/ar/builder",
+        "fcpMs": 436,
+        "lcpMs": 436,
+        "cls": 0.1311,
+        "tbtMs": 7148,
+        "dclMs": 410,
+        "loadMs": 553,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2236,
+          "css": 222,
+          "img": 627,
+          "glb": 187,
+          "hdr": 0,
+          "video": 0,
+          "font": 87,
+          "other": 424
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/about",
+        "fcpMs": 376,
+        "lcpMs": 376,
+        "cls": 0.0301,
+        "tbtMs": 6021,
+        "dclMs": 309,
+        "loadMs": 444,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 1300,
+          "glb": 221,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 432
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/branches",
+        "fcpMs": 280,
+        "lcpMs": 280,
+        "cls": 0.0368,
+        "tbtMs": 5783,
+        "dclMs": 238,
+        "loadMs": 362,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 420,
+          "glb": 142,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 409
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/experience",
+        "fcpMs": 368,
+        "lcpMs": 368,
+        "cls": 0.029,
+        "tbtMs": 6058,
+        "dclMs": 331,
+        "loadMs": 459,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 963,
+          "glb": 329,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 418
+        },
+        "studioHdrBytes": 0
+      }
+    ],
+    "warm": [
+      {
+        "url": "http://127.0.0.1:3001/en",
+        "fcpMs": 400,
+        "lcpMs": 400,
+        "cls": 0.0783,
+        "tbtMs": 6132,
+        "dclMs": 373,
+        "loadMs": 440,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2226,
+          "css": 222,
+          "img": 1353,
+          "glb": 256,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 443
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/menu",
+        "fcpMs": 132,
+        "lcpMs": 324,
+        "cls": 0.0272,
+        "tbtMs": 6154,
+        "dclMs": 85,
+        "loadMs": 88,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2223,
+          "css": 222,
+          "img": 1054,
+          "glb": 568,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 390
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/mood",
+        "fcpMs": 244,
+        "lcpMs": 244,
+        "cls": 0,
+        "tbtMs": 0,
+        "dclMs": 164,
+        "loadMs": 165,
+        "canvasCount": 0,
+        "transferKB": {
+          "js": 1154,
+          "css": 222,
+          "img": 182,
+          "glb": 0,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 403
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/ar/builder",
+        "fcpMs": 416,
+        "lcpMs": 416,
+        "cls": 0,
+        "tbtMs": 6821,
+        "dclMs": 304,
+        "loadMs": 304,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2236,
+          "css": 222,
+          "img": 627,
+          "glb": 187,
+          "hdr": 0,
+          "video": 0,
+          "font": 87,
+          "other": 424
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/about",
+        "fcpMs": 308,
+        "lcpMs": 308,
+        "cls": 0.028,
+        "tbtMs": 5867,
+        "dclMs": 226,
+        "loadMs": 236,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 1300,
+          "glb": 221,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 432
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/branches",
+        "fcpMs": 144,
+        "lcpMs": 144,
+        "cls": 0.0287,
+        "tbtMs": 5826,
+        "dclMs": 71,
+        "loadMs": 80,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 420,
+          "glb": 142,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 409
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/experience",
+        "fcpMs": 504,
+        "lcpMs": 504,
+        "cls": 0.0271,
+        "tbtMs": 6329,
+        "dclMs": 509,
+        "loadMs": 576,
+        "canvasCount": 1,
+        "transferKB": {
+          "js": 2227,
+          "css": 222,
+          "img": 963,
+          "glb": 329,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 418
+        },
+        "studioHdrBytes": 0
+      }
+    ],
+    "throttled": [
+      {
+        "url": "http://127.0.0.1:3001/en",
+        "fcpMs": 5340,
+        "lcpMs": 5340,
+        "cls": 0.0707,
+        "tbtMs": 0,
+        "dclMs": 5323,
+        "loadMs": 0,
+        "canvasCount": 0,
+        "transferKB": {
+          "js": 479,
+          "css": 222,
+          "img": 523,
+          "glb": 0,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 83
+        },
+        "studioHdrBytes": 0
+      },
+      {
+        "url": "http://127.0.0.1:3001/en/menu",
+        "fcpMs": 524,
+        "lcpMs": 1340,
+        "cls": 0.0106,
+        "tbtMs": 242,
+        "dclMs": 655,
+        "loadMs": 0,
+        "canvasCount": 0,
+        "transferKB": {
+          "js": 703,
+          "css": 222,
+          "img": 48,
+          "glb": 0,
+          "hdr": 0,
+          "video": 0,
+          "font": 98,
+          "other": 30
+        },
+        "studioHdrBytes": 0
+      }
+    ],
+    "memory": {
+      "samples": [
+        {
+          "route": "/en",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en/menu",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en/builder",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en/mood",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en/branches",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en/experience",
+          "usedHeapMB": 43
+        },
+        {
+          "route": "/en",
+          "usedHeapMB": 43
+        }
+      ]
+    }
+  },
+  "liveSiteAudit": {
+    "routes": [
+      {
+        "route": "/en",
+        "status": 200,
+        "xRobotsTag": "noindex, nofollow",
+        "heroOpacityBeforeStage8": 0
+      },
+      {
+        "route": "/ar",
+        "status": 200,
+        "xRobotsTag": "noindex, nofollow",
+        "heroOpacityBeforeStage8": 0
+      },
+      {
+        "route": "/en/menu",
+        "status": 200,
+        "xRobotsTag": "noindex, nofollow",
+        "heroOpacityBeforeStage8": 0
+      },
+      {
+        "route": "/ar/builder",
+        "status": 200,
+        "xRobotsTag": "noindex, nofollow",
+        "heroOpacityBeforeStage8": 1
+      },
+      {
+        "route": "/en/experience",
+        "status": 200,
+        "xRobotsTag": "noindex, nofollow",
+        "heroOpacityBeforeStage8": 0
+      }
+    ],
+    "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": [],
+    "studioHdrBytes": 0,
+    "studioHdrRequested": true
+  },
+  "screenshots": [
+    "docs/final-qa-screenshots/01-home-en.png",
+    "docs/final-qa-screenshots/03-hero-scene-1.png",
+    "docs/final-qa-screenshots/04-hero-scene-2.png",
+    "docs/final-qa-screenshots/05-hero-scene-3.png",
+    "docs/final-qa-screenshots/06-hero-scene-4.png",
+    "docs/final-qa-screenshots/07-hero-scene-5.png",
+    "docs/final-qa-screenshots/02-home-ar.png",
+    "docs/final-qa-screenshots/08-menu-desktop.png",
+    "docs/final-qa-screenshots/10-product-drawer.png",
+    "docs/final-qa-screenshots/11-mood-studio.png",
+    "docs/final-qa-screenshots/13-gift-cards.png",
+    "docs/final-qa-screenshots/14-about.png",
+    "docs/final-qa-screenshots/15-branches.png",
+    "docs/final-qa-screenshots/16-experience.png",
+    "docs/final-qa-screenshots/17-cart.png",
+    "docs/final-qa-screenshots/18-checkout.png",
+    "docs/final-qa-screenshots/19-order-confirmation.png",
+    "docs/final-qa-screenshots/12-cup-builder.png",
+    "docs/final-qa-screenshots/09-menu-mobile.png"
+  ],
+  "updatedAfterFixesAt": "2026-12-28T00:30:00.000Z",
+  "verdict": "CONDITIONALLY_READY",
+  "errors": []
+}

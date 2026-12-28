@@ -61,6 +61,8 @@
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid rgba(255, 245, 228, 0.14);
 }
 
 .site-header__lang {
@@ -3330,7 +3332,7 @@
 }
 
 /* Responsive overrides strictly BELOW base rules */
-@media (max-width: 1340px) {
+@media (max-width: 1380px) {
   .site-header__icon-link {
     width: 40px;
     padding-inline: 0;
@@ -3341,9 +3343,16 @@
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .site-header__cta {
     display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header__actions {
+    padding-inline-start: 0;
+    border-inline-start: 0;
   }
 }
 

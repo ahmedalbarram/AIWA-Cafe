@@ -1,10 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronDown } from "lucide-react";
 import type { Locale } from "@/data/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -78,58 +77,35 @@ const SECTION_ITEM_SELECTORS = [
   ".site-footer__bottom",
 ].join(",");
 
-const LIGHT_OPENING_ROUTES = [
-  "/branches",
-  "/cart",
-  "/checkout",
-  "/order-confirmation",
-];
+const TILT_CARD_SELECTOR =
+  ".cm-card--3d, .pg-tilt, .reel-card, .look-card, .story-card, .more-card, .branch-card";
 
 function isExcluded(el: HTMLElement): boolean {
   return (
     el.classList.contains("sc-hero-veil") ||
     Boolean(
       el.closest(
-        ".cm-overlay, .cm-drawer, .pg-dialog-content, .tray, .cm-cat-rail, .cm-bag-bar",
+        ".cm-overlay, .cm-drawer, .pg-dialog-content, .tray, .cm-cat-rail, .cm-bag-bar, .mw-dialog",
       ),
     )
   );
 }
 
+function forceReveal(el: HTMLElement) {
+  gsap.killTweensOf(el);
+  el.style.removeProperty("opacity");
+  el.style.removeProperty("transform");
+  el.style.setProperty("--sc-op", "1");
+  el.style.setProperty("--sc-y", "0px");
+  el.style.setProperty("--sc-scale", "1");
+  el.style.setProperty("--sc-rx", "0deg");
+  el.style.setProperty("--sc-ry", "0deg");
+  el.dataset.scRevealed = "1";
+}
+
 export function ScrollCinema({ locale }: { locale: Locale }) {
   const pathname = usePathname();
-  const ar = locale === "ar";
-  const [showArrow, setShowArrow] = useState(false);
-
-  const isLightOpening = LIGHT_OPENING_ROUTES.some((suffix) =>
-    pathname.endsWith(suffix),
-  );
-
-  useEffect(() => {
-    if (!showArrow) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const arrow = document.querySelector<HTMLElement>(".sc-arrow");
-    if (!arrow) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        arrow,
-        { opacity: 0.45, y: 0 },
-        {
-          opacity: 0,
-          y: -12,
-          ease: "power1.out",
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 0,
-            end: 90,
-            scrub: 0.25,
-            invalidateOnRefresh: true,
-          },
-        },
-      );
-    });
-    return () => ctx.revert();
-  }, [showArrow, pathname]);
+  void locale;
 
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -138,96 +114,32 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
     let disposed = false;
     let rafId = 0;
     let obsTimer = 0;
-    let observer: MutationObserver | null = null;
-    let isInitialBind = true;
+    let failsafeTimer = 0;
+    let mutObserver: MutationObserver | null = null;
+    let watchObserver: IntersectionObserver | null = null;
     let heroBound: HTMLElement[] = [];
     const boundItems = new Set<HTMLElement>();
 
-    const onFocusIn = (e: FocusEvent) => {
-      if (
-        window.scrollY < 130 &&
-        (e.target as HTMLElement | null)?.closest?.("#main")
-      ) {
-        const maxScroll =
-          document.documentElement.scrollHeight - window.innerHeight;
-        if (maxScroll >= 180) {
-          window.scrollTo({ top: 165, behavior: "smooth" });
-        }
-      }
-    };
-
     const ctx = gsap.context(() => {});
 
-    const animateElement = (
+    const playReveal = (
       el: HTMLElement,
       side: number,
-      startPct: number,
-      endPct: number,
-      colIdx = 0,
+      delay = 0,
+      duration = 0.48,
     ) => {
-      boundItems.add(el);
-      el.dataset.scBound = "1";
-      el.classList.add("sc-item");
-
-      const isTiltCard = el.matches(".cm-card--3d, .pg-tilt, .reel-card, .look-card, .story-card, .more-card, .branch-card");
-      const inViewOnFilter =
-        !isInitialBind && el.getBoundingClientRect().top < window.innerHeight * 0.96;
-
-      if (inViewOnFilter) {
-        if (isTiltCard) {
-          gsap.fromTo(
-            el,
-            {
-              "--sc-y": "26px",
-              "--sc-scale": 0.94,
-              "--sc-rx": "9deg",
-              "--sc-ry": `${side * 0.6}deg`,
-              "--sc-op": 0,
-            },
-            {
-              "--sc-y": "0px",
-              "--sc-scale": 1,
-              "--sc-rx": "0deg",
-              "--sc-ry": "0deg",
-              "--sc-op": 1,
-              duration: 0.36,
-              delay: Math.min(colIdx, 3) * 0.05,
-              ease: "power2.out",
-            },
-          );
-        } else {
-          gsap.fromTo(
-            el,
-            { opacity: 0, y: 24, scale: 0.96 },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.32,
-              ease: "power2.out",
-            },
-          );
-        }
-        return;
-      }
-
-      const scrollTrigger = {
-        trigger: el,
-        start: `top ${startPct}%`,
-        end: `clamp(top ${endPct}%)`,
-        scrub: 0.4,
-        invalidateOnRefresh: true,
-      };
-
+      if (el.dataset.scRevealed === "1") return;
+      el.dataset.scRevealed = "1";
+      const isTiltCard = el.matches(TILT_CARD_SELECTOR);
       if (isTiltCard) {
         gsap.fromTo(
           el,
           {
-            "--sc-y": "50px",
-            "--sc-scale": 0.93,
-            "--sc-rx": "14deg",
-            "--sc-ry": `${side}deg`,
-            "--sc-op": 0,
+            "--sc-y": "24px",
+            "--sc-scale": 0.96,
+            "--sc-rx": "7deg",
+            "--sc-ry": `${side * 0.45}deg`,
+            "--sc-op": 0.15,
           },
           {
             "--sc-y": "0px",
@@ -235,85 +147,107 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
             "--sc-rx": "0deg",
             "--sc-ry": "0deg",
             "--sc-op": 1,
+            duration,
+            delay,
             ease: "power2.out",
-            scrollTrigger,
+            onComplete: () => {
+              el.style.setProperty("--sc-op", "1");
+              el.style.setProperty("--sc-y", "0px");
+              el.style.setProperty("--sc-scale", "1");
+              el.style.setProperty("--sc-rx", "0deg");
+              el.style.setProperty("--sc-ry", "0deg");
+            },
           },
         );
       } else {
         gsap.fromTo(
           el,
           {
-            opacity: 0,
-            y: 48,
-            scale: 0.94,
-            rotateX: 13,
-            rotateY: side * 0.65,
-            transformPerspective: 1100,
+            opacity: 0.15,
+            y: 22,
+            scale: 0.98,
           },
           {
             opacity: 1,
             y: 0,
             scale: 1,
-            rotateX: 0,
-            rotateY: 0,
+            duration,
+            delay,
             ease: "power2.out",
-            scrollTrigger,
+            clearProps: "opacity,transform",
           },
         );
       }
     };
 
     const bindHero = () => {
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll < 180) {
-        setShowArrow(false);
-        return;
-      }
-
       const main = document.getElementById("main");
       if (!main) return;
-
       const heroes = Array.from(
         main.querySelectorAll<HTMLElement>(HERO_SELECTORS),
-      ).filter(
-        (el) => !el.closest(".cm-overlay, .cm-drawer, .pg-dialog-content, .tray"),
-      );
+      ).filter((el) => !isExcluded(el));
+      if (!heroes.length) return;
+      heroBound = heroes;
 
-      if (!heroes.length) {
-        setShowArrow(false);
+      // Never trap above-the-fold hero content at opacity: 0 waiting for scroll.
+      // Play an immediate subtle entrance and guarantee opacity: 1 via failsafe.
+      ctx.add(() => {
+        heroes.forEach((el) => {
+          el.classList.add("sc-hero-veil");
+          el.style.opacity = "1";
+          gsap.fromTo(
+            el,
+            { y: 14, opacity: 0.92 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+          );
+        });
+      });
+
+      window.clearTimeout(failsafeTimer);
+      failsafeTimer = window.setTimeout(() => {
+        if (disposed) return;
+        heroes.forEach((el) => {
+          el.style.removeProperty("opacity");
+          el.style.removeProperty("transform");
+        });
+      }, 850);
+    };
+
+    const bindElement = (el: HTMLElement, side: number, colIdx = 0) => {
+      boundItems.add(el);
+      el.dataset.scBound = "1";
+      el.classList.add("sc-item");
+
+      const rect = el.getBoundingClientRect();
+      // If already in or above the viewport on mount/filter, reveal immediately.
+      if (rect.top < window.innerHeight * 0.98) {
+        playReveal(el, side, Math.min(colIdx, 3) * 0.04, 0.42);
         return;
       }
 
-      setShowArrow(true);
-      heroBound = heroes;
+      // Prime subtle starting state only for truly off-screen elements
+      if (el.matches(TILT_CARD_SELECTOR)) {
+        el.style.setProperty("--sc-op", "0");
+        el.style.setProperty("--sc-y", "28px");
+        el.style.setProperty("--sc-scale", "0.96");
+      } else {
+        gsap.set(el, { opacity: 0, y: 24 });
+      }
 
-      ctx.add(() => {
-        heroes.forEach((el) => el.classList.add("sc-hero-veil"));
-        gsap.fromTo(
-          heroes,
-          {
-            opacity: 0,
-            y: 46,
-            scale: 0.94,
-            rotateX: 8,
-            transformPerspective: 1200,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            rotateX: 0,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 0,
-              end: 130,
-              scrub: 0.3,
-              invalidateOnRefresh: true,
-            },
-          },
-        );
+      watchObserver?.observe(el);
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 95%",
+        once: true,
+        onEnter: () => playReveal(el, side, Math.min(colIdx, 3) * 0.045),
+        onEnterBack: () => forceReveal(el),
       });
     };
 
@@ -323,7 +257,6 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
       const docTop = window.scrollY;
 
       ctx.add(() => {
-        // 1. Sequential row-by-row reveal for every grid container
         const grids = Array.from(
           document.querySelectorAll<HTMLElement>(GRID_SELECTORS),
         );
@@ -336,7 +269,6 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
           );
           if (!children.length) return;
 
-          // Group by actual rendered visual row (24px bucket)
           const rows = new Map<number, { el: HTMLElement; x: number }[]>();
           children.forEach((child) => {
             const rect = child.getBoundingClientRect();
@@ -353,44 +285,55 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
           sortedRows.forEach(([, items]) => {
             items.sort((a, b) => a.x - b.x);
             items.forEach(({ el }, colIdx) => {
-              // Sequential stagger across columns inside each row (capped so bottom rows finish cleanly)
-              const colOffset = Math.min(colIdx, 3) * 4;
-              const startPct = 88 - colOffset;
-              const endPct = 64 - colOffset;
               const side = colIdx % 2 === 0 ? -5 : 5;
-              animateElement(el, side, startPct, endPct, colIdx);
+              bindElement(el, side, colIdx);
             });
           });
         });
 
-        // 2. Section-by-section sequential reveal for headings, splits, banners, and footer blocks
         const standalone = Array.from(
           document.querySelectorAll<HTMLElement>(SECTION_ITEM_SELECTORS),
         ).filter((el) => !boundItems.has(el) && !isExcluded(el));
 
         standalone.forEach((el, idx) => {
-          const side = idx % 2 === 0 ? -4 : 4;
-          animateElement(el, side, 86, 64);
+          bindElement(el, idx % 2 === 0 ? -4 : 4, 0);
         });
       });
 
       ScrollTrigger.refresh();
     };
 
+    // Safety watchdog: if an element enters the viewport via fast jump,
+    // resize, or route restoration and ScrollTrigger hasn't fired, reveal it.
+    watchObserver = new IntersectionObserver(
+      (entries) => {
+        if (disposed) return;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const el = entry.target as HTMLElement;
+            watchObserver?.unobserve(el);
+            if (el.dataset.scRevealed !== "1") {
+              playReveal(el, 0, 0, 0.36);
+            }
+          }
+        }
+      },
+      { threshold: 0.02, rootMargin: "40px 0px" },
+    );
+
     const init = () => {
       if (disposed) return;
       bindHero();
       bindItems();
-      isInitialBind = false;
       ScrollTrigger.refresh();
 
       const main = document.getElementById("main");
       if (main) {
-        observer = new MutationObserver(() => {
+        mutObserver = new MutationObserver(() => {
           window.clearTimeout(obsTimer);
           obsTimer = window.setTimeout(bindItems, 120);
         });
-        observer.observe(main, { childList: true, subtree: true });
+        mutObserver.observe(main, { childList: true, subtree: true });
       }
     };
 
@@ -407,7 +350,6 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
         ScrollTrigger.refresh();
         return;
       }
-      // Kill old ScrollTriggers tied to any card in the filtered grid
       ScrollTrigger.getAll().forEach((st) => {
         const trig = st.trigger;
         if (trig instanceof HTMLElement && trig.closest(".cm-products-grid")) {
@@ -418,108 +360,59 @@ export function ScrollCinema({ locale }: { locale: Locale }) {
         cards.forEach((card, idx) => {
           boundItems.add(card);
           card.dataset.scBound = "1";
+          delete card.dataset.scRevealed;
           card.classList.add("sc-item");
           gsap.killTweensOf(card);
-          const rect = card.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.98) {
-            gsap.fromTo(
-              card,
-              {
-                "--sc-y": "24px",
-                "--sc-scale": 0.95,
-                "--sc-rx": "8deg",
-                "--sc-ry": idx % 2 === 0 ? "-3deg" : "3deg",
-                "--sc-op": 0,
-              },
-              {
-                "--sc-y": "0px",
-                "--sc-scale": 1,
-                "--sc-rx": "0deg",
-                "--sc-ry": "0deg",
-                "--sc-op": 1,
-                duration: 0.34,
-                delay: Math.min(idx % 4, 3) * 0.04,
-                ease: "power2.out",
-              },
-            );
+          if (card.getBoundingClientRect().top < window.innerHeight * 0.98) {
+            playReveal(card, idx % 2 === 0 ? -3 : 3, Math.min(idx % 4, 3) * 0.03, 0.32);
           } else {
-            gsap.fromTo(
-              card,
-              {
-                "--sc-y": "44px",
-                "--sc-scale": 0.94,
-                "--sc-rx": "12deg",
-                "--sc-ry": idx % 2 === 0 ? "-4deg" : "4deg",
-                "--sc-op": 0,
-              },
-              {
-                "--sc-y": "0px",
-                "--sc-scale": 1,
-                "--sc-rx": "0deg",
-                "--sc-ry": "0deg",
-                "--sc-op": 1,
-                ease: "power2.out",
-                scrollTrigger: {
-                  trigger: card,
-                  start: "top 90%",
-                  end: "clamp(top 68%)",
-                  scrub: 0.35,
-                  invalidateOnRefresh: true,
-                },
-              },
-            );
+            forceReveal(card);
           }
         });
       });
       ScrollTrigger.refresh();
     };
 
-    document.addEventListener("focusin", onFocusIn);
-    window.addEventListener("aiwa:grid-filtered", onGridFiltered);
-
     const onMotionChange = () => {
       if (motion.matches) {
-        setShowArrow(false);
+        heroBound.forEach(forceReveal);
+        boundItems.forEach(forceReveal);
         ctx.revert();
       }
     };
+
+    window.addEventListener("aiwa:grid-filtered", onGridFiltered);
     motion.addEventListener("change", onMotionChange);
 
     return () => {
       disposed = true;
       cancelAnimationFrame(rafId);
       window.clearTimeout(obsTimer);
-      observer?.disconnect();
-      document.removeEventListener("focusin", onFocusIn);
+      window.clearTimeout(failsafeTimer);
+      mutObserver?.disconnect();
+      watchObserver?.disconnect();
       window.removeEventListener("aiwa:grid-filtered", onGridFiltered);
       motion.removeEventListener("change", onMotionChange);
       heroBound.forEach((el) => {
         el.classList.remove("sc-hero-veil");
-        el.removeAttribute("style");
+        el.style.removeProperty("opacity");
+        el.style.removeProperty("transform");
       });
       boundItems.forEach((el) => {
         el.classList.remove("sc-item");
         delete el.dataset.scBound;
+        delete el.dataset.scRevealed;
         el.style.removeProperty("--sc-y");
         el.style.removeProperty("--sc-scale");
         el.style.removeProperty("--sc-rx");
         el.style.removeProperty("--sc-ry");
         el.style.removeProperty("--sc-op");
+        el.style.removeProperty("opacity");
+        el.style.removeProperty("transform");
       });
       ctx.revert();
     };
   }, [pathname]);
 
-  if (!showArrow) return null;
-
-  return (
-    <button
-      type="button"
-      className={`sc-arrow${isLightOpening ? " sc-arrow--ink" : ""}`}
-      aria-label={ar ? "انزل بالسكرول" : "Scroll down"}
-      onClick={() => window.scrollTo({ top: 185, behavior: "smooth" })}
-    >
-      <ChevronDown size={22} strokeWidth={1.6} aria-hidden />
-    </button>
-  );
+  return null;
 }

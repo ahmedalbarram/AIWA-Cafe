@@ -23,6 +23,7 @@ import {
 } from "@/data/mood-copy";
 import { useBag } from "./home-bag";
 import { Guard } from "./product-view";
+import { hasWebGL2 } from "@/lib/webgl";
 
 const MoodStage3D = dynamic(() => import("./mood-stage-3d"), { ssr: false });
 
@@ -60,7 +61,7 @@ export function MoodPage({ locale }: { locale: Locale }) {
         if (
           entry.isIntersecting &&
           !motion.matches &&
-          document.createElement("canvas").getContext("webgl2")
+          hasWebGL2()
         ) {
           setMount3d(true);
           observer.disconnect();

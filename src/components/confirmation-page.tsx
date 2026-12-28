@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, Coffee, MapPin, ShieldAlert } from "lucide-react";
 import { money, type Locale } from "@/data/catalog";
 import { commerceCopy } from "@/data/commerce-copy";
 import { siteCopy } from "@/data/site-copy";
 import { useDemoOrder } from "@/stores/demo-order";
-import { lineKey, lookup } from "./home-bag";
+import { lineKey, lookup, useBag } from "./home-bag";
 import { CoffeeTicket3D } from "./coffee-ticket-3d";
 
 export function ConfirmationPage({ locale }: { locale: Locale }) {
@@ -14,6 +15,17 @@ export function ConfirmationPage({ locale }: { locale: Locale }) {
   const checkoutCopy = commerceCopy[locale].checkout;
   const branches = siteCopy[locale].branches.list;
   const lastOrder = useDemoOrder((s) => s.lastOrder);
+  const clearedRef = useDemoOrder((s) => s.clearedRef);
+  const markBagCleared = useDemoOrder((s) => s.markBagCleared);
+
+  // Clear the shopping bag ONLY once confirmation actually renders for this order,
+  // avoiding any premature EGP 0 flash on the checkout page during route transition.
+  useEffect(() => {
+    if (!lastOrder) return;
+    if (clearedRef === lastOrder.reference) return;
+    useBag.getState().clear();
+    markBagCleared(lastOrder.reference);
+  }, [lastOrder, clearedRef, markBagCleared]);
 
   if (!lastOrder) {
     return (

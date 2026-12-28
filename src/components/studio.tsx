@@ -1,6 +1,7 @@
 "use client";
 import { Canvas, useThree, useFrame } from "@react-three/fiber";
-import { Environment, useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
+import { StudioEnvironment } from "./studio-env";
 import { useEffect, useRef, useMemo, Suspense } from "react";
 import { Group, Mesh, SRGBColorSpace, NeutralToneMapping } from "three";
 import gsap from "gsap";
@@ -223,7 +224,7 @@ export default function Studio(props: Props) {
       fallback={<span />}
     >
       <Suspense fallback={null}>
-        <Environment files="/product/studio.hdr" environmentIntensity={0.55} />
+        <StudioEnvironment intensity={0.68} />
         <directionalLight
           position={[-4, 5, 4]}
           intensity={2.45}

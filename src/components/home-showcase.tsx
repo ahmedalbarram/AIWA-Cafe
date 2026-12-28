@@ -20,6 +20,7 @@ import {
 import { products, money, type Locale } from "@/data/catalog";
 import { lineKey, lookup, useBag } from "./home-bag";
 import { Guard } from "./product-view";
+import { hasWebGL2 } from "@/lib/webgl";
 const Pair = dynamic(() => import("./pair"), { ssr: false });
 const picks = ["aiwa-012", "aiwa-008", "aiwa-042", "aiwa-041"].map((id) =>
   products.find((item) => item.id === id)!,
@@ -59,7 +60,7 @@ function Preview({ index, ar }: { index: number; ar: boolean }) {
         if (
           entry.isIntersecting &&
           !motion.matches &&
-          document.createElement("canvas").getContext("webgl2")
+          hasWebGL2()
         ) {
           enable(true);
           observer.disconnect();

@@ -45,9 +45,9 @@ export function direct(
           p - [0, 0.15, 0.35, 0.6, 0.8][i],
           [0.15, 0.35, 0.6, 0.8, 2][i] - p,
         );
-        const alpha = i === 0 && p < 0.07 ? intro.value : clamp(d / 0.035);
-        el.style.opacity = String(0.12 + 0.88 * alpha);
-        el.style.transform = "translateY(" + (1 - alpha) * 16 + "px)";
+        const alpha = i === 0 && p < 0.07 ? Math.max(0.85, intro.value) : clamp(d / 0.035);
+        el.style.opacity = String(0.18 + 0.82 * alpha);
+        el.style.transform = "translateY(" + (1 - alpha) * 14 + "px)";
       }
     });
     camera.position.z =
