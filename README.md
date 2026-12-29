@@ -55,7 +55,7 @@ Preview binds strictly to loopback (`http://127.0.0.1:3000`, redirects `/` → `
 |---|---|---|
 | `/` | Static | Redirects `302` → `/en` |
 | `/[locale]` | `/en`, `/ar` | 5-scene 3D hero, marquee, featured shelf, sticky 3D Bundles, Story, More Than Coffee, **Inside AIWA** 3D Reels, **Best Shots** 3D Lookbook, upgraded **Find Your AIWA.**, CTA & footer |
-| `/[locale]/menu` | `/en/menu`, `/ar/menu` | 4-chapter 3D Menu Hero, Command Deck, 64 unique 3D product cards, Product Drawer + Flavor Radar |
+| `/[locale]/menu` | `/en/menu`, `/ar/menu` | Immersive 3D Showroom (64/64 live studies, Fullscreen, Focus Mode, Category Picker) + Quick Menu (`?view=quick`) & Classic Hero (`?view=classic`) |
 | `/[locale]/mood` | `/en/mood`, `/ar/mood` | Interactive 3D Pairing Studio (60 combinations, live `<MoodStage3D>`, one-click bag add) |
 | `/[locale]/builder` | `/en/builder`, `/ar/builder` | Interactive 3D Cup Studio (90 combinations, sleeve/brew customization, auto bundle match) |
 | `/[locale]/gifts` | `/en/gifts`, `/ar/gifts` | Collector's Metal 3D Gift Card Studio (3 finishes, local SVG QR, PNG export) |
@@ -110,11 +110,11 @@ Original `.blend`, `.exr`, research archives (`inputs/`), downloaded raw models 
 
 ## Cloudflare Pages Static Export Workflow
 
-The repository builds directly to `out/` (`output: "export"`, `294` files, `39.11 MB`, max file `7.19 MB`) with [public/_redirects](public/_redirects) and [public/_headers](public/_headers).
+The repository builds directly to `out/` (`output: "export"`, `313` files / `312` unique hashes / `39.63 MB`, max file `7.19 MB`) with [public/_redirects](public/_redirects) and [public/_headers](public/_headers).
 
-- **Existing deployed build:** `https://aiwa-cafe.pages.dev` (**Stage 8** commit `b56907b`, deployment `1296019b-331f-4325-9482-9f9fcd61e403`, `status: success`).
-- **Live verification:** `/` → `302 /en`, `/en` & `/ar` → `200`, all 5 security headers active, `studioHdrRequests: 0`, `heroOpacity: 1` across `/en`, `/ar`, `/en/menu`, `/ar/builder`, `/en/experience`, `failedUrls: []`, `errors: []`, `overflow: false`.
-- **Next.js 16 static RSC note:** Optional catch-all prefetch files are written at `/__next.$d$locale/$oc$page/__PAGE__.txt` (slashes) while clients request dots. `scripts/serve-out.mjs` handles this locally; Cloudflare Pages direct uploads include the 24 manifest dot-aliases so live prefetch requests return `200` with zero 404s.
+- **Existing deployed build:** `https://aiwa-cafe.pages.dev` (**AIWA V2** commit `f1d6f8d`, deployment `3573e272-f956-4a8d-a9d9-9e78ab7f153b` / `https://3573e272.aiwa-cafe.pages.dev`, `status: success`).
+- **Live verification (`LIVE_V2_VERIFY_OK`):** `/` → `302 /en`, `/en`, `/ar`, `/en/menu`, `/ar/menu`, `/en/builder`, `/ar/builder` → `200`, all 5 security headers active, `/product/short.glb` (`model/gltf-binary`), `64` items, Fullscreen & Focus Mode verified, `studioHdrRequests: 0`, `failedUrls: []`, `errors: []`, `overflow: false`.
+- **Next.js 16 static RSC note:** Optional catch-all prefetch files are written at `/__next.$d$locale/$oc$page/__PAGE__.txt` (slashes) while clients request dots. `scripts/serve-out.mjs` handles this locally; Cloudflare Pages direct uploads include the 22 manifest dot-aliases (`335` total entries) so live prefetch requests return `200` with zero 404s.
 
 ---
 

@@ -53,4 +53,4 @@ STEP-020 VERIFIED. STEP-021 VERIFIED. STEP-022 VERIFIED. Stage 5 complete (10 fi
 - STEP-023 Cold-load FCP/LCP/CLS/GLB/transfer profiling, windowed GLB check, 8-hop route stability & HTTP 500 GLB failure injection.
 - STEP-024 Cross-browser matrix (Chromium, Firefox, WebKit attempt), axe-core WCAG 2.2 AA audit, Classic Hero parity & 24-route sweep.
 - STEP-025 Doc sync, Git commit/push to GitHub, Cloudflare Pages live deploy (`aiwa-cafe`) & live production verification.
-STEP-023 VERIFIED. STEP-024 VERIFIED. STEP-025 IN_PROGRESS.
+STEP-023 VERIFIED. STEP-024 VERIFIED. STEP-025 VERIFIED — ALL 6 STAGES COMPLETE, PUSHED (`f1d6f8d`) & LIVE (`3573e272-f956-4a8d-a9d9-9e78ab7f153b`).

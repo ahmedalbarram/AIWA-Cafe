@@ -2,6 +2,18 @@
 
 Hand-off file. Update after each completed step. Newest entry first.
 
+## 2026-12-29 — AIWA V2 (Stages 1–6) Complete, Pushed & Live on Cloudflare Pages
+
+Completed all 6 AIWA V2 stages (`STEP-001` → `STEP-025`) with owner approval, committed and pushed **`f1d6f8d`** to `origin/master`, and deployed live to **Cloudflare Pages** (`aiwa-cafe`):
+
+- **Live V2 Cloudflare Pages deployment:** `3573e272-f956-4a8d-a9d9-9e78ab7f153b` (`https://3573e272.aiwa-cafe.pages.dev` → `https://aiwa-cafe.pages.dev`, `status: success`, `335` manifest entries = `313` files / `312` unique hashes / `39.63 MB` + `22` Next.js 16 RSC dot-aliases, `127/127` changed hashes uploaded / `4.02 MB` delta). Verified live (`LIVE_V2_VERIFY_OK`): `/` `302 → /en`, `/en`, `/ar`, `/en/menu`, `/ar/menu`, `/en/builder`, `/ar/builder` `200`, all 5 security headers active, `/product/short.glb` (`model/gltf-binary`), `64` items, Fullscreen & Focus Mode working, `studioHdrRequests: 0`, `failedUrls: []`, `errors: []`, `overflow: false`.
+- **What shipped in V2 (`f1d6f8d`):**
+  - **64/64 unique live 3D Menu Showroom (`/menu`):** Full-screen damped-scroll showroom covering all 64 products across 11 categories (`27` GLBs, `16` new Stage 3 Blender + Meshopt GLBs, `7` windowed GLBs on cold open), mixed non-grouped discovery order + **Shuffle**, animated dark-glass **Category Picker Popover**, 11 category studio environments, bilingual live search, native **Fullscreen** toggle, and preserved **Quick Menu (`?view=quick`)** / **Classic Hero (`?view=classic`)**.
+  - **Stage 5 — Product Focus Mode:** Centered desktop split modal (`1040px`, fixed AR RTL centering) / mobile bottom sheet (fixed `×` spacing) with 360° `OrbitControls`, bounded zoom, reset, azimuth nudge, exploded/detail pose, dual hot→cold swap, single active WebGL canvas (`Showroom` paused while open), store-confirmed `"aiwa:bag-added"` pulse, and focus restoration.
+  - **Homepage Hero polish:** Restored large display headline sizing on short laptops (`1280×515`), balanced 3D cup framing, fixed sticky header offset (`65px` desktop / `58px` mobile), and fixed `F5` reload jump/reset to Scene 1 (`scrollY = 0`).
+  - **Stage 6 QA & Performance:** `pnpm typecheck`, `pnpm lint` (`0` warnings), `pnpm test` (`10` files / `36/36`), `pnpm build` (`25/25` static paths), `coverage.mjs` (`64/64 verified, 0 pending`), `/en/menu@1440` `3.29 MB` (`-20%` vs V1 `4.10 MB`), CLS `0.0007`, LCP `1284ms` (`520ms` mobile), HTTP 500 GLB failure-injection recovery, `0` **axe-core WCAG 2.2 AA** violations across 4 states, **Chromium & Firefox PASS** (`WebKit` honestly documented `BLOCKED_ENV` `spawn UNKNOWN` on Windows), `24/24` routes HTTP `200`, and all regression suites passing (`COMMERCE_E2E_OK`, `173/327/352 EGP`, `piiLeak: false`).
+- **Docs:** [STEP-025](AIWA-V2/checkpoints/STEP-025.md), [HANDOFF](AIWA-V2/HANDOFF.md), [AIWA V2 PROGRESS](AIWA-V2/PROGRESS.md), [AIWA V2 QA](AIWA-V2/QA.md), [ASSET-MANIFEST](AIWA-V2/ASSET-MANIFEST.md).
+
 ## 2026-12-28 — Stage 8: Final QA, Optimization & Client Demo Readiness
 
 Completed Stage 8 autonomous QA, critical fixes, performance/a11y optimization, regression verification, documentation synchronization, GitHub push (`b56907b` + tag `stage-8-checkpoint`), and live Cloudflare Pages deployment:
