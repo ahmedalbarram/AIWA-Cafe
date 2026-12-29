@@ -55,10 +55,10 @@ body {
 }
 .product h1 {
   font:
-    800 clamp(70px, 10vw, 176px)/0.84 "Bricolage Grotesque Variable",
+    800 clamp(76px, min(9.8vw, 18.5svh), 172px)/0.86 "Bricolage Grotesque Variable",
     sans-serif;
   letter-spacing: -0.038em;
-  margin: 32px 0;
+  margin: clamp(14px, 2.6svh, 30px) 0;
 }
 .product em {
   font-style: normal;
@@ -66,9 +66,10 @@ body {
 }
 [dir="rtl"] .product h1 {
   font-family: inherit;
+  font-size: clamp(60px, min(8.2vw, 15.5svh), 138px);
   letter-spacing: 0;
-  line-height: 1.16;
-  margin: 12px 0;
+  line-height: 1.14;
+  margin: clamp(10px, 2svh, 22px) 0;
 }
 .product p {
   margin: 0 0 32px;
@@ -95,7 +96,7 @@ body {
 }
 .stage {
   position: relative;
-  width: min(100%, 72svh);
+  width: min(100%, 64svh);
   aspect-ratio: 1;
   margin: auto;
   touch-action: pan-y;
@@ -111,6 +112,7 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 .stage[data-live="true"] img,
 .stage[data-live="false"] > div {
@@ -207,15 +209,15 @@ body {
   }
 }
 
-.film[data-scene] {
+.film:is([data-cinematic], [data-scene]) {
   height: 510svh;
 }
-.film[data-scene] .product {
+.film:is([data-cinematic], [data-scene]) .product {
   position: sticky;
   top: 0;
   height: 100svh;
   min-height: 0;
-  padding-block: 56px;
+  padding-block: 48px 36px;
   overflow: clip;
 }
 .sun {
@@ -271,7 +273,7 @@ body {
   cursor: pointer;
   opacity: 0.68;
 }
-.film[data-scene="1"] .chapters button:nth-child(1),
+.film:is([data-scene="1"], [data-cinematic]:not([data-scene])) .chapters button:nth-child(1),
 .film[data-scene="2"] .chapters button:nth-child(2),
 .film[data-scene="3"] .chapters button:nth-child(3),
 .film[data-scene="4"] .chapters button:nth-child(4),
@@ -294,20 +296,27 @@ body {
   display: inline-block;
   padding-block: 13px;
 }
-.film:not([data-scene]) :is(.skip, .chapters) {
+.film:not([data-cinematic]):not([data-scene]) :is(.skip, .chapters) {
   display: none;
 }
 .film[data-scene="5"] h1 {
-  font-size: min(5.7vw, 10svh);
-  line-height: 1;
+  font-size: clamp(42px, min(5.4vw, 10.5svh), 96px);
+  line-height: 1.02;
+}
+[dir="rtl"] .film[data-scene="5"] h1 {
+  font-size: clamp(38px, min(4.8vw, 9.5svh), 84px);
+  line-height: 1.18;
 }
 .film[data-scene="4"] h1 {
-  font-size: 9vw;
+  font-size: clamp(66px, min(8.8vw, 16.5svh), 156px);
 }
-.film[data-scene] .stage {
-  width: min(100%, 84svh);
+[dir="rtl"] .film[data-scene="4"] h1 {
+  font-size: clamp(54px, min(7.6vw, 14.5svh), 126px);
 }
-.film[data-scene] h1 {
+.film:is([data-cinematic], [data-scene]) .stage {
+  width: min(100%, 64svh);
+}
+.film:is([data-cinematic], [data-scene]) h1 {
   max-width: 100%;
 }
 .marquee > div {
@@ -329,20 +338,20 @@ body {
   }
 }
 @media (max-width: 760px) {
-  .film[data-scene] {
+  .film:is([data-cinematic], [data-scene]) {
     height: 390svh;
   }
-  .film[data-scene] .product {
+  .film:is([data-cinematic], [data-scene]) .product {
     justify-content: center;
     padding: 52px 3% 8px;
   }
   .chapters {
     top: 2px;
   }
-  .film[data-scene] .stage {
-    width: min(100%, 60svh);
+  .film:is([data-cinematic], [data-scene]) .stage {
+    width: min(100%, 56svh);
   }
-  .film[data-scene] h1,
+  .film:is([data-cinematic], [data-scene]) h1,
   .film[data-scene="4"] h1 {
     font-size: min(12vw, 7.5svh);
     margin: 10px 0;
@@ -361,36 +370,90 @@ body {
     font-size: 12px;
   }
 }
-@media (max-height: 740px) {
-  .film[data-scene] .copy p {
-    display: none;
+@media (max-height: 740px) and (min-width: 761px) {
+  .film:is([data-cinematic], [data-scene]) .product {
+    padding-block: 44px 30px;
   }
-  .film[data-scene] .stage {
-    width: min(100%, 66svh);
+  .chapters {
+    top: 6px;
   }
-  .film[data-scene] .origin {
-    display: none;
+  .product h1 {
+    margin: clamp(10px, 1.8svh, 18px) 0;
+  }
+  .product p {
+    margin: 0 0 16px;
+    font-size: clamp(13px, 1.1vw, 16px);
+  }
+  .product .pill {
+    padding: 13px 22px;
+    font-size: 14px;
+  }
+  .product small {
+    bottom: 12px;
+  }
+  .stage,
+  .film:is([data-cinematic], [data-scene]) .stage {
+    width: min(100%, 60svh);
   }
 }
-@media (max-height: 520px) {
-  .film[data-scene] .product {
+@media (max-height: 560px) and (min-width: 761px) {
+  .film:is([data-cinematic], [data-scene]) .product {
+    padding-block: 34px 26px;
+  }
+  .chapters {
+    top: 2px;
+  }
+  .origin {
+    font-size: 11px;
+  }
+  .product h1 {
+    font-size: clamp(68px, min(9.2vw, 17svh), 116px);
+    margin: 8px 0 10px;
+  }
+  [dir="rtl"] .product h1 {
+    font-size: clamp(56px, min(7.8vw, 14.2svh), 94px);
+  }
+  .product p {
+    margin: 0 0 14px;
+    font-size: 13px;
+  }
+  .product .pill {
+    padding: 11px 20px;
+    font-size: 13.5px;
+  }
+  .skip {
+    padding-block: 8px;
+  }
+  .product small {
+    bottom: 8px;
+    font-size: 11px;
+  }
+  .stage,
+  .film:is([data-cinematic], [data-scene]) .stage {
+    width: min(100%, 64svh);
+  }
+}
+@media (max-height: 430px) {
+  .film:is([data-cinematic], [data-scene]) .product {
     display: grid;
     grid-template-columns: 45% 55%;
-    padding-block: 40px;
+    padding-block: 36px 16px;
   }
-  .film[data-scene] .stage {
-    width: min(100%, 58svh);
+  .film:is([data-cinematic], [data-scene]) .origin,
+  .film:is([data-cinematic], [data-scene]) .copy p,
+  .film:is([data-cinematic], [data-scene]) small {
+    display: none;
   }
-  .film[data-scene] h1,
+  .film:is([data-cinematic], [data-scene]) .stage {
+    width: min(100%, 54svh);
+  }
+  .film:is([data-cinematic], [data-scene]) h1,
   .film[data-scene="4"] h1 {
     font-size: min(8vw, 13vh);
     margin: 5px 0;
   }
   .film[data-scene="5"] h1 {
     font-size: min(4vw, 8vh);
-  }
-  .film[data-scene] small {
-    display: none;
   }
   .film .product br {
     display: block;
@@ -399,23 +462,23 @@ body {
     content: none;
   }
   .film .pill {
-    padding: 10px;
+    padding: 10px 16px;
   }
   .chapters {
     top: 0;
   }
 }
 
-.film[data-scene] .stage {
+.film:is([data-cinematic], [data-scene]) .stage {
   cursor: ew-resize;
 }
-.film[data-scene] .product {
+.film:is([data-cinematic], [data-scene]) .product {
   transition: color 0.24s;
 }
-.film[data-scene] .product em {
+.film:is([data-cinematic], [data-scene]) .product em {
   transition: color 0.24s;
 }
-.film[data-scene] .product .pill {
+.film:is([data-cinematic], [data-scene]) .product .pill {
   transition:
     background 0.24s,
     color 0.24s;

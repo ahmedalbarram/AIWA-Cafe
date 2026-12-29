@@ -1,0 +1,34 @@
+# STEP-022 — Stage 5 Full Browser QA, RTL/Mobile Fixes, Fallbacks & Regressions
+- Date and timezone: 2026-12-29 UTC+02
+- Stage: 5
+- Status: VERIFIED
+- Agent/tool: Antigravity
+- Prior checkpoint and prerequisite: STEP-021
+- Objective and acceptance criteria: Run full Stage 5 browser verification in EN/AR across desktop/tablet/mobile, verify single active WebGL canvas, orbit/zoom/exploded/reset, keyboard shortcuts & focus restoration, bag persistence & bundle pricing, Quick Menu continuity, reduced motion & WebGL2-unavailable fallbacks, visually inspect rendered evidence, and pass all existing regression suites.
+- Work actually completed:
+  - Fixed two real UI issues caught by visual inspection of `docs/AIWA-V2/evidence/step-22/`:
+    1. Centered desktop Focus Mode modal in Arabic RTL by replacing `top/left/right/inset-inline-end/translate` with direction-agnostic `inset: 0; margin: auto; transform: none;` (`src/app/commerce.css`).
+    2. Removed mobile/tablet close `×` overlap against `.cm-drawer-media` (`margin-top: -12px` → `margin-top: 8px;` and `z-index: 6` on `.cm-drawer-close`).
+  - Added strict EN & AR desktop centering assertions and fixed test inputs (`aiwa-012` for Spanish Latte, `data-env="mojito"`, required variant selection on `noWebGL2` fallback) in `docs/AIWA-V2/step22-stage5.mjs`.
+  - Visually inspected all 7 screenshots (`focus-en-1440-3d.png`, `focus-en-1440-exploded.png`, `focus-ar-1440-rtl.png`, `focus-en-390-mobile.png`, `focus-ar-390-mobile.png`, `focus-en-320-fallback.png`, `quick-menu-en-1440.png`).
+- Files created or modified: `src/app/commerce.css`, `docs/AIWA-V2/step22-stage5.mjs`, `tests/stage5-focus.test.ts` (`aiwa-012`).
+- Dependencies installed/changed and versions: none.
+- 3D assets generated or updated: none.
+- Commands executed and exit results:
+  - `pnpm typecheck` → exit 0.
+  - `pnpm lint` → exit 0 (`0` warnings).
+  - `pnpm test` → exit 0 (`10` files, `36/36` tests).
+  - `pnpm build` → exit 0 (`25/25` static paths).
+  - `node docs/AIWA-V2/step22-stage5.mjs` → exit 0 (`STEP22_STAGE5_OK`).
+  - `node docs/AIWA-V2/verify-showroom-smooth.mjs` → exit 0 (`VERIFY_SHOWROOM_SMOOTH_OK`).
+  - `node docs/AIWA-V2/step18.mjs` → exit 0 (`STEP18_STAGE4_OK`).
+  - `node docs/AIWA-V2/step19.mjs` → exit 0 (`STEP19_POLISH_OK`).
+  - `node docs/AIWA-V2/verify-home-hero.mjs` → exit 0 (`VERIFY_HOME_HERO_OK`).
+  - `node scripts/commerce.mjs` → exit 0 (`COMMERCE_E2E_OK`, `173/327/352 EGP`, `DEMO-AIWA-9274`, `piiLeak: false`).
+- Tests passed / failed / not run: all automated Stage 5 & regression tests PASSED. Physical mobile, Firefox, WebKit, real screen reader & Stage 6 performance profiling remain Stage 6 scope.
+- Local preview and evidence / screenshot paths: `http://127.0.0.1:3017/en/menu`, `http://127.0.0.1:3017/ar/menu`; `docs/AIWA-V2/evidence/step-22/`.
+- Known issues, blockers and assumptions: none.
+- Remaining work in this step: none. **Stage 5 complete.**
+- Exact next step and first command/action: Wait for Ahmed's approval to start **Stage 6 — Performance Optimization, Regression Testing & Final QA**.
+- Relevant git commit or working-tree status: uncommitted above `master 1accd96`. No push, no deploy.
+- Recovery instructions if interrupted: resume at Stage 6 (`STEP-023`).

@@ -1,0 +1,25 @@
+# STEP-018 — Stage 4 • Final Browser QA, Rapid-Switch Stress, Hero Parity & Owner Review Gate
+- 2026-12-29 UTC+02, Antigravity Windows. VERIFIED. Prerequisite STEP-017.
+- **Stage 4 complete. STOPPED at Stage 4 Owner Review Gate. Stage 5 NOT_STARTED. No git push, no Cloudflare deploy.**
+- Verified on production static export (`http://127.0.0.1:3017`, `out/`):
+  - `pnpm typecheck` (`tsc --noEmit`) → exit 0 (`0` errors)
+  - `pnpm lint` (`eslint .`) → exit 0 (`0` errors, `0` warnings)
+  - `pnpm test` (`vitest run`) → exit 0 (**`9` files, `31/31` tests PASS**)
+  - `pnpm build` (`next build`) → exit 0 (**`25/25` static paths exported to `out/`**)
+  - `node docs/AIWA-V2/step18.mjs` (re-run after peek-chip dedupe fix) → exit 0 (**`STEP18_STAGE4_OK`**):
+    - Default `/en/menu`: `64` items, `1` WebGL canvas, continuous scroll `aiwa-001 → aiwa-002`, reverse scroll back to `aiwa-001`.
+    - All `11` category pills sum to `64` (`Hot Coffee` 18, `Herbs` 3, `AIWA Fresh` 8, `Mojito` 4, `Other Cold Drinks` 6, `Cookies & Desserts` 5, `Waffle` 4, `Extras` 3, `Light Bites` 6, `Croafel` 2, `AIWA Bundles` 5).
+    - Rapid switching (`Hot Coffee → Mojito → Waffle → AIWA Bundles`): `finalEnv: "pair"`, `finalCount: 5`, `0` errors.
+    - In-showroom Arabic search `"لوتس"`: `2` items (single non-duplicated peek chip verified); empty `"zzzzzz-none"` → empty state → Reset back to `64`.
+    - Deep links: `?category=Waffle` → `4`, `?category=DoesNotExist` → `64`, `/ar/menu?product=aiwa-062` → `aiwa-062`.
+    - Mode switch preservation: `Mojito` (`4`) → `Quick Menu` (`4`) → `Immersive 3D View` (`4`).
+    - Responsive matrix (`320, 390, 768, 1024, 1440` × EN & AR): `0` horizontal overflows.
+    - Reduced-motion fallback (`en/menu@320`): `canvasCount: 0`, `posterVisible: true`, category rail & ordering usable.
+    - Untouched Classic Hero (`?view=classic`): `live: true`, `cards: 64`.
+  - `$env:AIWA_BASE='http://127.0.0.1:3017'; node scripts/commerce.mjs` → exit 0 (**`COMMERCE_E2E_OK`**, `173 / 327 / 352 EGP`, `64` unique images, `DEMO-AIWA-5642`, `piiLeak: false`, 5 widths).
+  - 22-route production sweep (`en`/`ar` × 11 routes incl. `menu?view=quick`) → exit 0 (**`ALL_22_ROUTES_OK 22`**, HTTP `200`, `0` page errors, `0` overflow).
+- Evidence screenshots in `docs/AIWA-V2/evidence/step-18/{en-1440-all64,ar-1440-bundles,en-1440-search,ar-390-mobile,en-320-fallback,classic-hero}.png`.
+- Note: `commerce.mjs` & 22-route sweep ran right before the 2-line peek-chip dedupe fix; `step18.mjs`, `typecheck`, `lint`, `vitest`, and `next build` all re-passed after the fix.
+- Known limitations: Windows Playwright WebKit & physical mobile devices remain untested here; visuals are illustrative concept previews.
+- Local preview running at `http://127.0.0.1:3017`. Working tree `master 1accd96`, uncommitted V2 work.
+- Exact next step: **Await Ahmed's review and approval of Stage 4 before beginning Stage 5.**

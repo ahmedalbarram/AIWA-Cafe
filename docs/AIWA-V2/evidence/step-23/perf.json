@@ -1,0 +1,227 @@
+{
+  "coldLoads": [
+    {
+      "path": "/en/menu",
+      "viewport": "1440x900",
+      "fcpMs": 1132,
+      "lcpMs": 1284,
+      "cls": 0.0007,
+      "resourceCount": 46,
+      "transferBytes": 3290296,
+      "glbCount": 7,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/film-pour.glb",
+        "/product/latte.glb",
+        "/product/short.glb",
+        "/product/split.glb",
+        "/product/tea.glb"
+      ],
+      "glbBytes": 379232,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/en/menu",
+      "viewport": "390x844",
+      "fcpMs": 468,
+      "lcpMs": 520,
+      "cls": 0.0007,
+      "resourceCount": 43,
+      "transferBytes": 3261378,
+      "glbCount": 7,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/film-pour.glb",
+        "/product/latte.glb",
+        "/product/short.glb",
+        "/product/split.glb",
+        "/product/tea.glb"
+      ],
+      "glbBytes": 379232,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/ar/menu",
+      "viewport": "1440x900",
+      "fcpMs": 524,
+      "lcpMs": 572,
+      "cls": 0.0072,
+      "resourceCount": 46,
+      "transferBytes": 3283188,
+      "glbCount": 7,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/film-pour.glb",
+        "/product/latte.glb",
+        "/product/short.glb",
+        "/product/split.glb",
+        "/product/tea.glb"
+      ],
+      "glbBytes": 379232,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/ar/menu",
+      "viewport": "390x844",
+      "fcpMs": 460,
+      "lcpMs": 544,
+      "cls": 0.005,
+      "resourceCount": 43,
+      "transferBytes": 3254270,
+      "glbCount": 7,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/film-pour.glb",
+        "/product/latte.glb",
+        "/product/short.glb",
+        "/product/split.glb",
+        "/product/tea.glb"
+      ],
+      "glbBytes": 379232,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/en/menu?view=quick",
+      "viewport": "1440x900",
+      "fcpMs": 884,
+      "lcpMs": 984,
+      "cls": 0.0464,
+      "resourceCount": 67,
+      "transferBytes": 2080847,
+      "glbCount": 0,
+      "glbList": [],
+      "glbBytes": 0,
+      "studioHdrCount": 0,
+      "canvasCount": 0,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/en/menu?view=classic",
+      "viewport": "1440x900",
+      "fcpMs": 620,
+      "lcpMs": 720,
+      "cls": 0.0685,
+      "resourceCount": 73,
+      "transferBytes": 4152819,
+      "glbCount": 6,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cake.glb",
+        "/product/cookie.glb",
+        "/product/croissant.glb",
+        "/product/cup.glb",
+        "/product/latte.glb"
+      ],
+      "glbBytes": 583188,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/en",
+      "viewport": "1440x900",
+      "fcpMs": 448,
+      "lcpMs": 448,
+      "cls": 0.0021,
+      "resourceCount": 66,
+      "transferBytes": 4224720,
+      "glbCount": 4,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/latte.glb",
+        "/product/split.glb"
+      ],
+      "glbBytes": 263244,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    },
+    {
+      "path": "/en",
+      "viewport": "390x844",
+      "fcpMs": 460,
+      "lcpMs": 460,
+      "cls": 0.0037,
+      "resourceCount": 62,
+      "transferBytes": 4156958,
+      "glbCount": 4,
+      "glbList": [
+        "/product/bean.glb",
+        "/product/cup.glb",
+        "/product/latte.glb",
+        "/product/split.glb"
+      ],
+      "glbBytes": 263244,
+      "studioHdrCount": 0,
+      "canvasCount": 1,
+      "overflowX": 0,
+      "errors": []
+    }
+  ],
+  "routeHop": {
+    "hops": [
+      {
+        "hop": "/en",
+        "canvasCount": 1
+      },
+      {
+        "hop": "/en/menu",
+        "canvasCount": 1
+      },
+      {
+        "hop": "/en/builder",
+        "canvasCount": 1
+      },
+      {
+        "hop": "/en/mood",
+        "canvasCount": 0
+      },
+      {
+        "hop": "/en/menu",
+        "canvasCount": 1
+      },
+      {
+        "hop": "/ar/menu",
+        "canvasCount": 1
+      },
+      {
+        "hop": "/ar/cart",
+        "canvasCount": 0
+      },
+      {
+        "hop": "/ar",
+        "canvasCount": 1
+      }
+    ],
+    "errors": 0
+  },
+  "failureInjection": {
+    "blockedAsset": "/product/short.glb -> HTTP 500",
+    "fallbackAttr": "true",
+    "posterVisible": true,
+    "canvasCount": 0,
+    "addToBagSucceeded": true,
+    "simulatedErrorsCaughtByBoundary": 2,
+    "unexpectedPageErrors": 0
+  }
+}

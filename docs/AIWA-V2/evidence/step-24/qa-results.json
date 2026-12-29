@@ -1,0 +1,214 @@
+{
+  "browsers": {
+    "chromium_msedge": {
+      "status": "PASSED",
+      "homeOpacity": 1,
+      "bagAdded": "1",
+      "arDir": "rtl",
+      "overflowX": {
+        "en": 0,
+        "ar": 0
+      },
+      "errorsCount": 0
+    },
+    "firefox": {
+      "status": "PASSED",
+      "homeOpacity": 1,
+      "bagAdded": "1",
+      "arDir": "rtl",
+      "overflowX": {
+        "en": 0,
+        "ar": 0
+      },
+      "errorsCount": 0
+    },
+    "webkit": {
+      "status": "BLOCKED_ENV",
+      "reason": "browserType.launch: spawn UNKNOWN"
+    }
+  },
+  "axe": [
+    {
+      "label": "en-menu-showroom",
+      "totalViolations": 0,
+      "seriousOrCritical": 0,
+      "violations": []
+    },
+    {
+      "label": "ar-menu-showroom",
+      "totalViolations": 0,
+      "seriousOrCritical": 0,
+      "violations": []
+    },
+    {
+      "label": "en-menu-focus-mode",
+      "totalViolations": 0,
+      "seriousOrCritical": 0,
+      "violations": []
+    },
+    {
+      "label": "en-menu-quick",
+      "totalViolations": 0,
+      "seriousOrCritical": 0,
+      "violations": []
+    }
+  ],
+  "classicHero": {
+    "en": {
+      "live": true,
+      "cards": 64,
+      "errors": 0
+    },
+    "ar": {
+      "live": true,
+      "cards": 64,
+      "errors": 0
+    }
+  },
+  "routes24": [
+    {
+      "path": "/en",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/menu",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/menu?view=quick",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/mood",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/builder",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/gifts",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/about",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/branches",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/experience",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/cart",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/checkout",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/en/order-confirmation",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/menu",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/menu?view=quick",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/mood",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/builder",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/gifts",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/about",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/branches",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/experience",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/cart",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/checkout",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    },
+    {
+      "path": "/ar/order-confirmation",
+      "status": 200,
+      "overflowX": 0,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# STEP-023 — Performance Profiling, Route-Hop Stability & Failure Injection
+- Date and timezone: 2026-12-29 UTC+02
+- Stage: 6
+- Status: VERIFIED
+- Agent/tool: Antigravity
+- Prior checkpoint and prerequisite: STEP-022 (plus Fullscreen toggle)
+- Objective and acceptance criteria: Measure cold-load FCP/LCP/CLS/GLB/transfer bytes vs STEP-001 baseline, verify windowed GLB loading (`<= 8` GLBs on open), `studio.hdr` count `0`, 8-hop route stability, and graceful HTTP 500 GLB failure recovery.
+- Work actually completed:
+  - Added and executed `docs/AIWA-V2/step23-perf.mjs` against production static export on `http://127.0.0.1:3017`.
+  - Confirmed `coverage.mjs`: `64/64 Stage 3 previews verified. 0 pending.`
+  - Cold-load highlights (`docs/AIWA-V2/evidence/step-23/perf.json`):
+    - `/en/menu@1440`: FCP `1132ms`, LCP `1284ms`, CLS `0.0007`, `3.29 MB` total (**-20% vs V1 baseline `4.10 MB`**), `7` windowed GLBs (`379 KB`), `studio.hdr`: `0`, `1` canvas, `0` errors.
+    - `/en/menu@390`: FCP `468ms`, LCP `520ms`, CLS `0.0007`, `3.26 MB`, `7` GLBs, `0` errors.
+    - `/ar/menu@1440`: FCP `524ms`, LCP `572ms`, CLS `0.0072`, `3.28 MB`, `0` errors.
+    - `/ar/menu@390`: FCP `460ms`, LCP `544ms`, CLS `0.0050`, `3.25 MB`, `0` errors.
+    - `/en/menu?view=quick@1440`: FCP `884ms`, LCP `984ms`, `0` GLBs, `0` canvases, `2.08 MB`, `0` errors.
+    - `/en@1440`: FCP `448ms`, LCP `448ms`, CLS `0.0021`, `4` GLBs (`263 KB`), `0` errors.
+  - Route-hop stress (`/en → /en/menu → /en/builder → /en/mood → /en/menu → /ar/menu → /ar/cart → /ar`): `canvasCount <= 1` on every route, `0` errors.
+  - Failure injection (`/product/short.glb -> HTTP 500`): `fallbackAttr: "true"`, `posterVisible: true`, `canvasCount: 0`, `addToBagSucceeded: true`, `unexpectedPageErrors: 0`.
+- Files created or modified: `docs/AIWA-V2/step23-perf.mjs`, `docs/AIWA-V2/evidence/step-23/perf.json`.
+- Dependencies installed/changed and versions: none.
+- 3D assets generated or updated: none.
+- Commands executed and exit results: `coverage.mjs` exit 0, `step23-perf.mjs` exit 0 (`STEP23_PERF_OK`).
+- Tests passed / failed / not run: all PASS.
+- Local preview and evidence / screenshot paths: `docs/AIWA-V2/evidence/step-23/perf.json`.
+- Known issues, blockers and assumptions: local unthrottled Windows Edge Intel HD 620 metrics only (not physical mobile network profiles).
+- Remaining work in this step: none.
+- Exact next step and first command/action: STEP-024 cross-browser, axe-core & 24-route QA.
+- Relevant git commit or working-tree status: uncommitted above `master 1accd96`.
+- Recovery instructions if interrupted: resume at STEP-024.

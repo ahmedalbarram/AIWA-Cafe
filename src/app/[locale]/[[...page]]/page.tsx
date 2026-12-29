@@ -66,6 +66,7 @@ export default async function Page({
           <Suspense
             fallback={
               <div
+                className="sr-loading"
                 style={{ minHeight: "100svh", background: "#111" }}
                 aria-hidden
               />

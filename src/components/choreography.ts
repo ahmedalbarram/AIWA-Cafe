@@ -45,15 +45,15 @@ export function direct(
           p - [0, 0.15, 0.35, 0.6, 0.8][i],
           [0.15, 0.35, 0.6, 0.8, 2][i] - p,
         );
-        const alpha = i === 0 && p < 0.07 ? Math.max(0.85, intro.value) : clamp(d / 0.035);
+        const alpha = i === 0 && p < 0.07 ? 1 : clamp(d / 0.035);
         el.style.opacity = String(0.18 + 0.82 * alpha);
         el.style.transform = "translateY(" + (1 - alpha) * 14 + "px)";
       }
     });
     camera.position.z =
-      7.55 -
+      8.35 -
       0.94 * phase(0, 0.13) +
-      0.75 * (1 - intro.value) +
+      0.22 * (1 - intro.value) +
       1.79 * reveal -
       1.41 * focus +
       0.94 * spread -
@@ -144,8 +144,9 @@ export function direct(
       onUpdate: draw,
     });
   };
+  let initialProgress = 0;
   const ctx = gsap.context(() => {
-    gsap
+    const tl = gsap
       .timeline({
         scrollTrigger: {
           trigger: film,
@@ -156,12 +157,18 @@ export function direct(
         },
       })
       .to(state, { p: 1, duration: 1, ease: "none", onUpdate: render });
+    initialProgress = tl.scrollTrigger?.progress ?? 0;
     gsap.to(intro, { value: 1, duration: 1.25, onUpdate: render });
   });
+  state.p = initialProgress;
   stage.addEventListener("pointermove", pointer);
   render();
+  const refreshRaf = requestAnimationFrame(() => {
+    if (!disposed) ScrollTrigger.refresh();
+  });
   return () => {
     disposed = true;
+    cancelAnimationFrame(refreshRaf);
     stage.removeEventListener("pointermove", pointer);
     gsap.killTweensOf(root.rotation);
     ctx.revert();

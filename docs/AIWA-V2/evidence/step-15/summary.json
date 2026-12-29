@@ -1,0 +1,89 @@
+{
+  "stage2": [
+    {
+      "locale": "en",
+      "viewport": "1440x900",
+      "reducedMotion": "no-preference",
+      "overflow": false,
+      "file": "docs/AIWA-V2/evidence/step-15/stage2-en-1440.png"
+    },
+    {
+      "locale": "ar",
+      "viewport": "390x844",
+      "reducedMotion": "no-preference",
+      "overflow": false,
+      "file": "docs/AIWA-V2/evidence/step-15/stage2-ar-390.png"
+    },
+    {
+      "locale": "ar",
+      "viewport": "320x620",
+      "reducedMotion": "reduce",
+      "overflow": false,
+      "file": "docs/AIWA-V2/evidence/step-15/stage2-ar-320.png"
+    }
+  ],
+  "stage3": [
+    {
+      "locale": "en",
+      "id": "aiwa-001",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "en",
+      "id": "aiwa-022",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "en",
+      "id": "aiwa-041",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "en",
+      "id": "aiwa-050",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "en",
+      "id": "aiwa-052",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "ar",
+      "id": "aiwa-055",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "en",
+      "id": "aiwa-058",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    },
+    {
+      "locale": "ar",
+      "id": "aiwa-062",
+      "liveCanvas": 1,
+      "animated": true,
+      "errors": 0
+    }
+  ],
+  "fallback": {
+    "route": "/ar/menu?product=aiwa-062",
+    "canvasCount": 0,
+    "posterVisible": true
+  },
+  "errors": []
+}

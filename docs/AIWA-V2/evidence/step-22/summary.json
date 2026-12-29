@@ -1,0 +1,30 @@
+{
+  "desktopEn": {
+    "canvasCountOpen": 1,
+    "splitModalWidth": 1040,
+    "focusRestoredTo": "Details",
+    "spanishColdQtyPersisted": 2,
+    "bundleTotalChecked": "179 EGP",
+    "bagAfterBundle": 3
+  },
+  "desktopAr": {
+    "dir": "rtl",
+    "focusControlsVisible": true
+  },
+  "modeSwitch": {
+    "category": "Mojito",
+    "countPreserved": 4,
+    "bagCountPreserved": 3
+  },
+  "responsiveOverflows": [],
+  "fallbacks": {
+    "reducedMotion320": {
+      "canvasCount": 0,
+      "posterVisible": true
+    },
+    "noWebGL2": {
+      "canvasCount": 0,
+      "addToBagSucceeded": true
+    }
+  }
+}

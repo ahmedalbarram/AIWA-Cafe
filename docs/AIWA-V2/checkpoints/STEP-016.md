@@ -1,0 +1,12 @@
+# STEP-016 — Stage 4 • Unified Filter/URL State, Camera Controller & 11-Category Environments
+- 2026-12-29 UTC+02, Antigravity Windows. VERIFIED. Prerequisite STEP-015 (`64/64` Stage 3 verified).
+- Created `src/lib/menu-filter.ts`:
+  - Arabic-normalized bilingual search helper (`normalizeSearchText`: `أ/إ/آ→ا`, `ة→ه`, `ى→ي`, diacritics stripped).
+  - `CATEGORY_ENVIRONMENTS`: all 11 actual catalog categories mapped to distinct AIWA-coherent studio environment presets (`roast`, `herbal`, `fresh`, `mojito`, `cool`, `cocoa`, `waffle`, `velvet`, `oven`, `croafel`, `pair`) with background colors, radial glow, rim light accents, and Blender WebP miniature thumbnails.
+  - `resolveValidCategory`, `filterCatalog`, `buildMenuUrl` (shared single-source filter & URL helper for Immersive 3D View, Quick Menu, and Classic Hero).
+- Created `src/components/showroom-camera.ts`:
+  - Single-authority `ShowroomCameraController` with explicit modes (`entrance`, `gallery`, `navigating`, `categoryTransition`, `focusTransition`, `manualOrbit`, `reset`, `return`), cancellable GSAP transition offsets, and zero React state updates per frame.
+  - `applyProductFrame` applying entrance dolly, macro preparation focus, exit glide (`hasNext`), pointer parallax, spin offset, and smooth rim-light color lerping.
+- Created `tests/showroom-state.test.ts`: 4 unit tests covering all 11 categories summing to 64, invalid category fallback, Arabic normalization, price sorting, canonical URLs, and camera mode switching/cancellation. Fixed relative import in `showroom-camera.ts` for Vitest resolution.
+- Verification: `pnpm typecheck` PASS, `vitest run tests/showroom-state.test.ts` PASS (`4/4` tests), targeted ESLint run completed cleanly.
+- Working tree `master 1accd96`, uncommitted. No push/deploy. Next: `STEP-017` full 64-product continuous scroll Showroom, Exhibition Category Rail, in-showroom search, and shared Quick Menu switching.

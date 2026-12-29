@@ -1,0 +1,27 @@
+{
+  "initialFirst6": [
+    "01 / 64 · Espresso",
+    "02 / 64 · Double Chocolate",
+    "03 / 64 · Mango",
+    "04 / 64 · Butter Croissant",
+    "05 / 64 · Classic",
+    "06 / 64 · Caramel"
+  ],
+  "afterShuffleFirst6": [
+    "01 / 64 · Milk Tea",
+    "02 / 64 · Cheesecake",
+    "03 / 64 · Turkish Coffee",
+    "04 / 64 · Pomegranate",
+    "05 / 64 · Hot Chocolate",
+    "06 / 64 · Classic"
+  ],
+  "distinctFirst3Categories": true,
+  "pickerClosedOnSelect": true,
+  "pickerClosedOnEscape": true,
+  "responsiveOverflows": [],
+  "leading3Categories": [
+    "Hot Coffee",
+    "Cookies & Desserts",
+    "AIWA Fresh"
+  ]
+}

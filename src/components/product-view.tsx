@@ -8,7 +8,8 @@ import { hasWebGL2 } from "@/lib/webgl";
 const Studio = dynamic(() => import("./studio"), { ssr: false });
 export { Canvas3DGuard as Guard };
 export function ProductView({ ar }: { ar: boolean }) {
-  const [active, setActive] = useState(false),
+  const [cinematic, setCinematic] = useState(true),
+    [active, setActive] = useState(false),
     [live, setLive] = useState(false),
     [angle, turn] = useState(0);
   const drag = useRef<number | null>(null);
@@ -16,6 +17,7 @@ export function ProductView({ ar }: { ar: boolean }) {
   const fail = useCallback(() => {
     setActive(false);
     setLive(false);
+    setCinematic(false);
   }, []);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,15 +25,46 @@ export function ProductView({ ar }: { ar: boolean }) {
       if (motion.matches) {
         setActive(false);
         setLive(false);
-      } else if (hasWebGL2()) setActive(true);
-      else fail();
+        setCinematic(false);
+      } else if (hasWebGL2()) {
+        setCinematic(true);
+        setActive(true);
+      } else fail();
     };
     check();
     motion.addEventListener("change", check);
     return () => motion.removeEventListener("change", check);
   }, [fail]);
+  useEffect(() => {
+    const prevRestoration =
+      "scrollRestoration" in window.history
+        ? window.history.scrollRestoration
+        : null;
+    if (prevRestoration !== null) {
+      window.history.scrollRestoration = "manual";
+    }
+    const nav = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (nav?.type === "reload" && !window.location.hash) {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: "instant" as ScrollBehavior,
+      });
+    }
+    return () => {
+      if (prevRestoration !== null) {
+        window.history.scrollRestoration = prevRestoration;
+      }
+    };
+  }, []);
   return (
-    <div className="film" data-active={active}>
+    <div
+      className="film"
+      data-active={active}
+      data-cinematic={cinematic ? "true" : undefined}
+    >
       <section className="product">
         <div className="sun" />
         <div className="meter" />

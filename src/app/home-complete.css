@@ -159,13 +159,14 @@
   z-index: 31;
 }
 
-/* Keep sticky 3D hero chapters cleanly visible below the sticky header */
-.film[data-scene] .product {
-  padding-top: 118px;
+/* Stick 3D hero cleanly beneath the sticky header so scrollY=0 and Scenes 02-05 match with zero shift */
+.film:is([data-cinematic], [data-scene]) .product {
+  top: 65px;
+  height: calc(100svh - 65px);
 }
 
-.film[data-scene] .chapters {
-  top: 72px;
+.film:is([data-cinematic], [data-scene]) .chapters {
+  top: 8px;
 }
 
 /* --- Mobile Nav Drawer (Radix Dialog) --- */
@@ -1738,12 +1739,13 @@
     display: inline-flex;
   }
 
-  .film[data-scene] .product {
-    padding-top: 104px;
+  .film:is([data-cinematic], [data-scene]) .product {
+    top: 58px;
+    height: calc(100svh - 58px);
   }
 
-  .film[data-scene] .chapters {
-    top: 60px;
+  .film:is([data-cinematic], [data-scene]) .chapters {
+    top: 4px;
   }
 
   .section-head {

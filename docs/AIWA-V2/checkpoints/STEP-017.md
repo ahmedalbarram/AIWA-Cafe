@@ -1,0 +1,17 @@
+# STEP-017 — Stage 4 • Full 64-Product Continuous Scroll Showroom, Category Rail & Search
+- 2026-12-29 UTC+02, Antigravity Windows. VERIFIED. Prerequisite STEP-016.
+- Upgraded `src/components/product-study.tsx` & `src/components/showroom-scene.tsx`:
+  - Connected `ShowroomCameraController` (`entrance`, `categoryTransition`, `manualOrbit`, `reset`) and `applyProductFrame` for continuous entrance dolly, macro preparation focus, exit depth glide (`hasNext`), and smooth rim-light lerping.
+  - Preserved `<Collection>` for the 3 Stage 2 prototype items (`aiwa-007`, `aiwa-036`, `aiwa-040`) and `<ProductStudy>` for all 61 Stage 3 products inside one shared demand-rendered R3F `<Canvas>`.
+  - Added windowed `useGLTF.preload` (`±1` immediate neighbors only — zero upfront 64-model download).
+- Upgraded `src/components/showroom.tsx` & `src/components/showroom.css`:
+  - Scaled Showroom track continuously across all active `items` (`64` by default on `/en/menu` and `/ar/menu`, or active category/search subset). Reversible native scroll updates `activeIndex` only on integer change (zero per-frame React re-renders).
+  - Added compact Exhibition Category Rail (`.sr-cat-rail`, semantic `role="tablist"`) displaying `All · 64` + all 11 actual categories with Blender WebP thumbnails (`0` extra WebGL canvases), RTL support, and smooth 11-category studio environment transitions (`data-env`, `transition: background-color 0.65s ease`).
+  - Added live in-showroom bilingual search bar (`.sr-search-bar`) + clean Empty State (`.sr-empty`) with one-click `Reset filters`.
+  - Added adjacent product peek chips (`.sr-peeks`) on desktop (`>= 1100px`). Polished duplicate peek chip when `items.length === 2` (only renders next peek chip when `items.length === 2`, both prev & next when `>= 3`).
+- Upgraded `src/components/menu.tsx` & `src/app/commerce.css`:
+  - Unified `filterCatalog`, `resolveValidCategory`, and `buildMenuUrl` across Immersive 3D View and Quick Menu View.
+  - Added `"Immersive 3D View"` / `"العرض ثلاثي الأبعاد"` toggle button (`.cm-deck-3d`) inside Quick Menu Command Deck preserving category/search/cart state.
+  - Enabled deep links (`/en/menu?category=Waffle`) directly inside the 3D Showroom and synced URLs via `history.replaceState` + `popstate` while keeping `?view=classic` untouched.
+- Verification: `pnpm typecheck`, `pnpm lint` (`0` warnings), `vitest run` (`9` files / `31/31`), `next build` (`25/25` static paths) passed. Visual review confirmed crisp layout across `1440×900` EN/AR, `390×844` AR, `320×620` fallback, and `?view=classic`.
+- Working tree `master 1accd96`, uncommitted. No push/deploy. Next: `STEP-018` final Stage 4 QA pass & Owner Review Gate.

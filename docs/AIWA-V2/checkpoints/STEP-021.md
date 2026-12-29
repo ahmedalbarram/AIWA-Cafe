@@ -1,0 +1,26 @@
+# STEP-021 — Single Active Canvas, Store-Confirmed Bag Pulse, Focus Restoration & Unit Tests
+- Date and timezone: 2026-12-29 UTC+02
+- Stage: 5
+- Status: VERIFIED
+- Agent/tool: Antigravity
+- Prior checkpoint and prerequisite: STEP-020
+- Objective and acceptance criteria: Suspend Showroom WebGL canvas while Focus Mode is open so only 1 canvas renders, pulse bag badge only after confirmed store mutations, restore focus to trigger button on dialog close, preserve active product/category across mode switches, and add unit tests.
+- Work actually completed:
+  - Added `paused?: boolean` prop and `"aiwa:bag-added"` pulse listener (respecting `prefers-reduced-motion`) in `src/components/showroom.tsx`.
+  - Passed `paused={productOpen}`, captured/restored `returnFocusRef`, preserved `activeShowroomProductId` across Quick Menu ↔ Immersive 3D View switches, synced `product` on `popstate`, and dispatched `"aiwa:bag-added"` only on `res.added > 0` or `replaceLine` in `src/components/menu.tsx`.
+  - Added `tests/stage5-focus.test.ts` (4 tests covering zoom bounds, dual hot→cold model resolution, max-99 cap returning `added: 0, capped: true`, and EN/AR `buildMenuUrl` round-trip).
+- Files created or modified: `src/components/showroom.tsx`, `src/components/menu.tsx`, `tests/stage5-focus.test.ts`.
+- Dependencies installed/changed and versions: none.
+- 3D assets generated or updated: none.
+- Commands executed and exit results:
+  - `pnpm typecheck` → exit 0.
+  - `pnpm lint` → exit 0 (`0` warnings).
+  - `pnpm test` → exit 0 (`10` files, `36/36` tests passed).
+  - `pnpm build` → exit 0 (`25/25` static routes).
+- Tests passed / failed / not run: 36/36 unit tests PASS; full browser QA next in STEP-022.
+- Local preview and evidence / screenshot paths: pending STEP-022.
+- Known issues, blockers and assumptions: none.
+- Remaining work in this step: none.
+- Exact next step and first command/action: run `node docs/AIWA-V2/step22-stage5.mjs` against `http://127.0.0.1:3017`.
+- Relevant git commit or working-tree status: uncommitted above `master 1accd96`.
+- Recovery instructions if interrupted: resume at STEP-022.

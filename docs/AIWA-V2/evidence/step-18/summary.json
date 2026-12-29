@@ -1,0 +1,38 @@
+{
+  "default64": {
+    "en": {
+      "count": 64,
+      "id0": "aiwa-001",
+      "id1": "aiwa-040",
+      "reversedTo": "aiwa-001"
+    }
+  },
+  "categorySum": 64,
+  "rapidSwitch": {
+    "finalEnv": "pair",
+    "finalCount": 5
+  },
+  "search": {
+    "lotusCount": 2,
+    "emptyResetTo": 64
+  },
+  "deepLinks": {
+    "waffle": 4,
+    "invalidCategory": 64,
+    "arProduct": "aiwa-062"
+  },
+  "modeSwitch": {
+    "preservedCategory": "Mojito",
+    "countInBothViews": 4
+  },
+  "responsiveOverflows": [],
+  "fallback": {
+    "route": "/en/menu@320 reduce",
+    "canvasCount": 0,
+    "posterVisible": true
+  },
+  "classicHero": {
+    "live": true,
+    "cards": 64
+  }
+}

@@ -9,10 +9,6 @@ import type { Locale } from "@/data/catalog";
 gsap.registerPlugin(ScrollTrigger);
 
 const HERO_SELECTORS = [
-  ".film .product > .copy",
-  ".film .product > .display",
-  ".film .product > .chapters",
-  ".film .product > small",
   ".m3d-hero__grid",
   ".m3d-chapters",
   ".p3d-hero__grid",

@@ -350,6 +350,29 @@
   border-color: #1a110b;
 }
 
+.cm-deck-3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid #1a110b;
+  background: #1a110b;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.cm-deck-3d:hover {
+  background: var(--yellow);
+  color: #1a110b;
+  border-color: #1a110b;
+  transform: translateY(-1px);
+}
+
 .cm-menu-controls {
   display: flex;
   align-items: center;
@@ -885,11 +908,11 @@
   height: 44px;
   border-radius: 999px;
   border: 1px solid rgba(17, 17, 17, 0.2);
-  background: var(--cream);
+  background: rgba(255, 245, 228, 0.94);
   color: var(--ink);
   cursor: pointer;
   flex-shrink: 0;
-  z-index: 2;
+  z-index: 6;
 }
 
 .cm-drawer-close:hover {
@@ -901,22 +924,83 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: -12px;
+  margin-top: 8px;
 }
 
 .cm-drawer-media {
   position: relative;
   width: 100%;
-  height: 230px;
+  height: 260px;
   border-radius: 20px;
   background: #f1e3cd;
   display: grid;
   place-items: center;
   overflow: hidden;
+  outline: none;
+}
+
+.cm-drawer-media:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--yellow);
 }
 
 .cm-drawer-media.is-3d {
-  background: radial-gradient(ellipse at 50% 45%, #3d2817, #15110e 82%);
+  background:
+    radial-gradient(ellipse 68% 64% at 50% 44%, var(--focus-glow, #ffc40055), transparent 72%),
+    var(--focus-bg, #26160d);
+}
+
+.cm-drawer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cm-focus-controls {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 245, 228, 0.22);
+  max-width: calc(100% - 16px);
+}
+
+.cm-focus-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.cm-focus-controls button:hover,
+.cm-focus-controls button.is-active {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.cm-focus-controls button:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
 }
 
 .cm-drawer-canvas {
@@ -966,9 +1050,14 @@
   z-index: 3;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
   padding: 4px 12px;
   border-radius: 999px;
+  max-width: calc(100% - 20px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   background: rgba(17, 17, 17, 0.78);
   color: var(--cream);
   font-size: 11px;
@@ -2284,6 +2373,24 @@
     width: 100%;
     max-height: 92dvh;
     border-radius: 24px 24px 0 0;
+    padding: 18px 18px 28px;
+  }
+
+  .cm-drawer-media {
+    height: 240px;
+  }
+
+  .cm-focus-controls {
+    bottom: 36px;
+    gap: 2px;
+    padding: 3px 4px;
+  }
+
+  .cm-focus-controls button {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0 7px;
+    font-size: 11px;
   }
 
   .cm-bag-bar__btn-outline {
@@ -3839,5 +3946,85 @@
 
   .fr-scan-ring {
     animation: none !important;
+  }
+}
+
+/* === Stage 5: Cinematic Product Focus Mode (split desktop modal + mobile polish) === */
+@media (min-width: 900px) {
+  .cm-drawer {
+    inset: 0;
+    margin: auto;
+    transform: none;
+    width: min(1040px, 94vw);
+    height: min(680px, 88dvh);
+    max-height: 88dvh;
+    border-radius: 28px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  }
+
+  .cm-drawer-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    z-index: 6;
+    background: rgba(255, 245, 228, 0.92);
+  }
+
+  .cm-drawer-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    height: 100%;
+    margin: 0;
+    gap: 0;
+  }
+
+  .cm-drawer-media {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  .cm-drawer-panel {
+    overflow-y: auto;
+    padding: 28px 28px 32px;
+    min-height: 0;
+  }
+
+  .cm-focus-controls {
+    bottom: 44px;
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .cm-focus-controls button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 11px;
+  }
+
+  .cm-drag-hint {
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .cm-drawer-media {
+    height: 210px;
+  }
+
+  .cm-focus-controls button span {
+    display: none;
+  }
+
+  .cm-drag-hint {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-focus-controls button {
+    transition: none !important;
   }
 }

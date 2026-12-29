@@ -21,6 +21,8 @@ try {
 
   // 1. Menu: bilingual search, category filter, sort, reset, 64 UNIQUE 3D visuals
   await page.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Quick Menu", exact: true }).click();
+  await page.locator(".products article").first().waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".products article").count(), 64);
   const imgAudit = await page.evaluate(() => {
@@ -227,7 +229,7 @@ try {
     reducedMotion: "no-preference",
   });
   page3d.on("pageerror", (e) => errors.push(`3d: ${e.message}`));
-  await page3d.goto(`${base}/en/menu`, { waitUntil: "networkidle" });
+  await page3d.goto(`${base}/en/menu?view=classic`, { waitUntil: "networkidle" });
   await page3d.waitForSelector('.m3d-stage[data-live="true"]', { timeout: 30000 });
   await page3d.waitForSelector('.m3d-film[data-scene]', { timeout: 15000 });
   await page3d.waitForTimeout(1300);
@@ -292,7 +294,7 @@ try {
     reducedMotion: "no-preference",
   });
   pageAr.on("pageerror", (e) => errors.push(`ar3d: ${e.message}`));
-  await pageAr.goto(`${base}/ar/menu`, { waitUntil: "networkidle" });
+  await pageAr.goto(`${base}/ar/menu?view=classic`, { waitUntil: "networkidle" });
   await pageAr.waitForSelector('.m3d-stage[data-live="true"]', { timeout: 30000 });
   await pageAr.waitForSelector('.m3d-film[data-scene]', { timeout: 15000 });
   await pageAr.evaluate(() => {

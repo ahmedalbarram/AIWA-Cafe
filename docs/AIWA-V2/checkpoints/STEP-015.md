@@ -1,0 +1,20 @@
+# STEP-015 — Stage 3 • Full registry, asset, build, browser and commerce regression
+- 2026-12-29 UTC+02, Antigravity Windows. VERIFIED. Prerequisite STEP-014 (`64/64` verified) and Stage 2 approval.
+- **Stage 3 complete (`64/64` products across all 11 categories & 5 batches verified; `0` pending). Stopped at Stage 3 Owner Review Gate. Stage 4 NOT_STARTED. No git push or deployment.**
+- Strengthened `tests/visuals.test.ts` to validate every GLB binary referenced across all 64 `product-visuals.ts` entries (`glTF` magic header, byte length match, `meshes.length > 0`) alongside unique catalog ID matching and WebP poster headers.
+- Created `docs/AIWA-V2/step15.mjs` (writes strictly to `docs/AIWA-V2/evidence/step-15/`, preserving `step-8` untouched).
+- Commands and results:
+  - `node docs/AIWA-V2/coverage.mjs` → exit 0 (`64/64 Stage 3 previews verified. 0 pending.`)
+  - `pnpm typecheck` (`tsc --noEmit`) → exit 0 (`0` errors)
+  - `pnpm lint` (`eslint .`) → exit 0 (`0` errors, `0` warnings)
+  - `pnpm test` (`vitest run`) → exit 0 (**`8` files, `27/27` tests PASS**)
+  - `pnpm build` (`next build`) → exit 0 (**`25/25` static paths exported to `out/`**)
+  - `node docs/AIWA-V2/step15.mjs` on `:3017` → exit 0 (**`STEP15_E2E_OK`**: Stage 2 `/en/menu` `1440×900`, `/ar/menu` `390×844`, `/ar/menu` `320×620` reduced motion, Quick Menu `64` cards, Classic Hero `?view=classic` live `64` cards; Stage 3 live animated samples across all 5 batches in EN & AR — `aiwa-001`, `aiwa-022`, `aiwa-041`, `aiwa-050`, `aiwa-052`, `ar/aiwa-055`, `aiwa-058`, `ar/aiwa-062`; reduced-motion poster fallback on `ar/aiwa-062`; `errors: []`, `overflow: false`)
+  - `$env:AIWA_BASE='http://127.0.0.1:3017'; node scripts/commerce.mjs` → exit 0 (**`COMMERCE_E2E_OK`**, `173 / 327 / 352 EGP`, `64` unique images, `hero3dLive: true`, `drawer3dVerified: true`, `DEMO-AIWA-1399`, `piiLeak: false`, widths `[320,390,768,1024,1440]`)
+  - 22-route production sweep on `:3017` (`en` & `ar` × 11 routes incl. `menu?view=quick`) → exit 0 (**`ALL_22_ROUTES_OK 22`**, HTTP `200`, `0` page errors, `0` overflow)
+  - Note on V1 `scripts/smoke.mjs`: timed out waiting for inline `textbox` on default `/en/menu` because since Stage 2 `STEP-008` `/en/menu` defaults to the immersive film (inline search is on `?view=quick`, covered by `commerce.mjs` & the 22-route sweep). Not a regression; V1 `smoke.mjs` left unmodified.
+- Visually inspected `docs/AIWA-V2/evidence/step-15/{stage3-export-sheet.jpg,ar-aiwa-062-mid.png,en-aiwa-052-mid.png,ar-aiwa-055-mid.png,fallback-ar390-aiwa-062.png,stage2-en-1440.png,classic-hero-en.png}`.
+- Runtime GLB footprint across `public/product/`: `27` GLBs totaling `1,226,720 bytes` (`1,198 KB` / `1.17 MB`). The `16` new Stage 3 GLBs (`short`, `mug`, `tea`, `tall`, `juice`, `cooler`, `shake`, `bottle`, `can`, `waffle`, `molten`, `slice`, `scoop`, `filling`, `sandwich`, `croafel`) total `351,736 bytes` (`343.5 KB`).
+- Known limitations: all visuals are illustrative concept previews (not official AIWA recipes/packaging); Windows Playwright WebKit/physical mobile devices remain untested in this environment; V1 `smoke.mjs` targets legacy `/en/menu` inline textbox (use `?view=quick`).
+- Local preview left running at `http://127.0.0.1:3017` (`out/`). Working tree `master 1accd96`, uncommitted V2 work. No push or Cloudflare deploy.
+- Exact next step: **Await Ahmed's visual review and explicit approval of Stage 3 before starting Stage 4.**

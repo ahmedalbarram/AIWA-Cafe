@@ -1,0 +1,25 @@
+# STEP-020 — Cinematic Product Focus Mode (64-Product 3D Stage & Split Modal)
+- Date and timezone: 2026-12-29 UTC+02
+- Stage: 5
+- Status: VERIFIED (typecheck + lint; browser QA in STEP-022)
+- Agent/tool: Antigravity
+- Prior checkpoint and prerequisite: STEP-019 (plus Homepage Hero polish & Showroom Smooth Scroll)
+- Objective and acceptance criteria: Upgrade ProductDrawer into Cinematic Product Focus Mode backed by all 64 Stage 3 studies with 360° orbit, bounded zoom, reset, azimuth nudge, illustrative exploded/detail pose, split desktop layout, responsive mobile bottom sheet, accessible toolbar, and return-focus hook.
+- Work actually completed:
+  - Added pure focus camera helper `src/lib/focus-stage.ts` (`getFocusBounds`, `clampFocusDistance`, `stepFocusDistance`, `resolveFocusVisual` including switching `models` to `shake.glb + film-pour.glb` when choosing `cold` on batch-1 dual drinks).
+  - Rebuilt `src/components/drawer-3d-preview.tsx` to render all 64 Stage 3 studies via `FocusStudyRig` with `OrbitControls` (manual orbit kills active GSAP tweens), bounded zoom, reset, azimuth nudge, and animated detail/exploded pose (`0.72` ↔ `0.42`).
+  - Upgraded `src/components/product-drawer.tsx` with `returnFocusRef`, category-tinted 3D stage, keyboard shortcuts (`±`, `r`, `ArrowLeft`/`ArrowRight`), accessible `.cm-focus-controls` bar, honest detail-view disclaimer, and split `.cm-drawer-media` + `.cm-drawer-panel`.
+  - Updated `src/app/commerce.css` with desktop split modal (`@media (min-width: 900px)`), responsive mobile bottom sheet, `<= 360px` polish, and `prefers-reduced-motion` guard.
+- Files created or modified: `src/lib/focus-stage.ts`, `src/components/drawer-3d-preview.tsx`, `src/components/product-drawer.tsx`, `src/app/commerce.css`.
+- Dependencies installed/changed and versions: none.
+- 3D assets generated or updated: none (reuses verified Stage 3 27 GLBs).
+- Commands executed and exit results:
+  - `pnpm typecheck` → exit 0 (fixed `three-stdlib` type import using React `ComponentRef<typeof OrbitControls>`).
+  - `pnpm lint` → exit 0 (`0` warnings).
+- Tests passed / failed / not run: typecheck PASS, lint PASS; unit tests & browser QA scheduled in STEP-021 / STEP-022.
+- Local preview and evidence / screenshot paths: pending STEP-022.
+- Known issues, blockers and assumptions: none.
+- Remaining work in this step: none.
+- Exact next step and first command/action: STEP-021 — pause Showroom canvas while Focus Mode open, wire store-confirmed bag pulse + focus restoration + mode-switch product continuity, add `tests/stage5-focus.test.ts`.
+- Relevant git commit or working-tree status: uncommitted above `master 1accd96`.
+- Recovery instructions if interrupted: resume at STEP-021.

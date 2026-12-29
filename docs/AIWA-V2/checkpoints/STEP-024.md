@@ -1,0 +1,26 @@
+# STEP-024 — Cross-Browser, Accessibility (axe-core WCAG 2.2 AA), Classic Hero & 24-Route QA
+- Date and timezone: 2026-12-29 UTC+02
+- Stage: 6
+- Status: VERIFIED
+- Agent/tool: Antigravity
+- Prior checkpoint and prerequisite: STEP-023
+- Objective and acceptance criteria: Verify Chromium & Firefox & attempt WebKit, run axe-core WCAG 2.2 AA audit on Showroom EN/AR + Focus Mode + Quick Menu, confirm Classic Menu Hero parity, and sweep all 24 localized routes.
+- Work actually completed:
+  - Executed `docs/AIWA-V2/step24-qa.mjs` against `http://127.0.0.1:3017`:
+    - **Chromium (`msedge`)**: PASSED (`homeOpacity: 1`, `bagAdded: 1`, `arDir: rtl`, `overflowX: 0/0`, `errors: 0`).
+    - **Firefox**: PASSED (`homeOpacity: 1`, `bagAdded: 1`, `arDir: rtl`, `overflowX: 0/0`, `errors: 0`).
+    - **WebKit**: `BLOCKED_ENV` (`browserType.launch: spawn UNKNOWN` on Windows — honestly documented limitation, not faked).
+    - **axe-core WCAG 2.2 AA**: **`0` violations** across all 4 states (`en-menu-showroom`, `ar-menu-showroom`, `en-menu-focus-mode`, `en-menu-quick`).
+    - **Classic Menu Hero (`?view=classic`)**: EN & AR both `live: true, cards: 64, errors: 0`.
+    - **24 localized routes sweep**: `24/24` HTTP `200`, `overflowX: 0`, `errors: 0`.
+- Files created or modified: `docs/AIWA-V2/step24-qa.mjs`, `docs/AIWA-V2/evidence/step-24/qa-results.json`.
+- Dependencies installed/changed and versions: none.
+- 3D assets generated or updated: none.
+- Commands executed and exit results: `step24-qa.mjs` exit 0 (`STEP24_QA_DONE`).
+- Tests passed / failed / not run: Chromium & Firefox & axe-core & 24 routes PASS; WebKit blocked on Windows host (`spawn UNKNOWN`), physical iOS/Android & real screen readers not tested.
+- Local preview and evidence / screenshot paths: `docs/AIWA-V2/evidence/step-24/qa-results.json`.
+- Known issues, blockers and assumptions: WebKit cannot launch on Windows (`spawn UNKNOWN`); no physical device testing performed.
+- Remaining work in this step: none.
+- Exact next step and first command/action: STEP-025 — sync docs, commit, push to GitHub, deploy to Cloudflare Pages (`aiwa-cafe`), and verify live.
+- Relevant git commit or working-tree status: uncommitted above `master 1accd96`.
+- Recovery instructions if interrupted: resume at STEP-025.
